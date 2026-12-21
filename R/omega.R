@@ -3,7 +3,7 @@
 #' Computes the Omega interaction measure (Noren et al. 2008) for every
 #' combination of a first drug, a second drug and an adverse event, starting
 #' from the `Drug` and `Reac` tables of the DiAna CDM. The
-#' interface mirrors [DiAna::disproportionality_analysis()] and calls the pvOmega package for the calculation.
+#' interface mirrors [DiAna::disproportionality_analysis()] and calls the PVomega package for the calculation.
 #'
 #' ## Report universe
 #' The total number of reports (`n...`) is the number of distinct
@@ -175,7 +175,7 @@ omega_analysis <- function(drug1_selected,
     if (isTRUE(store_pids)) cases[[row]] <- d12r
   }
 
-  res <- pvOmega::omega_from_counts(
+  res <- PVomega::omega_from_counts(
     n111 = n111, n11. = n11., n1.1 = n1.1, n.11 = n.11,
     n1.. = n1.., n.1. = n.1., n..1 = n..1, n... = length(universe),
     alpha1 = 0.5, alpha2 = 0.5, cred_level = 0.95
