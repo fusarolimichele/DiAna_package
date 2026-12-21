@@ -43,7 +43,7 @@ Imports:
     lubridate,
     magrittr,
     purrr,
-    pvOmega,
+    PVomega,
     questionr,
     readr,
     readxl,
@@ -60,7 +60,7 @@ Suggests:
     testthat (>= 3.0.0)
 Remotes:
     PVgravID=github::Uppsala-Monitoring-Centre/PVgravID,
-    pvOmega=github::Uppsala-Monitoring-Centre/pvOmega
+    PVomega=github::Uppsala-Monitoring-Centre/pvOmega
 Config/Needs/website: rmarkdown
 Config/roxygen2/version: 8.1.0
 Config/testthat/edition: 3
