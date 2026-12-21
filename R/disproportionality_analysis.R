@@ -34,7 +34,7 @@
 #' estimates are nearly identical, but with few cases the exact interval is
 #' wider, and the two can disagree on whether the lower limit exceeds 1. For
 #' example, with 1 case, 10 other reports of the event, 50 other reports of
-#' the drug and 5,000 other reports, the exact interval is 0.23-72.63 and
+#' the drug and 5,000 other reports, the exact interval is 0.22-72.59 and
 #' Woolf's is 1.26-79.60. Results can therefore differ from tools using
 #' Woolf's ROR, mostly below about 5 cases; `minimum_cases` (default 3)
 #' already excludes the sparsest combinations from signal detection.
