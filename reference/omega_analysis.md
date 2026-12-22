@@ -5,7 +5,7 @@ combination of a first drug, a second drug and an adverse event,
 starting from the `Drug` and `Reac` tables of the DiAna CDM. The
 interface mirrors
 [`disproportionality_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_analysis.md)
-and calls the pvOmega package for the calculation.
+and calls the PVomega package for the calculation.
 
 ## Usage
 
@@ -89,11 +89,14 @@ omega_analysis(
 
 A `data.table` with one row per drug1-drug2-event combination: the
 labels `drug1`, `drug2`, `event`, all columns returned by
-[`omega_from_counts()`](https://rdrr.io/pkg/pvOmega/man/omega_from_counts.html),
+[`PVomega::omega_from_counts()`](https://Uppsala-Monitoring-Centre.github.io/PVomega/reference/omega_from_counts.html),
 `label_omega` and `omega_signal` (an ordered factor:
 `"not enough cases"`, `"no SDR"`, `"SDR"`).
 
 ## Details
+
+The 'PVomega' package is needed only by this function. Install it from
+CRAN with `install.packages("PVomega")`.
 
 ### Report universe
 
@@ -138,13 +141,15 @@ interaction signal detection in regular pharmacovigilance. Drug Saf.
 ## Examples
 
 ``` r
-omega_analysis(
-  drug1_selected = "paracetamol",
-  drug2_selected = "ibuprofen",
-  reac_selected = "overdose",
-  temp_drug = sample_Drug,
-  temp_reac = sample_Reac
-)
+if (requireNamespace("PVomega", quietly = TRUE)) {
+  omega_analysis(
+    drug1_selected = "paracetamol",
+    drug2_selected = "ibuprofen",
+    reac_selected = "overdose",
+    temp_drug = sample_Drug,
+    temp_reac = sample_Reac
+  )
+}
 #>          drug1     drug2    event  n1.1  n.11  n1..  n.1.  n..1  n...  n111
 #>         <char>    <char>   <char> <num> <num> <num> <num> <num> <num> <num>
 #> 1: paracetamol ibuprofen overdose     5     0    51    15    15  1000     0

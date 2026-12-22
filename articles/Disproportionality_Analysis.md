@@ -200,7 +200,7 @@ style="width:100%;"}
 
 This time no error appears, and after few seconds we can see that our
 environment (window pane usually on the upper right) has been populated
-with a dataset called disproportionalitY_df. Calling the name of the
+with a dataset called disproportionality_df. Calling the name of the
 object prints it in the console, and we can see that the object is now a
 dataset with one row (per drug-event combination) and 19 columns,
 including the name of the substance and the event, the instances of the
@@ -319,7 +319,7 @@ both the individual sub-queries and the full query. When we run the
 analysis we see again the message that some of the terms
 (“erotophonophilia” and “frotteurism” were not found, but in this case
 we know that these terms are spelled correctly (it is just the case that
-noone used them in the FAERS yet) and we run “no” in the console to let
+no one used them in the FAERS yet) and we run “no” in the console to let
 the analysis proceed.
 
 In this case we also add a further parameter to the render_forest
@@ -964,7 +964,7 @@ disorder, and select their primaryids. To be more exhaustive in the
 identification of reports concerning patients diagnosed with bipolar
 disorder, thus collecting greater number of reports for the analysis, we
 search for bipolar disorder also in the Reac database (confusion may
-have arisen in the compilation), and for lithium (a specific tratment
+have arisen in the compilation), and for lithium (a specific treatment
 for bipolar disorder) among the drugs.
 
 ``` r
@@ -1059,8 +1059,8 @@ disorders and disturbances” to make even bigger the reference group,
 still addressing the bias?
 
 Note that this chunk of script works only if you have a MedDRA
-subscription and you have followed
-[https://github.com/fusarolimichele/DiAna](#id_0) instructions to make
+subscription and you have followed the
+<https://github.com/fusarolimichele/DiAna_cleaning> instructions to make
 your own DiAna-compatible MedDRA.
 
 ``` r

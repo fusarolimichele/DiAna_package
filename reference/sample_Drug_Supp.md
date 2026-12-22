@@ -38,7 +38,7 @@ A data.table with 8 variables:
 - rechal:
 
   Rechallenged flag indicating if rechallenge verified: the event
-  reappeared after readminstering the drug (`factor`).
+  reappeared after readministering the drug (`factor`).
 
 - lot_num:
 
@@ -50,7 +50,7 @@ A data.table with 8 variables:
 
 ## Source
 
-https://github.com/fusarolimichele/DiAna
+https://github.com/fusarolimichele/DiAna_cleaning
 
 ## Details
 
@@ -58,3 +58,11 @@ This dataset provides supplementary information on drugs administered,
 including details such as administration routes, dose forms, and
 dechallenge/rechallenge flags. It complements adverse drug reaction data
 by providing additional context on drug usage.
+
+## Sampling
+
+The sample datasets contain all the records of 1,000 reports
+(`primaryid`) drawn at random from `Demo` in the DiAna data of quarter
+23Q1, kept in every table. They show the structure of the data and are
+used in examples and tests; they are not representative of FAERS for
+analysis. See `data-raw/sample_data.R` in the package repository.

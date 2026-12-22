@@ -63,7 +63,8 @@ passed to PVgravID.
 
 ## Identify pregnancy-related reports
 
-The main PVgravID function is `generate_pregnancy_flags()`.
+The main PVgravID function is
+[`generate_pregnancy_flags()`](https://uppsala-monitoring-centre.github.io/PVgravID/reference/generate_pregnancy_flags.html).
 
 It evaluates reports against the inclusion and exclusion criteria used
 by the pregnancy-identification algorithms implemented in PVgravID.

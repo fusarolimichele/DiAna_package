@@ -22,14 +22,15 @@
 Source:
 [`inst/CITATION`](https://github.com/fusarolimichele/DiAna_package/blob/main/inst/CITATION)
 
-Fusaroli M, Giunchi V (2024). “DiAna version 2.1.0. An open-source
-toolkit for DIsproportionality ANAlysis and other pharmacovigilance
-investigations in the FAERS.”
+Fusaroli M, Giunchi V (2026). *DiAna: An Open-Source Toolkit for
+DIsproportionality ANAlysis and Other Pharmacovigilance Investigations
+in the FAERS*. R package version 2.2.0,
 <https://fusarolimichele.github.io/DiAna_package/>.
 
-    @Misc{,
-      title = {DiAna version 2.1.0. An open-source toolkit for DIsproportionality ANAlysis and other pharmacovigilance investigations in the FAERS.},
+    @Manual{,
+      title = {DiAna: An Open-Source Toolkit for DIsproportionality ANAlysis and Other Pharmacovigilance Investigations in the FAERS},
       author = {Michele Fusaroli and Valentina Giunchi},
-      year = {2024},
+      year = {2026},
+      note = {R package version 2.2.0},
       url = {https://fusarolimichele.github.io/DiAna_package/},
     }

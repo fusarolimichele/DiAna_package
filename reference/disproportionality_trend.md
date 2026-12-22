@@ -45,7 +45,7 @@ disproportionality_trend(
 
 - temp_demo:
 
-  Demo dataset. Defaults to Demo. Can be se to sample_Demo for testing
+  Demo dataset. Defaults to Demo. Can be set to sample_Demo for testing
 
 - temp_demo_supp:
 
@@ -92,7 +92,7 @@ including:
 
 - period:
 
-  Time period. Deafult is 'year'. Other values are 'quarter' and
+  Time period. Default is 'year'. Other values are 'quarter' and
   'month'. When using 'quarter' Demo_supp is required
 
 - TOT:
@@ -168,6 +168,26 @@ including:
 The function processes the provided data to calculate the reporting odds
 ratio (ROR) and the information component (IC) for the specified
 drug-event combination over time.
+
+## Reporting odds ratio (ROR)
+
+DiAna's ROR is the conditional maximum-likelihood estimate of the odds
+ratio from Fisher's exact test
+([`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html)),
+with its exact 95% confidence interval; the p-value used for the
+Bonferroni correction comes from the same test. Estimates and limits are
+rounded down to two decimals.
+
+This is not the classic ROR, `(a * d) / (b * c)`, with Woolf's
+log-normal confidence interval, used by many studies and tools. The
+point estimates are nearly identical, but with few cases the exact
+interval is wider, and the two can disagree on whether the lower limit
+exceeds 1. For example, with 1 case, 10 other reports of the event, 50
+other reports of the drug and 5,000 other reports, the exact interval is
+0.22-72.59 and Woolf's is 1.26-79.60. Results can therefore differ from
+tools using Woolf's ROR, mostly below about 5 cases; `minimum_cases`
+(default 3) already excludes the sparsest combinations from signal
+detection.
 
 ## See also
 

@@ -4,6 +4,8 @@
 
 - [Start
   Subproject](https://fusarolimichele.github.io/DiAna_package/articles/Start_Subproject.md):
+- [Where the DiAna data comes
+  from](https://fusarolimichele.github.io/DiAna_package/articles/DiAna_data.md):
 
 ### Disproportionality Analysis
 
@@ -14,7 +16,7 @@
 
 ### Extensions
 
-- [Using pvOmega with
+- [Using PVomega with
   DiAna](https://fusarolimichele.github.io/DiAna_package/articles/Drug-drug-interactions.md):
 - [Pregnancy analyses with
   PVgravID](https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.md):

@@ -767,7 +767,7 @@ IC (CAR-T , infection) \| death
 
 #### Collider bias by prophylaxis
 
-![Collider bias introduced by selecting on the prophilaxis (PPI) given
+![Collider bias introduced by selecting on the prophylaxis (PPI) given
 together with a drug (ASA) to prevent the outcome (gastric
 ulcer).](causal_inference-proph.png) If we investigate the relation
 between aspirin and gastric ulcer, we find a positive statistical
@@ -826,7 +826,7 @@ the medication (GLP1-agonists) which is also caused by the outcome
 are aware that a drug induces an event, and the suspected reaction
 itself may contribute to that event (i.e., a potential indirect effect
 of the drug). For example, if we are interested in the causal dependence
-between Glucagone Like Peptide GLP 1-agonists and anxiety, their
+between Glucagon Like Peptide GLP 1-agonists and anxiety, their
 statistical association is negative (grey estimate). However, we have to
 be wary that both GLP 1-agonists and anxiety cause weight-loss.
 Therefore, if we were to condition on weight-loss we would open a path

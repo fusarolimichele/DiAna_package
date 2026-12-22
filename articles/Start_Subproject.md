@@ -74,7 +74,6 @@ library(DiAna)
 #> The following object is masked from 'package:base':
 #> 
 #>     %notin%
-#> Loading required package: ggplot2
 ```
 
 ### **Setting Up Your DiAna Subproject**
@@ -87,7 +86,7 @@ DiAna folder. The
 function helps locate the current DiAna package directory, and the
 project_path variable is defined to point to the “tutorial” folder for
 storing the output. If you want to give a better name to the project
-just change the string assinged to the variable project_name.
+just change the string assigned to the variable project_name.
 
 ``` r
 

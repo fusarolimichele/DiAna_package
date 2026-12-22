@@ -1,4 +1,4 @@
-# Using pvOmega with DiAna
+# Using PVomega with DiAna
 
 ## Introduction
 
@@ -11,7 +11,7 @@ The
 [`omega_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/omega_analysis.md)
 function provides an interface for performing an Omega analysis directly
 from drug and reaction data. This vignette illustrates the use of the
-functions coming from `pvOmega` with the sample data distributed with
+functions coming from `PVomega` with the sample data distributed with
 `DiAna` and with locally stored FAERS data.
 
 ## Example using DiAna sample data
@@ -23,7 +23,7 @@ without importing an external pharmacovigilance database.
 ``` r
 
 library(DiAna)
-library(pvOmega)
+library(PVomega)
 
 omega_analysis(
   drug1_selected = "paracetamol",

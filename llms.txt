@@ -1,8 +1,8 @@
 # DiAna
 
-The goal of DiAna is to enchance the transparency,
-flexibility,replicability, and tool exchange capabilities within the
-domain of pharmacovigilance studies. This specialized R package has been
+The goal of DiAna is to enhance the transparency, flexibility,
+replicability, and tool exchange capabilities within the domain of
+pharmacovigilance studies. This specialized R package has been
 meticulously crafted to facilitate the intricate process of
 disproportionality analysis on the FDA Adverse Event Reporting System
 (FAERS) data. DiAna empowers researchers and pharmacovigilance
@@ -42,9 +42,9 @@ these simple steps:
 2.  Installing R Studio R Studio is an integrated development
     environment (IDE) for R that makes your R programming easier and
     more efficient. Once R is installed, go to the R Studio website
-    (<https://posit.co/download/rstudio-desktop/>) and download the free
-    version of R Studio Desktop. Install R Studio by following the
-    installation instructions for your operating system.
+    (<https://posit.co/downloads>) and download the free version of R
+    Studio Desktop. Install R Studio by following the installation
+    instructions for your operating system.
 
 With R and R Studio installed, you have a comprehensive and
 user-friendly environment ready for conducting pharmacovigilance
@@ -96,14 +96,14 @@ setup_DiAna(quarter = "24Q1")
 
 With library DiAna we have imported the DiAna package (i.e., the toolbox
 with all the functions that we will use in our analyses). With
-setup_DiAna(quarter=“24Q1”) we are automaticatilly setting up the
-project: it will create a folder to store cleaned FAERS data, that will
-be downloaded from an OSF repository (in particular we are downloading
-the entire FAERS database, including all the quarters up to the 24Q1).
-The entire cleaning process is made transparent on the github
-(<https://github.com/fusarolimichele/DiAna>). It will also create a
-folder for external sources and a folder to store projects. In the
-external sources, it will also download the DiAna dictionary used to
+setup_DiAna(quarter=“24Q1”) we are automatically setting up the project:
+it will create a folder to store cleaned FAERS data, that will be
+downloaded from an OSF repository (in particular we are downloading the
+entire FAERS database, including all the quarters up to the 24Q1). The
+entire cleaning process is made transparent on the github
+(<https://github.com/fusarolimichele/DiAna_cleaning>). It will also
+create a folder for external sources and a folder to store projects. In
+the external sources, it will also download the DiAna dictionary used to
 translate free text drug names into active ingredients, a linkage to the
 ATC code, and other useful data sources.
 
@@ -182,20 +182,13 @@ Functions to retrieve cases or specific subpopulations.
 - [`Fix_DiAna_dictionary_locally()`](https://fusarolimichele.github.io/DiAna_package/reference/Fix_DiAna_dictionary_locally.md)
   : Fix DiAna Dictionary Locally
 
-### Identify specific subpopulations
-
-- [`retrieve_pregnancy_pids()`](https://fusarolimichele.github.io/DiAna_package/reference/retrieve_pregnancy_pids.md)
-  : Retrieve Pregnancy-Related Report Identifiers from FAERS
-
 ## Descriptive functions
 
 Functions to perform descriptive analyses.
 
 - [`descriptive()`](https://fusarolimichele.github.io/DiAna_package/reference/descriptive.md)
   : Generate Descriptive Statistics for a Sample
-- [`new_descriptive()`](https://fusarolimichele.github.io/DiAna_package/reference/new_descriptive.md)
-  : Generate Descriptive Statistics for a Sample
-- [`hierarchycal_rates()`](https://fusarolimichele.github.io/DiAna_package/reference/hierarchycal_rates.md)
+- [`hierarchical_rates()`](https://fusarolimichele.github.io/DiAna_package/reference/hierarchical_rates.md)
   : Generate Hierarchy of events or substances
 - [`reporting_rates()`](https://fusarolimichele.github.io/DiAna_package/reference/reporting_rates.md)
   : Reporting rates of events or substances
@@ -247,6 +240,18 @@ and network analysis.
 - [`network_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/network_analysis.md)
   : Perform Network Analysis and Visualization
 
+## Deprecated
+
+Functions that still work but will be removed in a future release.
+retrieve_pregnancy_pids() is replaced by the PVgravID package.
+
+- [`retrieve_pregnancy_pids()`](https://fusarolimichele.github.io/DiAna_package/reference/retrieve_pregnancy_pids.md)
+  : Retrieve Pregnancy-Related Report Identifiers from FAERS
+  (deprecated)
+- [`hierarchycal_rates()`](https://fusarolimichele.github.io/DiAna_package/reference/DiAna-deprecated.md)
+  [`new_descriptive()`](https://fusarolimichele.github.io/DiAna_package/reference/DiAna-deprecated.md)
+  : Deprecated functions in DiAna
+
 ## DiAna specifics
 
 Functions to retrieve DiAna reference and information about the used
@@ -263,6 +268,8 @@ quarter.
 
 - [Start
   Subproject](https://fusarolimichele.github.io/DiAna_package/articles/Start_Subproject.md):
+- [Where the DiAna data comes
+  from](https://fusarolimichele.github.io/DiAna_package/articles/DiAna_data.md):
 
 ### Disproportionality Analysis
 
@@ -273,7 +280,7 @@ quarter.
 
 ### Extensions
 
-- [Using pvOmega with
+- [Using PVomega with
   DiAna](https://fusarolimichele.github.io/DiAna_package/articles/Drug-drug-interactions.md):
 - [Pregnancy analyses with
   PVgravID](https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.md):

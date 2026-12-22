@@ -29,7 +29,7 @@ plot_disproportionality_trend(
 
 - time_granularity:
 
-  Character string specifying the time frame. It is recommeded to use
+  Character string specifying the time frame. It is recommended to use
   the same specified in the 'disproportionality_trend' function. Default
   is "year". Alternatives are "quarter" and "month".
 

@@ -75,7 +75,8 @@ combination and computes the following metrics:
 
 - `ROR`:
 
-  Reporting Odds Ratio: Based on odds ratio
+  Reporting Odds Ratio: Fisher's conditional maximum-likelihood odds
+  ratio with its exact confidence interval (see the section below).
 
 - `PRR`:
 
@@ -90,13 +91,33 @@ combination and computes the following metrics:
 - `IC`:
 
   Information Component: A measure based on Bayesian confidence
-  propagation neural network models. It is the log2 of the shrinked RRR.
+  propagation neural network models. It is the log2 of the shrunk RRR.
 
 - `IC_gamma`:
 
   Gamma distribution-based Information Component: An alternative IC
   calculation using the gamma distribution. It is more appropriate for
   small databases
+
+## Reporting odds ratio (ROR)
+
+DiAna's ROR is the conditional maximum-likelihood estimate of the odds
+ratio from Fisher's exact test
+([`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html)),
+with its exact 95% confidence interval; the p-value used for the
+Bonferroni correction comes from the same test. Estimates and limits are
+rounded down to two decimals.
+
+This is not the classic ROR, `(a * d) / (b * c)`, with Woolf's
+log-normal confidence interval, used by many studies and tools. The
+point estimates are nearly identical, but with few cases the exact
+interval is wider, and the two can disagree on whether the lower limit
+exceeds 1. For example, with 1 case, 10 other reports of the event, 50
+other reports of the drug and 5,000 other reports, the exact interval is
+0.22-72.59 and Woolf's is 1.26-79.60. Results can therefore differ from
+tools using Woolf's ROR, mostly below about 5 cases; `minimum_cases`
+(default 3) already excludes the sparsest combinations from signal
+detection.
 
 ## See also
 
@@ -117,7 +138,7 @@ disproportionality_comparison(
 #> nD 40 9860
 #> 
 #> 
-#> ROR = 27.32 (11.81-57.83)
+#> ROR = 27.33 (11.81-57.81)
 #> PRR = 24.75 (12.74-48.1)
 #> RRR = 20 (10.44-38.3)
 #> IC = 3.39 (2.31-4.11)

@@ -63,8 +63,8 @@ render_tto(
 
 - facet_v:
 
-  Variable for vertical facetting (default is "NA", it could be setted
-  to e.g., "event").
+  Variable for vertical facetting (default is "NA", it could be set to
+  e.g., "event").
 
 - facet_h:
 

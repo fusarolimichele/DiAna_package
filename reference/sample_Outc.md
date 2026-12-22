@@ -26,10 +26,18 @@ A data.table with 2 variables:
 
 ## Source
 
-https://github.com/fusarolimichele/DiAna
+https://github.com/fusarolimichele/DiAna_cleaning
 
 ## Details
 
 This dataset provides information on outcomes associated with reported
 adverse drug reactions, specifying the severity or nature of each event
 observed for individuals.
+
+## Sampling
+
+The sample datasets contain all the records of 1,000 reports
+(`primaryid`) drawn at random from `Demo` in the DiAna data of quarter
+23Q1, kept in every table. They show the structure of the data and are
+used in examples and tests; they are not representative of FAERS for
+analysis. See `data-raw/sample_data.R` in the package repository.
