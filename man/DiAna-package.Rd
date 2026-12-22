@@ -13,11 +13,11 @@ Advanced tools for analyzing the FDA Adverse Event Reporting System (FAERS) data
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://fusarolimichele.github.io/DiAna_package/}
-  \item \url{https://github.com/fusarolimichele/DiAna_package}
+  \item \url{https://pvverse.github.io/DiAna/}
+  \item \url{https://github.com/PVverse/DiAna}
   \item \url{https://github.com/fusarolimichele/DiAna_cleaning}
   \item \url{https://osf.io/zqu89/}
-  \item Report bugs at \url{https://github.com/fusarolimichele/DiAna_package/issues}
+  \item Report bugs at \url{https://github.com/PVverse/DiAna/issues}
 }
 
 }

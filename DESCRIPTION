@@ -26,11 +26,11 @@ Description: Advanced tools for analyzing the FDA Adverse Event Reporting
     pregnancy algorithm extends Sakai et al. (2022)
     <doi:10.3389/fphar.2022.1063625>.
 License: MIT + file LICENSE
-URL: https://fusarolimichele.github.io/DiAna_package/,
-    https://github.com/fusarolimichele/DiAna_package,
+URL: https://pvverse.github.io/DiAna/,
+    https://github.com/PVverse/DiAna,
     https://github.com/fusarolimichele/DiAna_cleaning,
     https://osf.io/zqu89/
-BugReports: https://github.com/fusarolimichele/DiAna_package/issues
+BugReports: https://github.com/PVverse/DiAna/issues
 Depends: 
     data.table,
     R (>= 4.1.0)
