@@ -66,8 +66,8 @@ from the \code{Drug} and \code{Reac} tables of the DiAna CDM. The
 interface mirrors \code{\link[=disproportionality_analysis]{disproportionality_analysis()}} and calls the PVomega package for the calculation.
 }
 \details{
-The 'PVomega' package is not on CRAN and is needed only by this function.
-Install it with \code{remotes::install_github("Uppsala-Monitoring-Centre/PVomega")}.
+The 'PVomega' package is needed only by this function.
+Install it from CRAN with \code{install.packages("PVomega")}.
 \subsection{Report universe}{
 
 The total number of reports (\code{n...}) is the number of distinct

@@ -5,8 +5,8 @@
 #' from the `Drug` and `Reac` tables of the DiAna CDM. The
 #' interface mirrors [DiAna::disproportionality_analysis()] and calls the PVomega package for the calculation.
 #'
-#' The 'PVomega' package is not on CRAN and is needed only by this function.
-#' Install it with `remotes::install_github("Uppsala-Monitoring-Centre/PVomega")`.
+#' The 'PVomega' package is needed only by this function.
+#' Install it from CRAN with `install.packages("PVomega")`.
 #'
 #' ## Report universe
 #' The total number of reports (`n...`) is the number of distinct
@@ -97,7 +97,7 @@ omega_analysis <- function(drug1_selected,
   # ---- checks ----------------------------------------------------------------
   if (!requireNamespace("PVomega", quietly = TRUE)) {
     stop("omega_analysis() requires the 'PVomega' package. Install it with ",
-      "remotes::install_github(\"Uppsala-Monitoring-Centre/PVomega\").",
+      "install.packages(\"PVomega\").",
       call. = FALSE
     )
   }

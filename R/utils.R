@@ -146,12 +146,41 @@ get_dictionary <- function(table, name = c("MedDRA", "ATC")) {
 #' Reporting odds ratio from a 2x2 table, with Fisher's exact test
 #'
 #' The conditional maximum likelihood estimate of the odds ratio, its 95%
-#' confidence interval and the p-value of Fisher's exact test.
+#' confidence interval and the two-sided p-value of Fisher's exact test.
 #' @param tab A 2x2 matrix.
+#' @param conf.level Confidence level of the interval.
 #' @noRd
-fisher_or <- function(tab) {
-  ft <- stats::fisher.test(tab)
-  list(OR = unname(ft$estimate), lower = ft$conf.int[1], upper = ft$conf.int[2], p = ft$p.value)
+fisher_or <- function(tab, conf.level = 0.95) {
+  x <- tab[1, 1]
+  m <- sum(tab[, 1])
+  n <- sum(tab[, 2])
+  k <- sum(tab[1, ])
+  lo <- max(0, k - n)
+  hi <- min(k, m)
+  support <- lo:hi
+  logdc <- stats::dhyper(support, m, n, k, log = TRUE)
+  # Noncentral hypergeometric density, for a log odds ratio `u`
+  dnhyper <- function(u) {
+    d <- logdc + u * support
+    d <- exp(d - max(d))
+    d / sum(d)
+  }
+  p_lower <- function(u) sum(dnhyper(u)[support <= x])
+  p_upper <- function(u) sum(dnhyper(u)[support >= x])
+  mean_x <- function(u) sum(support * dnhyper(u))
+  # The functions are monotone in u: search from 0 (OR = 1) outwards
+  solve_u <- function(f) {
+    stats::uniroot(f, c(-1, 1), extendInt = "yes", tol = 1e-10, maxiter = 10000)$root
+  }
+  alpha <- (1 - conf.level) / 2
+  est <- if (x == lo) 0 else if (x == hi) Inf else exp(solve_u(\(u) mean_x(u) - x))
+  lower <- if (x == lo) 0 else exp(solve_u(\(u) p_upper(u) - alpha))
+  upper <- if (x == hi) Inf else exp(solve_u(\(u) p_lower(u) - alpha))
+  # Two-sided p-value as in fisher.test(): tables no more likely than the observed
+  d <- exp(logdc - max(logdc))
+  d <- d / sum(d)
+  p <- min(1, sum(d[d <= d[x - lo + 1] * (1 + 1e-7)]))
+  list(OR = est, lower = lower, upper = upper, p = p)
 }
 
 #' Reporting odds ratio for many drug-event combinations
