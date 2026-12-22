@@ -6,7 +6,7 @@
 #' Monitoring Centre. PVgravID is not on CRAN; install it with
 #' `remotes::install_github("Uppsala-Monitoring-Centre/PVgravID")`. The
 #' article "Pregnancy analyses with PVgravID"
-#' (<https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html>)
+#' (<https://pvverse.github.io/DiAna/articles/PVgravID_extension.html>)
 #' shows how to use it with DiAna data.
 #'
 #' This function retrieves the identifiers of pregnancy-related reports from the FDA Adverse Event Reporting System (FAERS) for a specified quarter.
@@ -43,7 +43,7 @@ retrieve_pregnancy_pids <- function(quarter = FAERS_version) {
     "retrieve_pregnancy_pids() is deprecated and will be removed in the next release of DiAna. ",
     "Use the PVgravID package instead: ",
     "remotes::install_github(\"Uppsala-Monitoring-Centre/PVgravID\"). ",
-    "See https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html"
+    "See https://pvverse.github.io/DiAna/articles/PVgravID_extension.html"
   ))
   ## pregnancy indication--------------
   pregnancy_indication <- c(

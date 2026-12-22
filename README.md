@@ -74,7 +74,7 @@ your DiAna project in R Studio:
 
 ``` r
 install.packages("devtools")
-devtools::install_github("fusarolimichele/DiAna_package")
+devtools::install_github("PVverse/DiAna")
 ```
 
 It may be useful to run this command from time to time to download the
