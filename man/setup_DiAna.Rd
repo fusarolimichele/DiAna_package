@@ -23,6 +23,36 @@ This function sets up the DiAna environment by creating necessary folders
 and downloading the DiAna data up to the specified quarter
 and DiAna dictionary together with the csv to link drugs with the ATC.
 }
+\section{Troubleshooting}{
+
+On some systems the extraction step can fail even though the zip file was
+downloaded correctly. For example, \code{unzip} may report that it cannot find
+or open the file. Common causes are an incomplete download (check that the
+size of the zip file matches the one on OSF), synced or very long folder
+paths (e.g., OneDrive), and R's built-in unzip, which can struggle with
+very large archives. Because the function stops at this step, the files in
+\code{external_sources} are not downloaded either. To finish the setup manually:
+\enumerate{
+\item Open the \code{data} folder of your project and extract \verb{<quarter>.zip}
+(e.g., \verb{24Q1.zip}) with your operating system or an archive tool
+such as 7-Zip. The result must be a folder \verb{data/<quarter>/} that
+contains the \code{.rds} files (e.g., \verb{data/24Q1/DRUG.rds}), not a
+nested \verb{data/<quarter>/<quarter>/} folder.
+\item Delete the zip file and the \verb{__MACOSX} folder, if there is one.
+\item Download the external sources by running:
+}
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{download.file("https://osf.io/download/b2p7k/",
+  destfile = here::here("external_sources", "ATC_DiAna.csv"), mode = "wb")
+download.file("https://osf.io/download/n2dgz/",
+  destfile = here::here("external_sources", "DiAna_dictionary.csv"), mode = "wb")
+download.file("https://osf.io/download/2tkf3/",
+  destfile = here::here("external_sources", "Countries.csv"), mode = "wb")
+}\if{html}{\out{</div>}}
+
+You can check the result with \code{file.exists(here::here("data", "24Q1", "DRUG.rds"))}.
+}
+
 \examples{
 \dontrun{
 # Set up DiAna environment for the default quarter
