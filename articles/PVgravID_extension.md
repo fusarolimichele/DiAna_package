@@ -108,7 +108,7 @@ for subsequent pharmacovigilance analyses.
 
 For example, the characteristics of reports identified as
 pregnancy-related by the UMC algorithm can be summarized using
-[`descriptive()`](https://fusarolimichele.github.io/DiAna_package/reference/descriptive.md):
+[`descriptive()`](https://pvverse.github.io/DiAna/reference/descriptive.md):
 
 ``` r
 

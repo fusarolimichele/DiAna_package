@@ -56,20 +56,20 @@ hierarchical_rates(
   MedDRA dictionary, used for the levels "hlt", "hlgt" and "soc". By
   default, `MedDRA` from your workspace if it is loaded, otherwise it is
   read with
-  [`import_MedDRA()`](https://fusarolimichele.github.io/DiAna_package/reference/import_MedDRA.md).
+  [`import_MedDRA()`](https://pvverse.github.io/DiAna/reference/import_MedDRA.md).
 
 - temp_atc:
 
   ATC classification, used for the levels "Class1" to "Class4". By
   default, `ATC` from your workspace if it is loaded, otherwise it is
   read with
-  [`import_ATC()`](https://fusarolimichele.github.io/DiAna_package/reference/import_ATC.md).
+  [`import_ATC()`](https://pvverse.github.io/DiAna/reference/import_ATC.md).
   Only primary ATC codes are used.
 
 - ...:
 
   Case tables passed on to
-  [`reporting_rates()`](https://fusarolimichele.github.io/DiAna_package/reference/reporting_rates.md):
+  [`reporting_rates()`](https://pvverse.github.io/DiAna/reference/reporting_rates.md):
   `temp_reac`, `temp_indi` and `temp_drug`. By default, `Reac`, `Indi`
   and `Drug` from your workspace.
 

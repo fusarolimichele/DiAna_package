@@ -21,16 +21,15 @@ pregnancy algorithm extends Sakai et al. (2022)
 
 Useful links:
 
-- <https://fusarolimichele.github.io/DiAna_package/>
+- <https://pvverse.github.io/DiAna/>
 
-- <https://github.com/fusarolimichele/DiAna_package>
+- <https://github.com/PVverse/DiAna>
 
 - <https://github.com/fusarolimichele/DiAna_cleaning>
 
 - <https://osf.io/zqu89/>
 
-- Report bugs at
-  <https://github.com/fusarolimichele/DiAna_package/issues>
+- Report bugs at <https://github.com/PVverse/DiAna/issues>
 
 ## Author
 

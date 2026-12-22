@@ -4,16 +4,16 @@ pregnancy-identification algorithms and is maintained by the Uppsala
 Monitoring Centre. PVgravID is not on CRAN; install it with
 remotes::install_github(&quot;Uppsala-Monitoring-Centre/PVgravID&quot;). The
 article &quot;Pregnancy analyses with PVgravID&quot;
-(https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html)
+(https://pvverse.github.io/DiAna/articles/PVgravID_extension.html)
 shows how to use it with DiAna data.
 This function retrieves the identifiers of pregnancy-related reports from the FDA Adverse Event Reporting System (FAERS) for a specified quarter."><meta property="og:description" content="Deprecated. It will be removed in the next release of DiAna. Use the PVgravID package instead, which implements the
 pregnancy-identification algorithms and is maintained by the Uppsala
 Monitoring Centre. PVgravID is not on CRAN; install it with
 remotes::install_github(&quot;Uppsala-Monitoring-Centre/PVgravID&quot;). The
 article &quot;Pregnancy analyses with PVgravID&quot;
-(https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html)
+(https://pvverse.github.io/DiAna/articles/PVgravID_extension.html)
 shows how to use it with DiAna data.
-This function retrieves the identifiers of pregnancy-related reports from the FDA Adverse Event Reporting System (FAERS) for a specified quarter."><meta property="og:image" content="https://fusarolimichele.github.io/DiAna_package/logo.png"></head><body>
+This function retrieves the identifiers of pregnancy-related reports from the FDA Adverse Event Reporting System (FAERS) for a specified quarter."><meta property="og:image" content="https://pvverse.github.io/DiAna/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -48,7 +48,7 @@ This function retrieves the identifiers of pregnancy-related reports from the FD
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/fusarolimichele/DiAna_package/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/PVverse/DiAna/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -57,7 +57,7 @@ This function retrieves the identifiers of pregnancy-related reports from the FD
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Retrieve Pregnancy-Related Report Identifiers from FAERS (deprecated)</h1>
-      <small class="dont-index">Source: <a href="https://github.com/fusarolimichele/DiAna_package/blob/main/R/pregnancy_algorithm.R" class="external-link"><code>R/pregnancy_algorithm.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/PVverse/DiAna/blob/main/R/pregnancy_algorithm.R" class="external-link"><code>R/pregnancy_algorithm.R</code></a></small>
       <div class="d-none name"><code>retrieve_pregnancy_pids.Rd</code></div>
     </div>
 
@@ -67,7 +67,7 @@ pregnancy-identification algorithms and is maintained by the Uppsala
 Monitoring Centre. PVgravID is not on CRAN; install it with
 <code>remotes::install_github("Uppsala-Monitoring-Centre/PVgravID")</code>. The
 article "Pregnancy analyses with PVgravID"
-(<a href="https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html">https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html</a>)
+(<a href="https://pvverse.github.io/DiAna/articles/PVgravID_extension.html">https://pvverse.github.io/DiAna/articles/PVgravID_extension.html</a>)
 shows how to use it with DiAna data.</p>
 <p>This function retrieves the identifiers of pregnancy-related reports from the FDA Adverse Event Reporting System (FAERS) for a specified quarter.</p>
     </div>
@@ -122,7 +122,7 @@ shows how to use it with DiAna data.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Deprecated: use the PVgravID package instead.</span></span></span>
 <span class="r-in"><span><span class="co"># On the sample data shipped with DiAna</span></span></span>
 <span class="r-in"><span><span class="va">pids_pregnancy</span> <span class="op">&lt;-</span> <span class="fu">retrieve_pregnancy_pids</span><span class="op">(</span>quarter <span class="op">=</span> <span class="st">"sample"</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>retrieve_pregnancy_pids() is deprecated and will be removed in the next release of DiAna. Use the PVgravID package instead: remotes::install_github("Uppsala-Monitoring-Centre/PVgravID"). See https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>retrieve_pregnancy_pids() is deprecated and will be removed in the next release of DiAna. Use the PVgravID package instead: remotes::install_github("Uppsala-Monitoring-Centre/PVgravID"). See https://pvverse.github.io/DiAna/articles/PVgravID_extension.html</span>
 <span class="r-in"><span><span class="va">pids_pregnancy</span><span class="op">$</span><span class="va">medium_specificity</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 209984413  90142505 122688521 141551261 172405551 186233281 196446181</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [8] 214536961 164548722</span>

@@ -5,7 +5,7 @@ combinations in the FAERS dataset, calculating various metrics such as
 the Reporting Odds Ratio (ROR), Proportional Reporting Ratio (PRR),
 Relative Reporting Ratio (RRR), and Information Component (IC). Contrary
 to
-[`disproportionality_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_analysis.md),
+[`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md),
 it calculates the association based on number of reports, and not based
 on the Drug and Reac database. For a more flexible application of other
 disproportionality measures, you can look at [this
@@ -122,8 +122,8 @@ detection.
 ## See also
 
 Other disproportionality functions:
-[`disproportionality_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_analysis.md),
-[`disproportionality_trend()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_trend.md)
+[`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md),
+[`disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/disproportionality_trend.md)
 
 ## Examples
 

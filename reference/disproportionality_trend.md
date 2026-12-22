@@ -2,9 +2,9 @@
 
 This function calculates the disproportionality time trend for a given
 drug-event combination. Check
-[`disproportionality_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_analysis.md)
+[`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md)
 for more options to address biases. Its results can be visualized using
-[`plot_disproportionality_trend()`](https://fusarolimichele.github.io/DiAna_package/reference/plot_disproportionality_trend.md).
+[`plot_disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/plot_disproportionality_trend.md).
 
 ## Usage
 
@@ -192,8 +192,8 @@ detection.
 ## See also
 
 Other disproportionality functions:
-[`disproportionality_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_analysis.md),
-[`disproportionality_comparison()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_comparison.md)
+[`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md),
+[`disproportionality_comparison()`](https://pvverse.github.io/DiAna/reference/disproportionality_comparison.md)
 
 ## Examples
 

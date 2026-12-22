@@ -4,7 +4,7 @@ Computes the Omega interaction measure (Noren et al. 2008) for every
 combination of a first drug, a second drug and an adverse event,
 starting from the `Drug` and `Reac` tables of the DiAna CDM. The
 interface mirrors
-[`disproportionality_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_analysis.md)
+[`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md)
 and calls the PVomega package for the calculation.
 
 ## Usage
@@ -44,13 +44,13 @@ omega_analysis(
 
   Drug dataset (default `Drug[role_cod%in%c("PS","SS","I")]`, as created
   by `DiAna::import("DRUG")`). Can be set to
-  [`DiAna::sample_Drug`](https://fusarolimichele.github.io/DiAna_package/reference/sample_Drug.md)
+  [`DiAna::sample_Drug`](https://pvverse.github.io/DiAna/reference/sample_Drug.md)
   for testing.
 
 - temp_reac:
 
   Reac dataset (default `Reac`). Can be set to
-  [`DiAna::sample_Reac`](https://fusarolimichele.github.io/DiAna_package/reference/sample_Reac.md)
+  [`DiAna::sample_Reac`](https://pvverse.github.io/DiAna/reference/sample_Reac.md)
   for testing.
 
 - restriction:

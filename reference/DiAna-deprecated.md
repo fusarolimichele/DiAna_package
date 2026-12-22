@@ -4,11 +4,11 @@ These functions still work, but give a warning and will be removed in a
 future release of DiAna. Use the replacement instead:
 
 - `hierarchycal_rates()`: use
-  [`hierarchical_rates()`](https://fusarolimichele.github.io/DiAna_package/reference/hierarchical_rates.md).
+  [`hierarchical_rates()`](https://pvverse.github.io/DiAna/reference/hierarchical_rates.md).
   The name was misspelled; the function is otherwise unchanged.
 
 - `new_descriptive()`: use
-  [`descriptive()`](https://fusarolimichele.github.io/DiAna_package/reference/descriptive.md),
+  [`descriptive()`](https://pvverse.github.io/DiAna/reference/descriptive.md),
   which now includes its features. Pass the tables with the `temp_*`
   arguments instead of `database`: for example `temp_demo = sample_Demo`
   for the sample data, or `temp_demo = import("DEMO", quarter = "25Q4")`

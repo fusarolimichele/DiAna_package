@@ -33,7 +33,7 @@ Otherwise get back to the ReadMe and follow the instructions.
 
 It is also recommended that you have read the previous vignettes. In
 particular, the [disproportionality analysis
-tutorial](https://fusarolimichele.github.io/DiAna_package/articles/Disproportionality_Analysis.md)
+tutorial](https://pvverse.github.io/DiAna/articles/Disproportionality_Analysis.md)
 is extremely recommended.
 
 ## Start the subproject

@@ -2,7 +2,7 @@
 
 This function plots the disproportionality trend over time for a given
 metric. Visualizes the results
-of[`disproportionality_trend()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_trend.md).
+of[`disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/disproportionality_trend.md).
 
 ## Usage
 
@@ -48,7 +48,7 @@ plots either the information component (IC) or the reporting odds ratio
 ## See also
 
 Other visualization functions:
-[`render_forest()`](https://fusarolimichele.github.io/DiAna_package/reference/render_forest.md)
+[`render_forest()`](https://pvverse.github.io/DiAna/reference/render_forest.md)
 
 ## Examples
 

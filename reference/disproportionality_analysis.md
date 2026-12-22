@@ -2,16 +2,16 @@
 
 performs disproportionality analysis and returns the results, which can
 be plotted using
-[`render_forest()`](https://fusarolimichele.github.io/DiAna_package/reference/render_forest.md).
+[`render_forest()`](https://pvverse.github.io/DiAna/reference/render_forest.md).
 Look at the DiAna website fore extensive tutorials to practically use
 the function
 (`vignette("Disproportionality Analysis", package = "DiAna")`) and to
 design and run disproportionality analysis based on expected biases
 (`vignette("Causal Inference", package = "DiAna")`) Contrary to
-[`disproportionality_comparison()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_comparison.md),
+[`disproportionality_comparison()`](https://pvverse.github.io/DiAna/reference/disproportionality_comparison.md),
 it calculates the association based on the Drug and Reac database, and
 not based on number of reports. See
-[`disproportionality_trend()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_trend.md)
+[`disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/disproportionality_trend.md)
 for investigating how disproportionality changed through time.
 
 ## Usage
@@ -133,8 +133,8 @@ detection.
 ## See also
 
 Other disproportionality functions:
-[`disproportionality_comparison()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_comparison.md),
-[`disproportionality_trend()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_trend.md)
+[`disproportionality_comparison()`](https://pvverse.github.io/DiAna/reference/disproportionality_comparison.md),
+[`disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/disproportionality_trend.md)
 
 ## Examples
 

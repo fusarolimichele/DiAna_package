@@ -72,7 +72,7 @@ your DiAna project in R Studio:
 ``` r
 
 install.packages("devtools")
-devtools::install_github("fusarolimichele/DiAna_package")
+devtools::install_github("PVverse/DiAna")
 ```
 
 It may be useful to run this command from time to time to download the
@@ -111,12 +111,12 @@ Some external sources are not available for download because they
 require subscription (e.g., MedDRA).
 
 **Troubleshooting:** if
-[`setup_DiAna()`](https://fusarolimichele.github.io/DiAna_package/reference/setup_DiAna.md)
+[`setup_DiAna()`](https://pvverse.github.io/DiAna/reference/setup_DiAna.md)
 fails at the extraction step (e.g., `unzip` cannot find or open the
 file), the data have usually been downloaded correctly into the `data`
 folder as `<quarter>.zip`. Extract the zip manually so that the `.rds`
 files end up in `data/<quarter>/` (e.g., `data/24Q1/DRUG.rds`), delete
 the zip, and then download the external sources by hand. See the
 *Troubleshooting* section of
-[`?setup_DiAna`](https://fusarolimichele.github.io/DiAna_package/reference/setup_DiAna.md)
+[`?setup_DiAna`](https://pvverse.github.io/DiAna/reference/setup_DiAna.md)
 for the commands.

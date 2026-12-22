@@ -2,7 +2,7 @@
 
 This function generates a forest plot visualization of disproportions
 visualizing the results of
-[`disproportionality_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_analysis.md).
+[`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md).
 
 ## Usage
 
@@ -115,7 +115,7 @@ A ggplot object representing the forest plot visualization.
 ## See also
 
 Other visualization functions:
-[`plot_disproportionality_trend()`](https://fusarolimichele.github.io/DiAna_package/reference/plot_disproportionality_trend.md)
+[`plot_disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/plot_disproportionality_trend.md)
 
 ## Examples
 

@@ -6,7 +6,7 @@ algorithms and is maintained by the Uppsala Monitoring Centre. PVgravID
 is not on CRAN; install it with
 `remotes::install_github("Uppsala-Monitoring-Centre/PVgravID")`. The
 article "Pregnancy analyses with PVgravID"
-(<https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html>)
+(<https://pvverse.github.io/DiAna/articles/PVgravID_extension.html>)
 shows how to use it with DiAna data.
 
 This function retrieves the identifiers of pregnancy-related reports
@@ -83,7 +83,7 @@ The PVgravID package:
 # Deprecated: use the PVgravID package instead.
 # On the sample data shipped with DiAna
 pids_pregnancy <- retrieve_pregnancy_pids(quarter = "sample")
-#> Warning: retrieve_pregnancy_pids() is deprecated and will be removed in the next release of DiAna. Use the PVgravID package instead: remotes::install_github("Uppsala-Monitoring-Centre/PVgravID"). See https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html
+#> Warning: retrieve_pregnancy_pids() is deprecated and will be removed in the next release of DiAna. Use the PVgravID package instead: remotes::install_github("Uppsala-Monitoring-Centre/PVgravID"). See https://pvverse.github.io/DiAna/articles/PVgravID_extension.html
 pids_pregnancy$medium_specificity
 #> [1] 209984413  90142505 122688521 141551261 172405551 186233281 196446181
 #> [8] 214536961 164548722

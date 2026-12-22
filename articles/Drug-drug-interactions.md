@@ -8,7 +8,7 @@ It compares the observed reporting of an event for a pair of drugs with
 the reporting expected under an additive model.
 
 The
-[`omega_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/omega_analysis.md)
+[`omega_analysis()`](https://pvverse.github.io/DiAna/reference/omega_analysis.md)
 function provides an interface for performing an Omega analysis directly
 from drug and reaction data. This vignette illustrates the use of the
 functions coming from `PVomega` with the sample data distributed with
@@ -17,7 +17,7 @@ functions coming from `PVomega` with the sample data distributed with
 ## Example using DiAna sample data
 
 The sample datasets included with `DiAna` can be used to explore
-[`omega_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/omega_analysis.md)
+[`omega_analysis()`](https://pvverse.github.io/DiAna/reference/omega_analysis.md)
 without importing an external pharmacovigilance database.
 
 ``` r

@@ -40,7 +40,7 @@ includes drug names and their occurrence percentages.
 
 ## See also
 
-[`import`](https://fusarolimichele.github.io/DiAna_package/reference/import.md)
+[`import`](https://pvverse.github.io/DiAna/reference/import.md)
 
 ## Examples
 

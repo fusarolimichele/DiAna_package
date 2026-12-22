@@ -4,7 +4,7 @@ DiAna does not analyze the raw FDA Adverse Event Reporting System
 (FAERS) files. It works on a cleaned version of FAERS that is rebuilt at
 every quarterly update and shared on the Open Science Framework (OSF),
 where
-[`setup_DiAna()`](https://fusarolimichele.github.io/DiAna_package/reference/setup_DiAna.md)
+[`setup_DiAna()`](https://pvverse.github.io/DiAna/reference/setup_DiAna.md)
 downloads it from. This article summarizes how that data is built and
 what to keep in mind when analyzing it.
 
@@ -45,7 +45,7 @@ cleaning turns it into a single, consistent database:
   study can decide whether to exclude them.
 - **Ready-to-use tables.** The result is split into the tables listed
   below, which
-  [`import()`](https://fusarolimichele.github.io/DiAna_package/reference/import.md)
+  [`import()`](https://pvverse.github.io/DiAna/reference/import.md)
   loads for each quarter.
 
 The rest of this article describes these steps in more detail.
@@ -133,9 +133,9 @@ The cleaning runs in this order:
 
 ## The tables you work with
 
-[`import()`](https://fusarolimichele.github.io/DiAna_package/reference/import.md)
-loads these tables for a quarter (the sample datasets shipped with
-DiAna, such as `sample_Demo`, have the same structure):
+[`import()`](https://pvverse.github.io/DiAna/reference/import.md) loads
+these tables for a quarter (the sample datasets shipped with DiAna, such
+as `sample_Demo`, have the same structure):
 
 | Table | One row per | Contents |
 |----|----|----|
@@ -155,21 +155,21 @@ DiAna, such as `sample_Demo`, have the same structure):
 - **Missing is not negative.** A report without a recorded outcome is
   not known to be non-serious; a missing sex or age is unknown. This is
   why
-  [`descriptive()`](https://fusarolimichele.github.io/DiAna_package/reference/descriptive.md)
+  [`descriptive()`](https://pvverse.github.io/DiAna/reference/descriptive.md)
   computes outcome percentages only among reports that record an
   outcome.
 - **Duplicates are flagged, not removed.** To exclude probable
   duplicates, restrict the analysis, for example
   `restriction = Demo[RB_duplicates == FALSE]$primaryid` in
-  [`disproportionality_analysis()`](https://fusarolimichele.github.io/DiAna_package/reference/disproportionality_analysis.md).
+  [`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md).
 - **Premarketing and literature reports are kept.** Exclude them with
   the `premarketing` and `literature` flags if your study requires it.
 - **Not every drug name is translated.** Untranslated names still count
   in the total number of reports. Check how your drug of interest is
   reported with
-  [`get_drugnames()`](https://fusarolimichele.github.io/DiAna_package/reference/get_drugnames.md),
+  [`get_drugnames()`](https://pvverse.github.io/DiAna/reference/get_drugnames.md),
   and correct the translation locally with
-  [`Fix_DiAna_dictionary_locally()`](https://fusarolimichele.github.io/DiAna_package/reference/Fix_DiAna_dictionary_locally.md)
+  [`Fix_DiAna_dictionary_locally()`](https://pvverse.github.io/DiAna/reference/Fix_DiAna_dictionary_locally.md)
   if needed.
 - **Dates before 2013 are less reliable.** Until 2012, incomplete dates
   were completed automatically when stored, which affects time trends
@@ -179,7 +179,7 @@ DiAna, such as `sample_Demo`, have the same structure):
   time to onset.
 - **Each quarter is a new release.** Analyses are reproducible only on
   the same quarter: record it (`FAERS_version`) and report it with
-  [`FAERS_quarter_specifics()`](https://fusarolimichele.github.io/DiAna_package/reference/FAERS_quarter_specifics.md).
+  [`FAERS_quarter_specifics()`](https://pvverse.github.io/DiAna/reference/FAERS_quarter_specifics.md).
 
 ## MedDRA
 
@@ -197,7 +197,7 @@ it requires a subscription, free for academics, from
     documentation](https://github.com/fusarolimichele/DiAna_cleaning/blob/main/DiAna_Documentation.pdf).
 3.  Save it in the `external_sources` folder of your DiAna project, and
     load it with
-    [`import_MedDRA()`](https://fusarolimichele.github.io/DiAna_package/reference/import_MedDRA.md).
+    [`import_MedDRA()`](https://pvverse.github.io/DiAna/reference/import_MedDRA.md).
 
 ``` r
 

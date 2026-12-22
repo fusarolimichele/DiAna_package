@@ -20,9 +20,9 @@ import_ATC(primary = TRUE, env = parent.frame())
 
   The environment where the table is assigned. Defaults to the
   environment
-  [`import()`](https://fusarolimichele.github.io/DiAna_package/reference/import.md)
-  is called from: your workspace when called from the console or a
-  script, or the calling function's own environment when called inside a
+  [`import()`](https://pvverse.github.io/DiAna/reference/import.md) is
+  called from: your workspace when called from the console or a script,
+  or the calling function's own environment when called inside a
   function.
 
 ## Value
