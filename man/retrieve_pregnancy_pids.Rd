@@ -25,7 +25,7 @@ pregnancy-identification algorithms and is maintained by the Uppsala
 Monitoring Centre. PVgravID is not on CRAN; install it with
 \code{remotes::install_github("Uppsala-Monitoring-Centre/PVgravID")}. The
 article "Pregnancy analyses with PVgravID"
-(\url{https://fusarolimichele.github.io/DiAna_package/articles/PVgravID_extension.html})
+(\url{https://pvverse.github.io/DiAna/articles/PVgravID_extension.html})
 shows how to use it with DiAna data.
 
 This function retrieves the identifiers of pregnancy-related reports from the FDA Adverse Event Reporting System (FAERS) for a specified quarter.

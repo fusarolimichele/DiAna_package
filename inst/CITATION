@@ -11,5 +11,5 @@ bibentry(
   ),
   year     = "2026",
   note     = paste("R package version", meta$Version),
-  url      = "https://fusarolimichele.github.io/DiAna_package/"
+  url      = "https://pvverse.github.io/DiAna/"
 )
