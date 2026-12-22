@@ -13,7 +13,7 @@ DiAna_quarter_urls <- c(
   "25Q1" = "https://osf.io/download/we635/",
   "25Q2" = "https://osf.io/download/f9cra/",
   "25Q3" = "https://osf.io/download/g5fkv/",
-  "25Q4" = "https://osf.io/download/sjyn4/"
+  "25Q4" = "https://osf.io/download/kaw2h/"
 )
 
 #' Set Up DiAna Environment
@@ -50,7 +50,7 @@ DiAna_quarter_urls <- c(
 #' ```
 #' download.file("https://osf.io/download/b2p7k/",
 #'   destfile = here::here("external_sources", "ATC_DiAna.csv"), mode = "wb")
-#' download.file("https://osf.io/download/n2dgz/",
+#' download.file("https://osf.io/download/svmdn/",
 #'   destfile = here::here("external_sources", "DiAna_dictionary.csv"), mode = "wb")
 #' download.file("https://osf.io/download/2tkf3/",
 #'   destfile = here::here("external_sources", "Countries.csv"), mode = "wb")
@@ -99,7 +99,7 @@ setup_DiAna <- function(quarter = "23Q1", timeout = 100000) {
 
   external_files <- c(
     "ATC_DiAna.csv" = "https://osf.io/download/b2p7k/",
-    "DiAna_dictionary.csv" = "https://osf.io/download/n2dgz/",
+    "DiAna_dictionary.csv" = "https://osf.io/download/svmdn/",
     "Countries.csv" = "https://osf.io/download/2tkf3/"
   )
   for (file_name in names(external_files)) {
