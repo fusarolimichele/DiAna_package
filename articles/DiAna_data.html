@@ -86,11 +86,10 @@ where <code><a href="../reference/setup_DiAna.html">setup_DiAna()</a></code> dow
 summarizes how that data is built and what to keep in mind when
 analyzing it.</p>
 <p>The code of every step is in the <a href="https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning" class="external-link"><code>data-raw/cleaning</code></a>
-folder of the DiAna repository. The reasoning behind each choice is
-described in more detail in the <a href="https://github.com/fusarolimichele/DiAna_cleaning/blob/main/DiAna_Documentation.pdf" class="external-link">documentation</a>
-of the earlier version of the cleaning, now archived. To cite the
-cleaned data: Fusaroli M, Giunchi V. DiAna: Repository for FAERS
-cleaning and analysis. 2023. <a href="https://doi.org/10.17605/OSF.IO/ZQU89" class="external-link">doi:10.17605/OSF.IO/ZQU89</a>.</p>
+folder of the DiAna repository. The reasons behind the main choices are
+in <a href="#why-it-is-cleaned-this-way">Why it is cleaned this way</a>.
+To cite the cleaned data: Fusaroli M, Giunchi V. DiAna: Repository for
+FAERS cleaning and analysis. 2023. <a href="https://doi.org/10.17605/OSF.IO/ZQU89" class="external-link">doi:10.17605/OSF.IO/ZQU89</a>.</p>
 <div class="section level2">
 <h2 id="the-cleaning-in-brief">The cleaning in brief<a class="anchor" aria-label="anchor" href="#the-cleaning-in-brief"></a>
 </h2>
@@ -171,9 +170,9 @@ several. THER and INDI link to DRUG through <code>primaryid</code> and
 <ol style="list-style-type: decimal">
 <li>
 <strong>Download and storage.</strong> All quarterly ASCII files are
-downloaded and converted to R’s <code>.rds</code> format. Known
-formatting errors are corrected (for example missing line breaks in
-three DRUG files of 2011).</li>
+downloaded and stored in a compact format (Parquet). Known formatting
+errors are corrected (for example missing line breaks in three DRUG
+files of 2011).</li>
 <li>
 <strong>Merging the quarters.</strong> For each table, all LAERS and
 FAERS quarters are merged into one. Variable names are standardized,
@@ -209,8 +208,8 @@ names.</li>
 kept.</li>
 <li>
 <strong>Dates</strong>: dates before 1985 or after the end of the
-quarter become missing. Incomplete dates (year only, or year and month)
-are kept as they are rather than completed, to avoid inventing
+latest quarter become missing. Incomplete dates (year only, or year and
+month) are kept as they are rather than completed, to avoid inventing
 precision.</li>
 <li>
 <strong>Therapy</strong>: durations are converted to days, and
@@ -255,6 +254,178 @@ recent report is not flagged.</li>
 <li>
 <strong>Splitting into the DiAna tables</strong> listed below.</li>
 </ol>
+</div>
+<div class="section level2">
+<h2 id="why-it-is-cleaned-this-way">Why it is cleaned this way<a class="anchor" aria-label="anchor" href="#why-it-is-cleaned-this-way"></a>
+</h2>
+<p>Many cleaning choices have no single right answer. These are the
+reasons behind the main ones, so that you can judge whether they suit
+your study. The counts refer to the data up to 25Q4 or 26Q1.</p>
+<div class="section level3">
+<h3 id="reading-and-merging-the-files">Reading and merging the files<a class="anchor" aria-label="anchor" href="#reading-and-merging-the-files"></a>
+</h3>
+<ul>
+<li>
+<strong>Quotes and <code>#</code> are read as plain text.</strong>
+They appear inside drug names and other free text, and treating them as
+special characters breaks rows.</li>
+<li>
+<strong>Three DRUG files (11Q2, 11Q3 and 11Q4) are
+repaired.</strong> In each, a missing line break joins two records into
+one.</li>
+<li>
+<strong>Images, confidentiality flags and dates of death are left
+out.</strong> They exist only in LAERS, and FAERS dropped them, mainly
+for privacy.</li>
+<li>
+<strong>Rows without an event, indication or outcome are
+removed</strong> from REAC, INDI and OUTC, because they carry no
+information.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="events-and-indications">Events and indications<a class="anchor" aria-label="anchor" href="#events-and-indications"></a>
+</h3>
+<p>FAERS should contain only MedDRA Preferred Terms, but reports keep
+the terms of the MedDRA version in use when they were coded, and some
+contain Low Level Terms or misspellings. Terms are looked up in this
+order: current PTs, Low Level Terms (current ones first), then a list of
+manual corrections. A few corrections come before MedDRA, where its link
+is wrong for FAERS: “aplasia” is linked to “congenital aplasia”, but is
+mostly reported for bone marrow aplasia after chemotherapy. Terms that
+are still not found are kept as reported.</p>
+</div>
+<div class="section level3">
+<h3 id="drugs">Drugs<a class="anchor" aria-label="anchor" href="#drugs"></a>
+</h3>
+<p>Drug names are free text: brand names, ingredients, abbreviations and
+misspellings of the same drug would otherwise count as different drugs.
+The <a href="https://doi.org/10.1007/s40264-023-01391-4" class="external-link">DiAna
+dictionary</a> makes the translation open, so that it can be checked,
+corrected and reproduced.</p>
+<ul>
+<li>
+<strong>Combinations are split into ingredients</strong>, so that
+each ingredient can be studied whichever product it was taken in.</li>
+<li>
+<strong>Names that are not translated are kept</strong>, with “drug
+translation not found” as <code>substance</code>, so that their reports
+still count in the totals and the names can be translated later.
+“Unspecified” drugs are kept too.</li>
+<li>
+<strong>Names with a <code>?</code> are tried with a hyphen, a
+space, an apostrophe or nothing in its place</strong>, because the FDA
+writes <code>?</code> for characters it cannot store
+(e.g. “co?careldopa”).</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="sex-age-and-weight">Sex, age and weight<a class="anchor" aria-label="anchor" href="#sex-age-and-weight"></a>
+</h3>
+<ul>
+<li>
+<strong>Sex.</strong> The FDA documentation allows F, M and UNK.
+Other codes also appear: NS (about 109,000 reports until 14Q2), and P, I
+and T (340 reports, all from 2019 and all sent by FDA-CTU). Their
+meaning is not documented, so they become missing rather than being
+guessed.</li>
+<li>
+<strong>Missing units.</strong> An age without a unit is read as
+years, and a weight without a unit as kilograms, the most common
+units.</li>
+<li>
+<strong>Negative ages and weights are made positive</strong>, as the
+minus sign is most likely a typing error (e.g. “-08”).</li>
+<li>
+<strong>Limits.</strong> 122 years is the oldest documented human
+age and 635 kg the heaviest documented weight, so higher values must be
+errors. This includes ages such as “60 decades”: probably 60 years, but
+it cannot be known.</li>
+<li>
+<strong>Age groups are recomputed</strong> because the reported
+group does not always agree with the reported age: neonate (under 28
+days), infant (up to 1 year), child (2-11), teenager (12-17), adult
+(18-64) and elderly (65 or more).</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="dates-durations-and-time-to-onset">Dates, durations and time to onset<a class="anchor" aria-label="anchor" href="#dates-durations-and-time-to-onset"></a>
+</h3>
+<ul>
+<li>
+<strong>Incomplete dates are not completed.</strong> Turning “2015”
+into 1 January 2015 would create false precision, and false peaks on the
+first day of months and years. They still give the year, but durations
+and times to onset are computed only from complete dates.</li>
+<li>
+<strong>The duration comes from the start and end dates when both
+are complete</strong>, and otherwise from the reported duration. The two
+mostly differ by rounding, since the FDA sometimes counts the first day
+as 0 and DiAna counts it as 1. Reported durations over 50 years become
+missing.</li>
+<li>
+<strong>Time to onset has one event date per report.</strong> FAERS
+records a single date even when there are several events, so the time to
+onset describes the report, not each event.</li>
+<li>
+<strong>Null or negative times to onset are removed only for events
+before 2013</strong>, when incomplete dates were completed automatically
+and are unreliable. Later ones are kept, because they may be true: the
+drug may have been started after the event, for example to treat it.
+They are about 19% of the recorded times to onset, so consider a
+sensitivity analysis without them.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="route-dose-form-and-frequency">Route, dose form and frequency<a class="anchor" aria-label="anchor" href="#route-dose-form-and-frequency"></a>
+</h3>
+<p>These fields are free text and are translated with manually reviewed
+lists. When the route is missing, it is inferred from the dose form
+where possible. Amounts are left as reported: their unit is often the
+dose form (e.g. “1 tablet”), so they can only be standardized drug by
+drug.</p>
+</div>
+<div class="section level3">
+<h3 id="which-reports-are-removed-and-which-are-only-flagged">Which reports are removed, and which are only flagged<a class="anchor" aria-label="anchor" href="#which-reports-are-removed-and-which-are-only-flagged"></a>
+</h3>
+<p>DiAna <strong>removes</strong> a report when it is clearly superseded
+or unusable, and only <strong>flags</strong> it when that is a matter of
+judgment.</p>
+<ul>
+<li>
+<strong>Nullified reports</strong> are removed because the FDA or
+the manufacturer withdrew them, for example after merging two cases.
+This also keeps the data closer to the FDA public dashboard.</li>
+<li>
+<strong>Earlier versions of a case</strong> are removed because each
+version replaces the previous one.</li>
+<li>
+<strong>Reports with the same manufacturer number and the same
+manufacturer</strong> are treated as the same case, and the most recent
+is kept. They can differ more than two versions of a case do, but most
+likely describe the same one.</li>
+<li>
+<strong>Reports without a drug or an event</strong> are removed
+because the FDA requires both for a valid report. “No medication” does
+not count as a drug, nor “no adverse event” as an event, while drugs
+that are not translated or are “unspecified” do count.</li>
+<li>
+<strong>Premarketing and literature reports are flagged</strong>,
+because whether they belong in an analysis depends on the question.
+Premarketing reports are recognized from the drug name (e.g. a
+development code or a placebo), so some may be missed.</li>
+<li>
+<strong>Probable duplicates are flagged</strong>, because different
+patients can share all the compared fields, especially when many are
+missing. <code>RB_duplicates</code> compares all the drugs and is the
+more cautious (18% of reports up to 25Q4);
+<code>RB_duplicates_only_susp</code> compares only the suspected drugs
+and flags more (21%). Drugs that are not translated or are “unspecified”
+are not compared, because they do not say which drug was taken: reports
+are matched on the rest. Both flags need identical values, so duplicates
+with a typing error or a missing field in one copy are not found.</li>
+</ul>
+</div>
 </div>
 <div class="section level2">
 <h2 id="the-tables-you-work-with">The tables you work with<a class="anchor" aria-label="anchor" href="#the-tables-you-work-with"></a>
@@ -348,10 +519,14 @@ Exclude them with the <code>premarketing</code> and
 <code>literature</code> flags if your study requires it.</li>
 <li>
 <strong>Not every drug name is translated.</strong> Untranslated
-names still count in the total number of reports. Check how your drug of
-interest is reported with <code><a href="../reference/get_drugnames.html">get_drugnames()</a></code>, and correct the
-translation locally with <code><a href="../reference/Fix_DiAna_dictionary_locally.html">Fix_DiAna_dictionary_locally()</a></code> if
-needed.</li>
+names have “drug translation not found” as <code>substance</code>, and
+still count in the total number of reports. This label and “unspecified”
+are not drugs: leave them out when you count or list substances. To see
+the names behind the label, use
+<code>get_drugnames("drug translation not found")</code>. Check how your
+drug of interest is reported with <code><a href="../reference/get_drugnames.html">get_drugnames()</a></code>, and
+correct the translation locally with
+<code><a href="../reference/Fix_DiAna_dictionary_locally.html">Fix_DiAna_dictionary_locally()</a></code> if needed.</li>
 <li>
 <strong>Dates before 2013 are less reliable.</strong> Until 2012,
 incomplete dates were completed automatically when stored, which affects
