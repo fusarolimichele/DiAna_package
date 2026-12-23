@@ -59,7 +59,8 @@ DiAna_data/
 **To reuse quarters you already have**, also copy these folders, including the
 `.csv` files in them:
 
-- `data_raw/` (`faers_zip/` and `faers_ascii/`): `01` does not download them again.
+- `data_raw/`: `01` does not download them again. The extracted files in
+  `faers_ascii/` are enough; the zips in `faers_zip/` are optional.
 - `data_stage/`: `02` does not read them again. Without `data_raw/`, start with
   `--from 03`.
 

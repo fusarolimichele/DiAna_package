@@ -77,7 +77,12 @@ for (i in seq_len(nrow(links_dt))) {
   message(sprintf(" quarter: %s", ifelse(is.na(quarter_id), "NA", quarter_id)))
   
   redo <- sub("^20", "", quarter_id) %in% redo_quarters
-  dl <- download_zip(url, zip_path, overwrite = redo)
+  dl <- if (!redo && !file.exists(zip_path) && is_complete_quarter(extract_dir)) {
+    # The zip is only needed to extract the files
+    list(ok = TRUE, downloaded = FALSE, notes = "no zip, but already extracted")
+  } else {
+    download_zip(url, zip_path, overwrite = redo)
+  }
   
   zip_bytes <- if (file.exists(zip_path)) file.info(zip_path)$size else NA_real_
   
@@ -228,19 +233,15 @@ if (nrow(failed) > 0L) {
 }
 pass("OK: every quarter was downloaded and extracted.")
 
-# ZIP existence where download_ok is TRUE
-zip_missing <- manifest[download_ok == TRUE & !file.exists(zip_path)]
-if (nrow(zip_missing) > 0L) {
-  fail("Some manifest rows have download_ok=TRUE but ZIP file is missing locally.")
-}
-pass("OK: ZIP presence agrees with manifest status.")
-
 # Extract directory existence where extract_ok is TRUE
 extract_missing <- manifest[extract_ok == TRUE & !dir.exists(extract_dir)]
 if (nrow(extract_missing) > 0L) {
   fail("Some manifest rows have extract_ok=TRUE but extract_dir is missing locally.")
 }
 pass("OK: extract directory presence agrees with manifest status.")
+
+no_zip <- manifest[!file.exists(zip_path), .N]
+if (no_zip > 0L) message(sprintf("%d quarter(s) are extracted but have no zip, which is fine.", no_zip))
 
 # TXT count > 0
 txt_files <- list.files(
