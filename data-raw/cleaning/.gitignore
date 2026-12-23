@@ -1,0 +1,9 @@
+# Data and licensed or large dictionaries belong in DIANA_CLEANING_DATA, outside
+# the repository. Ignored here in case they are ever put in this folder.
+data_*/
+external/MedDRA/
+external/DiAna_dictionary/
+external/manual_fix/drug_fixed.csv
+MedDRA_setup/*
+!MedDRA_setup/*.R
+!MedDRA_setup/*.sql
