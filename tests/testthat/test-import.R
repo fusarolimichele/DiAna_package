@@ -79,6 +79,41 @@ test_that("import_MedDRA() reads the dictionary, removes duplicates and assigns 
   expect_true(exists("MedDRA", inherits = FALSE))
 })
 
+test_that("import_MedDRA() keeps only primary SOCs unless asked otherwise", {
+  root <- tempfile("diana_")
+  dir.create(file.path(root, "external_sources"), recursive = TRUE)
+  local_mocked_bindings(diana_root = function() root)
+  write_meddra <- function(x, file) {
+    write.table(x, file.path(root, "external_sources", file), sep = ";", row.names = FALSE)
+  }
+  full <- data.frame(
+    soc = c("SOC A", "SOC A", "SOC B"), hlgt = c("HLGT a", "HLGT a", "HLGT b"),
+    hlt = c("HLT a", "HLT a", "HLT b"), pt = "Nausea",
+    primary_soc = c(TRUE, TRUE, FALSE), llt = c("Nausea", "Feeling sick", "Nausea")
+  )
+
+  # only the file of earlier versions
+  write_meddra(fake_meddra_file, "meddra_primary.csv")
+  expect_error(import_MedDRA(primary = FALSE), "needs external_sources/meddra.csv")
+
+  # a meddra.csv without primary_soc: the earlier file is still used
+  write_meddra(full[names(full) != "primary_soc"], "meddra.csv")
+  expect_equal(import_MedDRA()$pt, c("nausea", "vomiting"))
+  expect_equal(import_MedDRA(primary = FALSE)$soc, c("soc a", "soc b"))
+
+  # the full file is preferred
+  write_meddra(full, "meddra.csv")
+  res <- import_MedDRA()
+  expect_named(res, c("soc", "hlgt", "hlt", "pt"))
+  expect_equal(unlist(res, use.names = FALSE), c("soc a", "hlgt a", "hlt a", "nausea"))
+  expect_equal(import_MedDRA(primary = FALSE)$primary_soc, c(TRUE, FALSE))
+
+  # neither file can tell the primary SOC
+  file.remove(file.path(root, "external_sources", "meddra_primary.csv"))
+  write_meddra(full[names(full) != "primary_soc"], "meddra.csv")
+  expect_error(import_MedDRA(), "no column primary_soc")
+})
+
 test_that("import_ATC() keeps only primary codes unless asked otherwise", {
   local_mocked_bindings(diana_root = function() fake_root)
   expect_equal(nrow(import_ATC()), 1)

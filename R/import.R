@@ -67,41 +67,67 @@ import <- function(df_name, quarter = FAERS_version, pids = NA, save_in_environm
 #' This function imports MedDRA (Medical Dictionary for Regulatory Activities) data from a CSV file and assigns it as `MedDRA` in `env`.
 #'
 #' @inheritParams import
-#' @return A data table containing MedDRA data.
+#' @param primary Logical: keep only the primary SOC of each PT? Default `TRUE`,
+#'   so that each event counts once. `FALSE` returns every SOC a PT belongs to,
+#'   e.g. to find all the PTs under a SOC. Do not use it to count or to perform
+#'   disproportionality analyses by SOC, HLGT or HLT: a PT would count several times.
+#' @return A data.table with columns soc, hlgt, hlt and pt, in lowercase. With
+#'   `primary = FALSE`, also `primary_soc`, if the file has it.
 #' @importFrom dplyr distinct
 #' @importFrom here here
 #' @importFrom readr read_delim
 #' @details
-#' This function reads MedDRA data from a CSV file located at the path specified by `here()/external_sources/meddra_primary.csv`.
-#' If the file does not exist, it will stop execution and provide instructions on how to obtain MedDRA data.
-#' If the file exists, it will load the data, select specific columns (def, soc, hlgt, hlt, pt), remove duplicates, and assign it as `MedDRA` in `env` (by default, the environment it is called from).
+#' The function reads `here()/external_sources/meddra.csv`, which has every SOC of
+#' each PT and a column `primary_soc` that marks the primary one.
+#' If that file is missing or has no `primary_soc`, `primary = TRUE` reads
+#' `meddra_primary.csv`, the file used by earlier versions of DiAna, which has
+#' only the primary SOCs (and the additional column `def`).
+#' If neither can be used, it stops and explains how to obtain the MedDRA data.
 #'
 #' @seealso
-#' You can find more information and instructions for obtaining MedDRA data at https://github.com/fusarolimichele/DiAna_cleaning.
+#' The article "Where the DiAna data comes from" explains how to prepare this file from your MedDRA release: <https://pvverse.github.io/DiAna/articles/DiAna_data.html#meddra>.
 #'
 #' @examples
-#' # This example requires a specific file that can only be available with a MeDRA subscription.
-#' if (file.exists(file.path(here::here(), "external_sources", "meddra_primary.csv"))) {
+#' # This example requires a specific file that can only be available with a MedDRA subscription.
+#' if (file.exists(file.path(here::here(), "external_sources", "meddra.csv"))) {
 #'   import_MedDRA()
 #' }
 #'
 #' @export
 
-import_MedDRA <- function(env = parent.frame()) {
-  path <- file.path(diana_root(), "external_sources", "meddra_primary.csv")
-  if (!file.exists(path)) {
-    stop("The MedDRA is not available with DiAna since the subscription must be done with MEDDRA MSSO.
-         Once MedDRA is downloaded, you can use the steps provided in https://github.com/fusarolimichele/DiAna_cleaning
-         to make it ready for download.")
-  } else {
-    suppressMessages(MedDRA <- setDT(
-      readr::read_delim(path,
-        ";",
-        escape_double = FALSE, trim_ws = TRUE, show_col_types = FALSE
-      )
-    )[, .(def, soc, hlgt, hlt, pt)] %>% dplyr::distinct())
-    assign("MedDRA", MedDRA, envir = env)
+import_MedDRA <- function(env = parent.frame(), primary = TRUE) {
+  folder <- file.path(diana_root(), "external_sources")
+  path <- file.path(folder, "meddra.csv")
+  old_path <- file.path(folder, "meddra_primary.csv")
+  how_to <- "See https://pvverse.github.io/DiAna/articles/DiAna_data.html#meddra to prepare external_sources/meddra.csv."
+  read_meddra <- function(path) {
+    suppressMessages(setDT(readr::read_delim(path, ";",
+      escape_double = FALSE, trim_ws = TRUE, show_col_types = FALSE
+    )))
   }
+
+  MedDRA <- if (file.exists(path)) read_meddra(path)
+  if (primary && !"primary_soc" %in% names(MedDRA)) {
+    if (file.exists(old_path)) {
+      MedDRA <- read_meddra(old_path)[, .(def, soc, hlgt, hlt, pt)]
+    } else if (!is.null(MedDRA)) {
+      stop("external_sources/meddra.csv has no column primary_soc, needed to keep only the primary SOC of each PT. ", how_to)
+    }
+  } else if (!is.null(MedDRA)) {
+    if (primary) MedDRA <- MedDRA[toupper(primary_soc) == "TRUE"]
+    names_cols <- c("soc", "hlgt", "hlt", "pt")
+    MedDRA <- MedDRA[, intersect(c(names_cols, if (!primary) "primary_soc"), names(MedDRA)), with = FALSE]
+    MedDRA[, (names_cols) := lapply(.SD, tolower), .SDcols = names_cols]
+  }
+  if (is.null(MedDRA)) {
+    if (file.exists(old_path)) {
+      stop("primary = FALSE needs external_sources/meddra.csv: meddra_primary.csv has only the primary SOCs. ", how_to)
+    }
+    stop("The MedDRA is not available with DiAna since the subscription must be done with MEDDRA MSSO. ", how_to)
+  }
+
+  MedDRA <- dplyr::distinct(MedDRA)
+  assign("MedDRA", MedDRA, envir = env)
   invisible(MedDRA)
 }
 

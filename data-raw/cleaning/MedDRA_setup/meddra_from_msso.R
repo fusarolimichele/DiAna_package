@@ -10,6 +10,10 @@
 #   (default: the MedAscii folder found in external/MedDRA/ of the data folder,
 #   also inside the folder of a release)
 #
+#   To prepare the file only for import_MedDRA(), without the cleaning pipeline
+#   (no data folder or settings needed), give also the file to write:
+#   Rscript meddra_from_msso.R path/to/MedAscii path/to/external_sources/meddra.csv
+#
 # Inputs (MedAscii/, '$'-separated, no header):
 #   soc.asc       soc_code $ soc_name $ ...
 #   soc_hlgt.asc  soc_code $ hlgt_code
@@ -47,12 +51,18 @@ suppressPackageStartupMessages({
   library(data.table)
 })
 
-# Run from the root of the DiAna package. Settings are in config.yaml, paths in
-# R/helpers/config.R.
-source(file.path("data-raw", "cleaning", "R", "helpers", "config.R"))
-source(file.path(HELPERS_DIR, "utils.R"))
-
 args <- commandArgs(trailingOnly = TRUE)
+standalone <- length(args) == 2L    # both input and output given
+
+if (standalone) {
+  fail <- function(...) stop(sprintf(...), call. = FALSE)
+} else {
+  # Run from the root of the DiAna package. Settings are in config.yaml, paths in
+  # R/helpers/config.R.
+  source(file.path("data-raw", "cleaning", "R", "helpers", "config.R"))
+  source(file.path(HELPERS_DIR, "utils.R"))
+}
+
 if (length(args)) {
   MSSO_DIR <- args[1]
 } else {
@@ -64,7 +74,8 @@ if (length(args)) {
   }
   MSSO_DIR <- found
 }
-OUT_CSV  <- MEDDRA_CSV
+OUT_CSV <- if (standalone) args[2] else MEDDRA_CSV
+if (!dir.exists(dirname(OUT_CSV))) fail("The folder %s does not exist.", dirname(OUT_CSV))
 
 # ------------------------------- helpers ------------------------------------- #
 
@@ -196,6 +207,11 @@ message(sprintf("Written %s: %d rows | %d SOC | %d HLGT | %d HLT | %d PT | %d LL
                 OUT_CSV, nrow(out), uniqueN(out$soc_code), uniqueN(out$hlgt_code),
                 uniqueN(out$hlt_code), uniqueN(out$pt_code), uniqueN(out$llt_code),
                 uniqueN(out[llt_current == "N", llt_code])))
+
+if (standalone) {
+  message("Next: load it with import_MedDRA(). MedDRA is licensed: do not share this file.")
+  quit(save = "no")
+}
 
 # ------------------------------- version ------------------------------------- #
 

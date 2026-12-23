@@ -24,7 +24,7 @@ utils::globalVariables(c(
   "N_Class4", "label_Class4", "N_substance",
   "label_substance", "Substance", "code", "primary_code",
   "Lvl4", "Class4", "Lvl3", "Class3", "Lvl2", "Class2", "Lvl1",
-  "Class1", "def", "soc", "hlgt", "pt", "hlt", "indi_pt",
+  "Class1", "def", "primary_soc", "soc", "hlgt", "pt", "hlt", "indi_pt",
   "value", "s2", "KSD", "period", "median", "lower", "upper",
   "color", "V1", "drug_rec_act", "pt_rechallenged",
   "rpsr_cod", "dose", "dose_amt", "dose_unit", "dose_freq",

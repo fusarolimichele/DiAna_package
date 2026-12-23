@@ -86,6 +86,27 @@ is_complete_zip <- function(path) {
   !is.null(contents) && nrow(contents) > 0L
 }
 
+# TRUE if an extracted quarter has every table and no file is cut off (FDA files
+# end with a line break).
+is_complete_quarter <- function(extract_dir) {
+  files <- list.files(extract_dir, pattern = "\\.txt$", recursive = TRUE,
+                      full.names = TRUE, ignore.case = TRUE)
+  tables <- c("DEMO", "DRUG", "REAC", "INDI", "OUTC", "THER", "RPSR")
+  table_of <- toupper(substr(basename(files), 1, 4))
+  files <- files[table_of %in% tables]
+  if (!all(tables %in% table_of)) return(FALSE)
+
+  ends_with_break <- function(path) {
+    size <- file.size(path)
+    if (is.na(size) || size == 0) return(FALSE)
+    con <- file(path, open = "rb")
+    on.exit(close(con))
+    seek(con, size - 1)
+    identical(readBin(con, "raw", 1L), as.raw(0x0a))
+  }
+  all(vapply(files, ends_with_break, NA))
+}
+
 # Download a zip, unless a complete copy exists already. The file only gets its
 # final name once it is complete, so an interrupted download is never mistaken
 # for a good one.
@@ -142,19 +163,16 @@ normalize_extracted_filenames <- function(extract_dir) {
   invisible(NULL)
 }
 
-# Unzip into extract_dir (skips a folder that already has files, unless
+# Unzip into extract_dir (skips a quarter that is already complete, unless
 # overwrite). Files are extracted next to the zip first and moved only if all
 # went well, so a failed extraction leaves no partial quarter behind.
 extract_zip <- function(zip_path, extract_dir, overwrite = FALSE) {
-  if (dir.exists(extract_dir) && !overwrite) {
-    existing_files <- list.files(extract_dir, recursive = TRUE, all.files = TRUE)
-    if (length(existing_files) > 0L) {
-      return(list(
-        ok = TRUE,
-        extracted = FALSE,
-        notes = "extract dir already populated"
-      ))
-    }
+  if (!overwrite && is_complete_quarter(extract_dir)) {
+    return(list(
+      ok = TRUE,
+      extracted = FALSE,
+      notes = "already extracted"
+    ))
   }
   
   part_dir <- paste0(zip_path, "_extracting")

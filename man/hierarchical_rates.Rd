@@ -56,7 +56,7 @@ and writes the result to a xlsx file.
 \examples{
 # The following examples require the MedDRA and the ATC to be available
 pids <- sample_Demo$primaryid
-if (file.exists(file.path(here::here(), "external_sources", "meddra_primary.csv"))) {
+if (file.exists(file.path(here::here(), "external_sources", "meddra.csv"))) {
   MedDRA <- import_MedDRA()
   hierarchical_rates(pids, "reaction", temp_meddra = MedDRA, temp_reac = sample_Reac)
   hierarchical_rates(pids, "indication", temp_meddra = MedDRA, temp_indi = sample_Indi)

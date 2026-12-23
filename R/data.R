@@ -34,7 +34,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Demo"
 
 #' Sample dataset containing events (suspected adverse drug reactions) and related information.
@@ -61,7 +61,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Reac"
 
 #' Sample dataset containing indications for using reported drugs.
@@ -89,7 +89,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Indi"
 
 #' Sample Data on Individual Outcomes
@@ -114,7 +114,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Outc"
 
 #' Sample Data on Therapy Details
@@ -144,7 +144,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Ther"
 
 #' Sample Data on Drug Doses
@@ -177,7 +177,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Doses"
 
 #' Sample Data on Drug Administration
@@ -204,7 +204,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Drug"
 
 #' Sample Data on Drug Names before standardization
@@ -232,7 +232,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Drug_Name"
 
 #' Sample Supplementary Demographic Data
@@ -270,7 +270,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Demo_Supp"
 
 #' Sample Supplementary Drug Information
@@ -302,7 +302,7 @@
 #' every table. They show the structure of the data and are used in examples
 #' and tests; they are not representative of FAERS for analysis. See
 #' `data-raw/sample_data.R` in the package repository.
-#' @source https://github.com/fusarolimichele/DiAna_cleaning
+#' @source https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning
 "sample_Drug_Supp"
 
 #' Country Dictionary Dataset

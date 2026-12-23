@@ -4,32 +4,41 @@
 \alias{import_MedDRA}
 \title{Import MedDRA Data}
 \usage{
-import_MedDRA(env = parent.frame())
+import_MedDRA(env = parent.frame(), primary = TRUE)
 }
 \arguments{
 \item{env}{The environment where the table is assigned. Defaults to the
 environment \code{import()} is called from: your workspace when called from the
 console or a script, or the calling function's own environment when
 called inside a function.}
+
+\item{primary}{Logical: keep only the primary SOC of each PT? Default \code{TRUE},
+so that each event counts once. \code{FALSE} returns every SOC a PT belongs to,
+e.g. to find all the PTs under a SOC. Do not use it to count or to perform
+disproportionality analyses by SOC, HLGT or HLT: a PT would count several times.}
 }
 \value{
-A data table containing MedDRA data.
+A data.table with columns soc, hlgt, hlt and pt, in lowercase. With
+\code{primary = FALSE}, also \code{primary_soc}, if the file has it.
 }
 \description{
 This function imports MedDRA (Medical Dictionary for Regulatory Activities) data from a CSV file and assigns it as \code{MedDRA} in \code{env}.
 }
 \details{
-This function reads MedDRA data from a CSV file located at the path specified by \code{here()/external_sources/meddra_primary.csv}.
-If the file does not exist, it will stop execution and provide instructions on how to obtain MedDRA data.
-If the file exists, it will load the data, select specific columns (def, soc, hlgt, hlt, pt), remove duplicates, and assign it as \code{MedDRA} in \code{env} (by default, the environment it is called from).
+The function reads \code{here()/external_sources/meddra.csv}, which has every SOC of
+each PT and a column \code{primary_soc} that marks the primary one.
+If that file is missing or has no \code{primary_soc}, \code{primary = TRUE} reads
+\code{meddra_primary.csv}, the file used by earlier versions of DiAna, which has
+only the primary SOCs (and the additional column \code{def}).
+If neither can be used, it stops and explains how to obtain the MedDRA data.
 }
 \examples{
-# This example requires a specific file that can only be available with a MeDRA subscription.
-if (file.exists(file.path(here::here(), "external_sources", "meddra_primary.csv"))) {
+# This example requires a specific file that can only be available with a MedDRA subscription.
+if (file.exists(file.path(here::here(), "external_sources", "meddra.csv"))) {
   import_MedDRA()
 }
 
 }
 \seealso{
-You can find more information and instructions for obtaining MedDRA data at https://github.com/fusarolimichele/DiAna_cleaning.
+The article "Where the DiAna data comes from" explains how to prepare this file from your MedDRA release: \url{https://pvverse.github.io/DiAna/articles/DiAna_data.html#meddra}.
 }
