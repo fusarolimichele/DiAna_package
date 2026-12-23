@@ -31,7 +31,7 @@
 #     duplicate flagging stage (RB_duplicates / RB_duplicates_only_susp).
 #   - Non-DEMO tables are filtered by canonical (primaryid, quarter), not
 #     by primaryid alone, to avoid reintroducing cross-quarter rows.
-#   - The script is restart-friendlier than the original monolith:
+#   - The script is restart-friendly:
 #       * manifest rows are upserted by (table, quarter)
 #       * key assertions fail fast on schema problems
 # ------------------------------------------------------------------------------
@@ -205,11 +205,11 @@ if (nrow(deleted_manifest)) {
 for (tbl_name in PRIMARYID_TABLES) {
   message("Writing master ", tbl_name, "...")
   tbl_manifest <- stream_filter_write_primaryid_table(clean_index, tbl_name, surviving_keys)
-  
+
   if (nrow(tbl_manifest)) {
     manifest <- upsert_manifest(manifest, tbl_manifest, MASTER_MANIFEST_SPEC)
     save_manifest(manifest, MANIFEST_CSV)
-    
+
     counts_list[[length(counts_list) + 1L]] <- tbl_manifest[, .(
       step = paste0("master_", tbl_name, "_written"),
       n_rows = sum(fifelse(is.na(written_rows), 0L, written_rows))

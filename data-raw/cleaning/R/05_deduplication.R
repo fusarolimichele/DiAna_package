@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# Script: 05_rule_based_dedup.R
+# Script: 05_deduplication.R
 # Purpose:
 #   Add rule-based duplicate flags to the canonical FAERS master DEMO layer.
 #
@@ -20,11 +20,6 @@
 #
 # Notes:
 #   - This is a flagging step, not a filtering step.
-#   - The audit asked to preserve the old duplicate-key construction:
-#       * paste0(..., collapse = "; ")
-#       * order(pt) / order(substance) before collapsing
-#       * temp <- temp[order(fda_dt)] before grouping
-#       * .GRP grouping semantics, including NA grouping
 #   - This stage is global and memory-heavy by design.
 # ------------------------------------------------------------------------------
 

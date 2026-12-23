@@ -2,7 +2,7 @@
 # Script: 06b_legacy_tables.R
 # Purpose:
 #   Reshape the consolidated master tables (data_rds/) into the legacy table
-#   structure matching old_cleaning_scriptv2.R's final output.
+#   structure (i.e., the DiAna Data Model).
 #
 # Inputs:
 #   - data_rds/DEMO.rds/.parquet
