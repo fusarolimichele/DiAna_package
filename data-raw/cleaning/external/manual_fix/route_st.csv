@@ -1,0 +1,337 @@
+;route;route_st;N;to_review
+24;vaginal;vaginal;66732;NA
+106;vaginal use;vaginal;67;NA
+43;urethral;urethral;6777;NA
+118;urethral use;urethral;28;NA
+192;catheter;catheter;75;NA
+203;percutaneous;parenteral;13;NA
+221;systemic external use incl systemic app.;unknown;4;NA
+229;local;unknown;3;NA
+230;arm;subcutaneous;3;NA
+250;percutaneous tube;parenteral;2;NA
+251;systemic;unknown;2;NA
+252;unk;unknown;2;NA
+321;peripheral;unknown;1;NA
+322;interstitial;unknown;1;NA
+323;t-port;unknown;1;NA
+324;oralintravenous;unknown;1;NA
+325;not provided;unknown;1;NA
+326;free text route content;unknown;1;NA
+327;refused;unknown;1;NA
+328;route of administration not applicable;unknown;1;NA
+329;1 every 1 days;unknown;1;NA
+330;v3h000000000148;unknown;1;NA
+11;transplacental;transplacental;528031;NA
+40;transmammary;transmammary;11088;NA
+85;transammmary;transmammary;220;NA
+13;transdermal;transdermal;344610;NA
+84;transdermal use;transdermal;222;NA
+319;transdermal patch;transdermal;1;NA
+7;topical;topical;1219952;NA
+165;topically;topical;1;NA
+228;administered to the vascular scalp;topical;3;NA
+320;on hands;topical;1;NA
+310;suprachoroidal use;suprachoroidal;1;NA
+307;sub-tenon;subtenon;1;NA
+308;anterior sub-tenon;subtenon;1;NA
+309;anterior sub-tendon;subtenon;1;NA
+182;subretinal use;subretinal;1;NA
+170;submucosal use;submucosal;1;NA
+26;sublingual;sublingual;64116;NA
+89;sublingual use;sublingual;168;NA
+107;subdural;subdural;65;NA
+4;subcutaneous;subcutaneous;5633599;NA
+28;subcutaneous use;subcutaneous;53843;NA
+29;subdermal;subcutaneous;53609;NA
+152;skin scarification;subcutaneous;3;NA
+153;sc;subcutaneous;2;NA
+176;intrapump injection;subcutaneous;1;NA
+196;under the skin;subcutaneous;28;NA
+197;subcutaneously;subcutaneous;24;NA
+198;subcutaneous injection;subcutaneous;24;NA
+238;sq;subcutaneous;2;NA
+269;subq;subcutaneous;1;NA
+270;subcuta;subcutaneous;1;NA
+271;subutcutaneos;subcutaneous;1;NA
+272;subcutaneous on right side;subcutaneous;1;NA
+273;subcutaneous use route;subcutaneous;1;NA
+331;abdomen;subcutaneous;1;NA
+332;left upper arm;subcutaneous;1;NA
+333;left thigh;subcutaneous;1;NA
+334;right knee;subcutaneous;1;NA
+335;lower stomach area, switches sides;subcutaneous;1;NA
+336;injection into the stomach;subcutaneous;1;NA
+47;sunconjunctival;subconjunctival;3965;NA
+61;subconjunctival;subconjunctival;1178;NA
+116;subconjunctival use;subconjunctival;31;NA
+202;per semen;semen;14;NA
+78;retrobulbar;retrobulbar;401;NA
+311;retrobulbar use;retrobulbar;1;NA
+30;rectal;rectal;45770;NA
+73;rectal use;rectal;439;NA
+249;rectal suppository;rectal;2;NA
+318;rectum;rectal;1;NA
+149;periodontal;periodontal;3;NA
+181;periodontal use;periodontal;1;NA
+51;perineural;perineural;1693;NA
+140;perineural use;perineural;5;NA
+49;periarticular;periarticular;2213;NA
+132;periarticular use;periarticular;11;NA
+22;parenteral;parenteral;70884;NA
+102;injection;parenteral;79;NA
+166;injectable;parenteral;1;NA
+190;injection not otherwise specified;parenteral;141;NA
+237;subcutaneous or intramuscular use;parenteral;2;NA
+267;solution for injection in administration system;parenteral;1;NA
+268;bolus injection;parenteral;1;NA
+52;intra-aural;otic;1566;NA
+56;auricular (otic);otic;1519;NA
+141;auricular use;otic;5;NA
+226;auricular;otic;3;NA
+36;oropharingeal;oropharyngeal;23933;NA
+88;oropharyngeal;oropharyngeal;170;NA
+134;oropharyngeal use;oropharyngeal;10;NA
+294;laryngopharyngeal use;oropharyngeal;1;NA
+201;oromucosal use;oromucosal;20;NA
+212;oromucosal;oromucosal;6;NA
+290;mouth rinse;oromucosal;1;NA
+291;oral rinse;oromucosal;1;NA
+292;transmucosal;oromucosal;1;NA
+3;oral;oral;21508719;NA
+23;oral use;oral;67730;NA
+127;by mouth;oral;17;NA
+148;orally;oral;4;NA
+157;intraoral;oral;2;NA
+164;tablet;oral;1;NA
+174;transbuccal;oral;1;NA
+188;ingestion;oral;601;NA
+194;ingested;oral;58;NA
+206;ingesting;oral;10;NA
+211;po;oral;6;NA
+261;injested;oral;1;NA
+262;per oral;oral;1;NA
+263;orale;oral;1;NA
+264;in the mouth;oral;1;NA
+265;capsule;oral;1;NA
+266;disintegrating tablet;oral;1;NA
+15;ophthalmic;ophthalmic;234106;NA
+25;intraocular;ophthalmic;66541;NA
+90;ocular use;ophthalmic;167;NA
+117;intraocular use;ophthalmic;31;NA
+214;conjunctival;ophthalmic;5;NA
+225;opthalmic;ophthalmic;3;NA
+304;topical ophthalmic;ophthalmic;1;NA
+305;ocular;ophthalmic;1;NA
+306;for both eyes;ophthalmic;1;NA
+60;occlusive dressing technique;occlusive dressing;1181;NA
+100;occlusive dressing;occlusive dressing;82;NA
+199;nephrostomy;nephrostomy;22;NA
+210;nasal j-tube;nasojejunal tube;6;NA
+257;nasal j tube;nasojejunal tube;1;NA
+133;nasogastric tube;nasogastric tube;10;NA
+184;via ng-tube;nasogastric tube;1;NA
+236;ng tube;nasogastric tube;2;NA
+260;ng-tube;nasogastric tube;1;NA
+168;nasogastric;nasogastric;1;NA
+17;nasal;nasal;126850;NA
+74;nasal use;nasal;435;NA
+101;intranasal;nasal;80;NA
+162;intranasally;nasal;1;NA
+227;nask;nasal;3;NA
+312;naso;nasal;1;NA
+313;nasal spray;nasal;1;NA
+1;NA;NA;33913921;NA
+2;unknown;NA;23292972;NA
+12;other;NA;496942;NA
+171;not applicable;NA;1;NA
+180;via j-tube;jejunostomy tube;1;NA
+187;jejunal;jejunostomy tube;1000;NA
+189;percutaneous j-tube;jejunostomy tube;579;NA
+191;percutaneous j tube;jejunostomy tube;120;NA
+205;percutaneous-j tube;jejunostomy tube;10;NA
+231;jenunal;jejunostomy tube;2;NA
+232;jeunal;jejunostomy tube;2;NA
+233;jejunal tube;jejunostomy tube;2;NA
+234;percutaneous j tubbe;jejunostomy tube;2;NA
+253;jejnual;jejunostomy tube;1;NA
+254;jejunam;jejunostomy tube;1;NA
+255;percutaneous j-tube?;jejunostomy tube;1;NA
+256;percutaneous jejunal tube;jejunostomy tube;1;NA
+44;irrigation;irrigation;6697;NA
+81;iontophoresis;iontophoresis;314;NA
+87;intravitreal use;intravitreal;182;NA
+96;intravitreal;intravitreal;132;NA
+39;intravesical;intravesical;12629;NA
+124;intravesical use;intravesical;17;NA
+220;intravesical instillation;intravesical;4;NA
+314;intravesically;intravesical;1;NA
+129;intraventricular;intraventricular;13;NA
+5;intravenous (not otherwise specified);intravenous;4396764;NA
+6;intravenous;intravenous;1379699;NA
+8;intravenous drip;intravenous;919580;NA
+18;intravenous bolus;intravenous;112507;NA
+20;intravenous use;intravenous;107130;NA
+94;intravenous infusion;intravenous;144;NA
+111;iv bolus;intravenous;50;NA
+112;iv drip;intravenous;49;NA
+114;intraven bolus;intravenous;35;NA
+119;intraven drip;intravenous;24;NA
+128;intravenous injection;intravenous;14;NA
+135;intravenous (not specified);intravenous;10;NA
+179;intravenous?bolus;intravenous;1;NA
+186;drop for injection;intravenous;1;NA
+204;infusion;intravenous;11;NA
+207;iv;intravenous;8;NA
+217;intravenous bolus use;intravenous;4;NA
+239;iv infusion.;intravenous;2;NA
+274;iv infusion;intravenous;1;NA
+275;iv push;intravenous;1;NA
+276;ivpb;intravenous;1;NA
+277;iv via mediport;intravenous;1;NA
+278;intravenously;intravenous;1;NA
+279;intravenous administration;intravenous;1;NA
+280;intravenous boluses;intravenous;1;NA
+281;intravenous infusion via micro-pump;intravenous;1;NA
+282;iv infusion every 3 weeks;intravenous;1;NA
+283;into the vein of the left foot;intravenous;1;NA
+284;intravenously guttae;intravenous;1;NA
+285;via intravenous glucose tolerance test;intravenous;1;NA
+286;perfusion;intravenous;1;NA
+218;intravascular;intravascular;4;NA
+240;intravascular route of administration;intravascular;2;NA
+16;intra-uterine;intrauterine;182055;NA
+33;intrauterine;intrauterine;31523;NA
+137;intrauterine use;intrauterine;9;NA
+63;intratumor;intratumor;984;NA
+177;intratumoral use;intratumor;1;NA
+50;endotracheal;intratracheal;2103;NA
+53;intratracheal;intratracheal;1557;NA
+95;intratrachael;intratracheal;143;NA
+65;intrathoracic;intrathoracic;713;NA
+19;intrathecal;intrathecal;111019;NA
+92;intrathecal use;intrathecal;149;NA
+247;intrathecal administration;intrathecal;2;NA
+67;endosinusial;intrasinal;655;NA
+75;intrasinal;intrasinal;427;NA
+139;endosinusial use;intrasinal;6;NA
+66;intrapleural;intrapleural;659;NA
+173;intrapleural use;intrapleural;1;NA
+14;intraperitoneal;intraperitoneal;323475;NA
+91;intraperitoneal use;intraperitoneal;150;NA
+246;intraperitoneal injection;intraperitoneal;2;NA
+77;intrapericardial;intrapericardial;409;NA
+150;intrapericardial use;intrapericardial;3;NA
+156;intraosseous use;intraosseous;2;NA
+9;intramuscular;intramuscular;840969;NA
+64;intramuscular use;intramuscular;749;NA
+76;intramusc-glut;intramuscular;414;NA
+126;intramusc-dtoid;intramuscular;17;NA
+145;intramuscular injection;intramuscular;4;NA
+317;intramuscular (via);intramuscular;1;NA
+57;intrameningeal;intrameningeal;1462;NA
+68;intramedullar (bone marrow);intramedullar;641;NA
+103;intramedullar;intramedullar;75;NA
+99;intralymphatic;intralymphatic;100;NA
+48;intralesional;intralesional;2531;NA
+144;intralesional use;intralesional;4;NA
+316;peritumoral use;intralesional;1;NA
+72;intrahepatic;intrahepatic;441;NA
+215;intraglandular;intraglandular;5;NA
+161;intraductal;intraductal;1;NA
+55;intradiscal (intraspinal);intradiscal;1535;NA
+105;intradiscal;intradiscal;70;NA
+315;intradetrusorial use;intradetrusor;1;NA
+41;intradermal;intradermal;9260;NA
+123;intradermal use;intradermal;19;NA
+58;intracoronary;intracoronary;1279;NA
+245;intracoronary use;intracoronary;2;NA
+86;intracorneal;intracorneal;197;NA
+70;intracisternal;intracisternal;475;NA
+35;endocervical;intracervical;24559;NA
+69;intracervical;intracervical;627;NA
+97;endocervical use;intracervical;110;NA
+115;intra-cervical;intracervical;33;NA
+158;intracervical use;intracervical;2;NA
+113;intracerebroventricular use;intracerebroventricular;45;NA
+83;intracerebral;intracerebral;228;NA
+62;intracavity;intracavity;1165;NA
+46;intracavernous;intracavernous;4086;NA
+71;intra corpus cavernosum;intracavernous;452;NA
+108;intracavernosa;intracavernous;63;NA
+121;intracavernous use;intracavernous;21;NA
+244;int corp caver;intracavernous;2;NA
+27;intracardiac;intracardiac;55781;NA
+80;intracardiac use;intracardiac;333;NA
+178;intracameral use;intracameral;1;NA
+122;intra-bursal;intrabursal;20;NA
+37;intra-articular;intraarticular;15640;NA
+79;intrasynovial;intraarticular;347;NA
+110;intraarticular use;intraarticular;51;NA
+34;intra-arterial;intraarterial;29799;NA
+93;intraarterial use;intraarterial;146;NA
+183;arterial administration;intraarterial;1;NA
+82;intra-amniotic;intraamniotic;305;NA
+248;intraamniotic use;intraamniotic;2;NA
+169;insufflation;insufflation;1;NA
+10;respiratory (inhalation);inhalation;541788;NA
+21;inhalation;inhalation;79806;NA
+54;inhalation use;inhalation;1557;NA
+59;inhaled;inhalation;1265;NA
+131;inhalational;inhalation;11;NA
+142;respiratory;inhalation;5;NA
+143;nebuliser;inhalation;5;NA
+151;inhaled via spacer with paediatric mask;inhalation;3;NA
+163;nebulized;inhalation;1;NA
+175;inhaled via spacer;inhalation;1;NA
+200;nebulizer;inhalation;21;NA
+213;by nebulizer;inhalation;5;NA
+219;via nebulizer;inhalation;4;NA
+223;nebulisation use;inhalation;3;NA
+241;inhalaltion;inhalation;2;NA
+287;inhale via nebulizer;inhalation;1;NA
+288;inhalation via nebulizer;inhalation;1;NA
+289;by mouth via nebulizer;inhalation;1;NA
+209;infiltration;infiltration;7;NA
+302;local infiltration;infiltration;1;NA
+303;local infitration;infiltration;1;NA
+154;implantation;implantation;2;NA
+42;hemodialysis;hemodialysis;7908;NA
+109;gastrostomy tube;gastrostomy tube;58;NA
+147;via g-tube;gastrostomy tube;4;NA
+185;g-tube;gastrostomy tube;1;NA
+208;via g-button;gastrostomy tube;7;NA
+216;gastric port;gastrostomy tube;4;NA
+222;g tube;gastrostomy tube;3;NA
+259;percutaneous endoscopic gastrostomy tube;gastrostomy tube;1;NA
+130;gastric use;gastroenteral;11;NA
+136;gastroenteral use;gastroenteral;9;NA
+155;intestinal use;gastroenteral;2;NA
+159;enteral;gastroenteral;2;NA
+193;intraduodenal;gastroenteral;72;NA
+195;gastroenteral;gastroenteral;38;NA
+235;gastric;gastroenteral;2;NA
+258;nasoduodenal tube;gastroenteral;1;NA
+167;gastric tube;gastric tube;1;NA
+172;extracorporeal use;extracorporeal;1;NA
+98;extra-amniotic;extraamniotic;109;NA
+160;extraamniotic use;extraamniotic;2;NA
+38;epidural;epidural;12898;NA
+125;epidural use;epidural;17;NA
+45;dental;dental;4957;NA
+138;dental use;dental;8;NA
+224;inferior alveolar nerve block;dental;3;NA
+242;inferior alveolar;dental;2;NA
+243;gingival use;dental;2;NA
+295;ianb;dental;1;NA
+296;buccal infiltration;dental;1;NA
+297;buccal and palatal;dental;1;NA
+298;dental bruk, infiltrasjon;dental;1;NA
+299;dental, buccal nerve infiltration;dental;1;NA
+300;dental, palatine nerve block;dental;1;NA
+301;dental, inferior dental nerve block;dental;1;NA
+31;cutaneous;cutaneous;39310;NA
+104;cutaneous use;cutaneous;73;NA
+146;epilesional use;cutaneous;4;NA
+32;buccal;buccal;33466;NA
+120;buccal use;buccal;23;NA
+293;mucobuccal;buccal;1;NA

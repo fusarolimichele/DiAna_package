@@ -1,0 +1,9 @@
+dictionary;file;version;release_date;source;notes
+MedDRA;external/MedDRA/meddra.csv;29.1;;MedDRA MSSO, MedAscii English;Not tracked in git (licensed): this row is the only record of its version.
+DiAna drug names;external/DiAna_dictionary/drugnames_standardized.csv;;;DiAna;drugname -> substance
+PT manual fixes;external/manual_fix/pt_fixed.csv;git;;manual;Fallback after MedDRA PT/LLT.
+Countries;external/manual_fix/countries.csv;git;;manual;
+Routes;external/manual_fix/route_st.csv;git;;manual;
+Dose forms;external/manual_fix/dose_form_st.csv;git;;manual;
+Dose frequencies;external/manual_fix/dose_freq_st.csv;git;;manual;
+Route by dose form;external/manual_fix/route_form_st.csv;git;;manual;

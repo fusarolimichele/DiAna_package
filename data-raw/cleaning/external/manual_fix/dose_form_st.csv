@@ -1,0 +1,4385 @@
+"";"dose_form";"dose_form_st";"N";"to_review"
+"1";NA;NA;59215718;NA
+"2";"tablet";"tablet";9389669;NA
+"3";"unknown";NA;3534558;NA
+"4";"solution for injection";"solution for injection";3393578;NA
+"5";"capsule";"capsule";2733171;NA
+"6";"injection";"solution for injection";2203455;NA
+"7";"solution for injection in pre-filled pen";"solution for injection";1285579;NA
+"8";"film-coated tablet";"coated tablet";1180128;NA
+"9";"powder for injection";"powder for injection";974191;NA
+"10";"capsules";"capsule";803170;NA
+"11";"solution for infusion";"solution for infusion";763129;NA
+"12";"unspecified";NA;756553;NA
+"13";"tablets";"tablet";707440;NA
+"14";"solution for injection in pre-filled syringe";"solution for injection";689203;NA
+"15";"prolonged-release tablet";"tablet-XR";549151;NA
+"16";"cutaneous solution";"cutaneous solution";472388;NA
+"17";"powder for solution for infusion";"solution for infusion";432913;NA
+"18";"concentrate for solution for infusion";"solution for infusion";421384;NA
+"19";"oral solution";"oral solution";406147;NA
+"20";"capsule, hard";"capsule";381198;NA
+"21";"gel";"gel";358290;NA
+"22";"unknown formulation";NA;298305;NA
+"23";"formulation unknown";NA;264209;NA
+"24";"unk";NA;252792;NA
+"25";"solution for peritoneal dialysis";"solution for peritoneal dialysis";252031;NA
+"26";"inhalation powder";"inhalation powder";218892;NA
+"27";"infusion";"solution for infusion";207665;NA
+"28";"transdermal patch";"transdermal patch";186230;NA
+"29";"powder for solution for injection";"solution for injection";165649;NA
+"30";"powder and solvent for solution for injection";"solution for injection";164652;NA
+"31";"prolonged-release capsule";"capsule-XR";159457;NA
+"32";"cream";"cream";155802;NA
+"33";"intravenous infusion";"solution for infusion";126191;NA
+"34";"coated tablet";"coated tablet";125437;NA
+"35";"infusion, solution";"solution for infusion";121916;NA
+"36";"intrauterine delivery system";"intrauterine delivery system";117886;NA
+"37";"ointment";"ointment";117045;NA
+"38";"solution";"solution";113652;NA
+"39";"cutaneous liquid";"cutaneous liquid";110836;NA
+"40";"suspension for injection";"suspension for injection";102635;NA
+"41";"lyophilized powder";"lyophilized powder";95308;NA
+"42";"nasal spray";"nasal spray";95174;NA
+"43";"modified-release tablet";"tablet-MR";87838;NA
+"44";"eye drops, solution";"eye drops";86755;NA
+"45";"powder for oral solution";"oral solution";77792;NA
+"46";"implant";"implant";76181;NA
+"47";"injection, solution";"solution for injection";69851;NA
+"48";"eye drops";"eye drops";68887;NA
+"49";"suspension";"suspension";61434;NA
+"50";"extended release tablet";"tablet-XR";60190;NA
+"51";"powder and solvent for solution for infusion";"solution for infusion";59351;NA
+"52";"chewable tablet";"chewable";58279;NA
+"53";"powder";"powder";57789;NA
+"54";"capsule, soft";"capsule";54212;NA
+"55";"inhalation gas";"inhalation gas";51343;NA
+"56";"powder for concentrate for solution for infusion";"solution for infusion";50130;NA
+"57";"inhalation powder, hard capsule";"inhalation powder";49567;NA
+"58";"inhalation solution";"inhalation solution";49303;NA
+"59";"orodispersible tablet";"orodispersible tablet";46836;NA
+"60";"gastro-resistant tablet";"tablet-gastroresistant";46550;NA
+"61";"solution for injection/infusion";"solution for infusion";44735;NA
+"62";"inhaler";"inhaler";44521;NA
+"63";"oral suspension";"oral suspension";41952;NA
+"64";"liquid";"liquid";39398;NA
+"65";"modified-release capsule, hard";"capsule-MR";39321;NA
+"66";"syrup";"syrup";38548;NA
+"67";"intestinal gel";"intestinal gel";36659;NA
+"68";"subcutaneous injection";"subcutaneous injection";36050;NA
+"69";"injection for infusion";"solution for infusion";30218;NA
+"70";"injection, powder, lyophilized, for solution";"solution for injection";29712;NA
+"71";"patch";"patch";29338;NA
+"72";"foam";"foam";27994;NA
+"73";"oros (oral osmotic) therapeutic system tablet";"per os";27941;NA
+"74";"intrauterine device";"intrauterine device";27288;NA
+"75";"suppository";"suppository";26009;NA
+"76";"film coated tablet";"coated tablet";25972;NA
+"77";"dispersible tablet";"orodispersible tablet";25526;NA
+"78";"per oral nos";"per os";25277;NA
+"79";"vial";"vial";25107;NA
+"80";"dry powder";"powder";24813;NA
+"81";"powder for infusion";"powder for infusion";24709;NA
+"82";"inhalation vapour, liquid";"inhalation vapour";22110;NA
+"83";"pressurised inhalation";"inhalation gas";20486;NA
+"84";"oral liquid";"oral solution";20044;NA
+"85";"not specified";NA;19555;NA
+"86";"drops";"drops";19527;NA
+"87";"cutaneous foam";"cutaneous foam";19303;NA
+"88";"vaginal ring";"vaginal ring";18882;NA
+"89";"transdermal system";"transdermal system";18835;NA
+"90";"vaginal cream";"vaginal cream";18496;NA
+"91";"powder for oral suspension";"oral suspension";17233;NA
+"92";"sub-cutaneous injection";"solution for injection";17220;NA
+"93";"pre-filled syringe";"solution for injection";16279;NA
+"94";"caplet";"caplet";15807;NA
+"95";"granules";"granules";15265;NA
+"96";"slow release capsules";"capsule-SR";15008;NA
+"97";"extended-release tablet";"tablet-XR";14958;NA
+"98";"nasal spray, suspension";"nasal spray";14784;NA
+"99";"cutaneous paste";"cutaneous paste";14232;NA
+"100";"spray";"spray";14008;NA
+"101";"powder for solution for injection/infusion";"solution for infusion;solution for injection";13418;NA
+"102";"sublingual tablet";"sublingual tablet";13378;NA
+"103";"tablet, extended release";"tablet-XR";13074;NA
+"104";"trans-therapeutic-system";"transdermal system";12141;NA
+"105";"nebuliser solution";"nebuliser";12037;NA
+"106";"microspheres";"microspheres";11989;NA
+"107";"powder and solvent for suspension for injection";"suspension for injection";11982;NA
+"108";"pressurised inhalation, suspension";"inhalation suspension";11924;NA
+"109";"aerosol";"aerosol";11830;NA
+"110";"extended-release oral suspension";"oral suspension";11828;NA
+"111";"softgel capsule";"gel capsule";11468;NA
+"112";"direct auto-injector";"solution for injection";11368;NA
+"113";"oral drug unspecified form";"per os";11334;NA
+"114";"cutaneous patch";"patch";10614;NA
+"115";"tablet, film coated";"coated tablet";10611;NA
+"116";"matrix patch";"transdermal patch";10522;NA
+"117";"pill";"pills";10486;NA
+"118";"oral drops";"oral drops";10263;NA
+"119";"inhalation vapour, solution";"inhalation vapour";10099;NA
+"120";"shampoo";"shampoo";9916;NA
+"121";"gastroenteral suspension";"gastroenteral suspension";9642;NA
+"122";"lozenge";"lozenge";9369;NA
+"123";"inhalant";"inhalant";9360;NA
+"124";"liposome injection";"liposome injection";8979;NA
+"125";"gel for injection";"gel";8436;NA
+"126";"gastro-resistant coated tablet";"tablet-gastroresistant";8324;NA
+"127";"prefilled syringe";"solution for injection";8148;NA
+"128";"prolonged-release suspension for injection";"suspension for injection";8004;NA
+"129";"solution for injection in cartridge";"solution for injection";7871;NA
+"130";"concentrate for solution for injection";"solution for injection";7426;NA
+"131";"suspension for injection in pre-filled syringe";"suspension for injection";7238;NA
+"132";"effervescent tablet";"orodispersible tablet";7196;NA
+"133";"vaginal delivery system";"vaginal delivery system";7083;NA
+"134";"investigational dosage form";NA;7063;NA
+"135";"capsule, delayed release";"capsule-DR";6951;NA
+"136";"oral drops, solution";"oral drops";6854;NA
+"137";"oral powder";"oral powder";6833;NA
+"138";"er tablets";"tablet-XR";6726;NA
+"139";"sustained release tablets";"tablet-SR";6714;NA
+"140";"eye drops, suspension";"eye drops";6709;NA
+"141";"lotion";"lotion";6684;NA
+"142";"gastro-resistant capsule";"capsule-gastroresistant";6665;NA
+"143";"soln for inject in pre-filled syringe";"solution for injection";6577;NA
+"144";"medicated chewing-gum";"chewable";6528;NA
+"145";"not provided";NA;6436;NA
+"146";"enteric-coated tablet";"tablet-gastroresistant";6292;NA
+"147";"dispersion for infusion";"solution for infusion";6211;NA
+"148";"powder for sol for inj";"solution for injection";6061;NA
+"149";"multi dose powder inhaler";"inhaler";6007;NA
+"150";"prolonged-release capsule, hard";"capsule-XR";5970;NA
+"151";"powder (except [dpo])";"powder";5741;NA
+"152";"amp im";"solution for injection";5539;NA
+"153";"powder for solution for injection or infusion";"solution for infusion";5478;NA
+"154";"powder for (solution for) injection";"solution for injection";5364;NA
+"155";"nebuliser liquid";"nebuliser";5295;NA
+"156";"gastro-resistant capsule, hard";"capsule-gastroresistant";5047;NA
+"157";"nasal spray, solution";"nasal spray";4981;NA
+"158";"pre-filled pen";NA;4919;NA
+"159";"poultice or patch";"patch";4829;NA
+"160";"peroral medicine";"per os";4705;NA
+"161";"inhalation";"inhalant";4676;NA
+"162";"enema";"enema";4598;NA
+"163";"pen";"pen";4498;NA
+"164";"intrauterine";NA;4236;NA
+"165";"inhalation vapour, powder";"inhalation vapour";4030;NA
+"166";"concentrate for solution for injection/infusion";"solution for infusion";3960;NA
+"167";"pillules";"pills";3944;NA
+"168";"solution subcutaneous";"subcutaneous injection";3887;NA
+"169";"sublingual film";"sublingual spray";3866;NA
+"170";"tablet, delayed release";"tablet-DR";3818;NA
+"171";"hfa-cfc free inhaler";"inhaler";3754;NA
+"172";"enteric coated tablet";"tablet-gastroresistant";3737;NA
+"173";"aerosol for inhalation";"aerosol";3732;NA
+"174";"solution (except syrup)";"solution";3712;NA
+"175";"inhalation vapour";"inhalation vapour";3635;NA
+"176";"preparation for oral use(nos)";"per os";3622;NA
+"177";"ophthalmic solution";"ophtalmic";3578;NA
+"178";"cutaneous stick";"cutaneous stick";3570;NA
+"179";"spray (unspecified)";"spray";3524;NA
+"180";"impregnated pad";"impregnated pad";3471;NA
+"181";"extended release capsules";"capsule-XR";3462;NA
+"182";"sachet";"sachet";3427;NA
+"183";"modified-release capsule, soft";"capsule-MR";3404;NA
+"184";"tpp yc - please reclassify";NA;3402;NA
+"185";"slow release tablet";"tablet-SR";3392;NA
+"186";"powder for suspension for injection";"suspension for injection";3337;NA
+"187";"enteric tablet";"tablet-gastroresistant";3296;NA
+"188";"topical solution";"cutaneous solution";3222;NA
+"189";"sustained-release tablet";"tablet-SR";3144;NA
+"190";"solution for injection in pre-filled injector";"solution for injection";3141;NA
+"191";"unassigned";NA;3102;NA
+"192";"eye ointment";"eye ointment";3078;NA
+"193";"capsule, extended release";"capsule-XR";3077;NA
+"194";"drop";"drops";3062;NA
+"195";"injection for subcutaneous use";"solution for injection";3040;NA
+"196";"spray  (not inhalation)";"spray";3006;NA
+"197";"inhalation aerosol";"aerosol";3001;NA
+"198";"mouth wash";"mouth wash";2998;NA
+"199";"ampoule";"ampoule";2956;NA
+"200";"emulsion for injection";"emulsion for injection";2952;NA
+"201";"intravenous";"solution for injection";2942;NA
+"202";"scored tablet";"tablet";2918;NA
+"203";"granule";"granules";2899;NA
+"204";"aerosol, metered";"aerosol";2889;NA
+"205";"pill (except tablets)";"pills";2842;NA
+"206";"cutaneous spray";"cutaneous spray";2820;NA
+"207";"mouthwash";"mouth wash";2767;NA
+"208";"powder for instillation fluid";"powder";2719;NA
+"209";"oral lyophilisate";"oral lyophilisate";2652;NA
+"210";"drops (unspecified)";"drops";2630;NA
+"211";"powder for solution";"solution";2617;NA
+"212";"poultice";"patch";2614;NA
+"213";"pressurised inhalation, solution";"inhalation solution";2549;NA
+"214";"nebuliser suspension";"nebuliser";2545;NA
+"215";"toothpaste";"oral paste";2508;NA
+"216";"emulsion for infusion";"emulsion for infusion";2429;NA
+"217";"emulsion";"emulsion";2395;NA
+"218";"ophthalmic insert";"ophthalmic insert";2341;NA
+"219";"injection, suspension";"suspension for injection";2314;NA
+"220";"tablet, orally disintegrating";"tablet";2313;NA
+"221";"vaginal tablet";"vaginal tablet";2220;NA
+"222";"extended-release capsule";"capsule-XR";2174;NA
+"223";"ear drops";"ear drops";2164;NA
+"224";"aerosol (spray and inhalation)";"aerosol";2164;NA
+"225";"extended-release tablets";"tablet-XR";2145;NA
+"226";"tablet (extended release)";"tablet-XR";2130;NA
+"227";"intravenous injection";"solution for injection";2055;NA
+"228";"tablet, coated";"coated tablet";2017;NA
+"229";"extended release";"XR";1977;NA
+"230";"dry powder inhaler";"inhalation powder";1968;NA
+"231";"spray, metered";"spray";1966;NA
+"232";"modified release tablet";"tablet-MR";1959;NA
+"233";"other";NA;1948;NA
+"234";"sustained-release capsule";"capsule-SR";1903;NA
+"235";"eye drops nos";"eye drops";1897;NA
+"236";"eye gel";"eye gel";1888;NA
+"237";"tablets unflavoured";"tablet";1887;NA
+"238";"tape (including poultice)";"patch";1882;NA
+"239";"unknown (other/unspecified)";NA;1819;NA
+"240";"urethral stick";"urethral stick";1775;NA
+"241";"***";NA;1757;NA
+"242";"rapidly-disintegrating tablets";"orodispersible tablet";1732;NA
+"243";"kit for radiopharmaceutical preparation";"kit for radiopharmaceutical preparation";1726;NA
+"244";"prolonged release tablet";"tablet-XR";1724;NA
+"245";"prefilled syringe xtr injectable susp";"suspension for injection";1706;NA
+"246";"modified-release film-coated tablet";"tablet-MR";1700;NA
+"247";"non company formulation";NA;1679;NA
+"248";"powder for solution intravenous";"solution for injection";1614;NA
+"249";"solvent for parenteral use";"solution for infusion";1602;NA
+"250";"buccal film";"per os";1567;NA
+"251";"coated bilayer tablet";"coated tablet";1555;NA
+"252";"iv infusion";"solution for infusion";1531;NA
+"253";"ophthalmic";"ophtalmic";1517;NA
+"254";"suspension for injection in pre-filled pen";"suspension for injection";1509;NA
+"255";"hard-gelatin capsule";"gel capsule";1506;NA
+"256";"gelcaps";"gel capsule";1502;NA
+"257";"soft capsule";"capsule";1490;NA
+"258";"sol. aerosol metered dose inh.";"inhalant";1485;NA
+"259";"nasal drops";"nasal drops";1453;NA
+"260";"tablet, chewable";"tablet";1424;NA
+"261";"injection, powder";"powder for injection";1386;NA
+"262";"suspension for infusion";"suspension for infusion";1381;NA
+"263";"powder and solution for solution for injection";"solution for injection";1372;NA
+"264";"extended release capsule";"capsule-XR";1332;NA
+"265";"ointment, cream";"ointment";1331;NA
+"266";"buccal tablet";"tablet";1328;NA
+"267";"ampoules";"ampoule";1324;NA
+"268";"peroral agent";"per os";1292;NA
+"269";"sustained release tablet";"tablet-SR";1189;NA
+"270";"gum";"chewable";1187;NA
+"271";"oromucosal suspension";NA;1181;NA
+"272";"208 ()";NA;1163;NA
+"273";"lotion (except lotion for eye)";"lotion";1161;NA
+"274";"tab";"tablet";1149;NA
+"275";"cutaneous powder";"cutaneous powder";1144;NA
+"276";"delayed release capsule";"capsule-DR";1139;NA
+"277";"tablet for oral suspension";"tablet";1115;NA
+"278";"nasal drops, solution";"nasal drops";1106;NA
+"279";"capsule, delayed release pellets";"capsule-DR";1074;NA
+"280";"inhalant, pressurised";"inhalant";1071;NA
+"281";"powder for oral solution in sachet";"oral solution";1014;NA
+"282";"spray (except inhalation)";"spray";1007;NA
+"283";"gargle";"mouth wash";1001;NA
+"284";"asku";NA;995;NA
+"285";"sublingual spray";"sublingual spray";988;NA
+"286";"grain";"granules";968;NA
+"287";"granules for oral solution";"granules";967;NA
+"288";"jelly";"gel";940;NA
+"289";"granules for oral suspension";"granules";930;NA
+"290";"rectal foam";"rectal foam";930;NA
+"291";"oromucosal spray";"oral spray";927;NA
+"292";"capsules, immediate release";"capsule";921;NA
+"293";"pre filled syringe";NA;902;NA
+"294";"solution intravenous";"solution for injection";889;NA
+"295";"dry syrup";"syrup";885;NA
+"296";"suspension and solution for spray";"spray";869;NA
+"297";"ear/eye drops, solution";"drops";867;NA
+"298";"powder and solvent for oral solution";"oral solution";867;NA
+"299";"unspecified inhaler device";"inhaler";860;NA
+"300";"extended release tablets";"tablet-XR";842;NA
+"301";"medicated plaster";"medicated plaster";841;NA
+"302";"lyophilisate for suspension for injection";"suspension for injection";838;NA
+"303";"oil";"ointment";837;NA
+"304";"compressed lozenge";"lozenge";829;NA
+"305";"powder for sol for inf";"solution for infusion";818;NA
+"306";"orodispersible film";"per os";803;NA
+"307";"standard solution";"solution";799;NA
+"308";"soluble tablet";"orodispersible tablet";795;NA
+"309";"dental emulsion";"dental gel";778;NA
+"310";"powder and solvent for suspension for injection in";"solution for infusion;solution for injection";778;NA
+"311";"solution for skin-prick test";"solution";775;NA
+"312";"soft gelatin capsule";"gel capsule";772;NA
+"313";"sterile powder";"powder";767;NA
+"314";"solution for infusion in pre-filled syringe";"solution for infusion";762;NA
+"315";"tape";"patch";761;NA
+"316";"concentrate for oral solution";"oral solution";760;NA
+"317";"oral concentrate";"per os";760;NA
+"318";"elixir";"elixir";758;NA
+"319";"kit";NA;747;NA
+"320";"extended-release capsules";"capsule-XR";734;NA
+"321";"irrigation solution";"solution";733;NA
+"322";"tablet, enteric coated";"coated tablet";729;NA
+"323";"vaginal insert";"vaginal delivery system";723;NA
+"324";"vaginal gel";"vaginal gel";718;NA
+"325";"oral emulsion";"oral emulsion";708;NA
+"326";"eye drops, emulsion";"eye drops";705;NA
+"327";"solution for provocation test";NA;700;NA
+"328";"enteric-film-coated tablet";"tablet-gastroresistant";690;NA
+"329";"5";NA;677;NA
+"330";"granulate";"granules";662;NA
+"331";"ear drops, solution";"ear drops";648;NA
+"332";"cachet";"cachet";647;NA
+"333";"tablet, immediate release";"tablet";642;NA
+"334";"concentrate for cutaneous solution";"cutaneous solution";637;NA
+"335";"breakable tablet";"tablet";637;NA
+"336";"oral powder in sachet";"oral powder";629;NA
+"337";"vaginal capsule";"vaginal capsule";628;NA
+"338";"rectal gel";"rectal gel";624;NA
+"339";"insert";"implant";621;NA
+"340";"prolonged release capsule";"capsule-XR";618;NA
+"341";"intrathecal infusion";"intrathecal infusion";612;NA
+"342";"aqueous spray";"spray";611;NA
+"343";"injectable solution";"solution for injection";604;NA
+"344";"tablet, enteric-coated";"coated tablet";603;NA
+"345";"medicinal gas, compressed";"inhalation gas";602;NA
+"346";"film";"film";591;NA
+"347";"capsule,hard";"capsule";584;NA
+"348";"liquid gel capsules";"gel capsule";581;NA
+"349";"film coated tablets";"coated tablet";577;NA
+"350";"dispersion for injection";"solution for injection";565;NA
+"351";"delayed release capsules";"capsule-DR";563;NA
+"352";"oral tablet";"tablet";562;NA
+"353";"cutaneous emulsion";"cutaneous emulsion";559;NA
+"354";"emulsion for injection/infusion";"emulsion for infusion";557;NA
+"355";"tablet-controlled release";"tablet-CR";553;NA
+"356";"cutaneous spray, powder";"cutaneous spray";549;NA
+"357";"single dose vial";NA;548;NA
+"358";"fine granule";"granules";542;NA
+"359";"sealant";"sealant";540;NA
+"360";"herbal tea";"herbal tea";538;NA
+"361";"oral granules";"granules";534;NA
+"362";"capsule delayed release";"capsule-DR";529;NA
+"363";"injectable foam";"foam";529;NA
+"364";"delayed-release tablet";"tablet-DR";526;NA
+"365";"drops(for oral use)";"drops";523;NA
+"366";"powder, for solution";"solution";521;NA
+"367";"rectal suspension";"rectal suspension";519;NA
+"368";"endotracheopulmonary instillation, suspension";"suspension";517;NA
+"369";"tablet-extended release";"tablet-XR";511;NA
+"370";"capsule sr";"capsule-SR";506;NA
+"371";"nasal powder";"nasal powder";502;NA
+"372";"orally disintegrating tablets";"orodispersible tablet";499;NA
+"373";"aerosol, foam";NA;499;NA
+"374";"prolonged-release granules";"granules";493;NA
+"375";"tablet, sustained release";"tablet-XR";491;NA
+"376";"lyophilized powder for preparation for injection";"powder for injection";484;NA
+"377";"nasal drop (nasal spray too)";"nasal drops";483;NA
+"378";"injectable suspension";"suspension for injection";478;NA
+"379";"modified-release granules";"granules";477;NA
+"380";"film-coated tablets";"coated tablet";474;NA
+"381";"implantation";"implant";468;NA
+"382";"unspecified tablet";"tablet";463;NA
+"383";"radionuclide generator";"kit for radiopharmaceutical preparation";459;NA
+"384";"living tissue equivalent";"implant";455;NA
+"385";"device";"device";452;NA
+"386";"tablet (unspecified)";NA;448;NA
+"387";"uncoated tablet";"tablet";445;NA
+"388";"ear drops, suspension";"ear drops";440;NA
+"389";"oral gel";"oral gel";431;NA
+"390";"pellets";"pellets";429;NA
+"391";"powder for syrup";"syrup";425;NA
+"392";"oral disintegrating tablets";"tablet";425;NA
+"393";"endotracheopulmonary instillation";"solution";416;NA
+"394";"intravesical suspension";NA;412;NA
+"395";"scored film-coated tablet";"coated tablet";408;NA
+"396";"bdf-0096";NA;396;NA
+"397";"hard capsule";"capsule";395;NA
+"398";"capsule/tablet";NA;391;NA
+"399";"aerosols";"aerosol";390;NA
+"400";"tablet and powder for oral solution";"oral solution";386;NA
+"401";"tablets flavoured";"tablet";384;NA
+"402";"eye gel nos";"eye gel";381;NA
+"403";"pessary";"pessary";377;NA
+"404";"implantation tablet";"tablet";377;NA
+"405";"opthalamic solution";"ophtalmic";377;NA
+"406";"gastro-resistant capsules";"capsule-gastroresistant";375;NA
+"407";"injectable";"solution for injection";375;NA
+"408";"intravitreal implant in applicator";"ophthalmic insert";372;NA
+"409";"intravitreal solution";NA;369;NA
+"410";"orally disintegrating tablet";"orodispersible tablet";368;NA
+"411";"powder injection";"powder for injection";365;NA
+"412";"dental gel";"dental gel";364;NA
+"413";"nasal drops (including nasal spray)";"nasal drops;nasal spray";364;NA
+"414";"implant - living tissue equivalent";"implant";363;NA
+"415";"chewable gum";"chewable";358;NA
+"416";"sprinkle capsules";"sprinkle capsule";358;NA
+"417";"prefilled pen";NA;354;NA
+"418";"paste";"paste";345;NA
+"419";"fine granules";"granules";342;NA
+"420";"chewable/dispersible tablet";"chewable";341;NA
+"421";"lotion (not for ophthalmic use)";"lotion";335;NA
+"422";"chewing gum";"chewable";333;NA
+"423";"nasal spray solution";"nasal spray";333;NA
+"424";"softgel";"gel";332;NA
+"425";"nebulizer";"nebuliser";326;NA
+"426";"delayed release tablet";"tablet-DR";326;NA
+"427";"tablet (extended- release)";NA;326;NA
+"428";"infusion, powder";"powder for infusion";319;NA
+"429";"effervescent granules";"granules";318;NA
+"430";"globule";NA;312;NA
+"431";"injectable dry vial";"vial";310;NA
+"432";"troche";"lozenge";308;NA
+"433";"prolonged-release oral suspension";"per os";306;NA
+"434";"sachets";"sachet";305;NA
+"435";"capsule (delayed release)";"capsule-DR";301;NA
+"436";"nasal drops, suspension";"nasal drops";300;NA
+"437";"delayed release tablets";"tablet-DR";296;NA
+"438";"concentrate and solvent for solution for infusion";"powder for infusion";296;NA
+"439";"eye drops, solution in single-dose container";"eye drops";293;NA
+"440";"emulgel";"gel";291;NA
+"441";"vaginal capsule, hard";NA;289;NA
+"442";"intramuscular injection";"solution for injection";284;NA
+"443";"topical gel";"gel";284;NA
+"444";"tablet, mups";NA;267;NA
+"445";"solution for blood fraction modification";"solution";264;NA
+"446";"gingival solution";NA;264;NA
+"447";"wafer";"wafer";263;NA
+"448";"opthalmic solution";"ophtalmic";260;NA
+"449";"patch, extended release";"patch-XR";260;NA
+"450";"concentrate for intravenous infusion";"solution for infusion";260;NA
+"451";"sustained release capsule";"capsule-SR";253;NA
+"452";"por";NA;252;NA
+"453";"solution, extended release; instillation";"solution";252;NA
+"454";"liquid topical";"liquid";251;NA
+"455";"bdf-0069";NA;251;NA
+"456";"solution for intravenous infusion";"solution for infusion";249;NA
+"457";"solution for intravesical use";"solution for intravesical use";247;NA
+"458";"inhalation vapour, ointment";"inhalation vapour";247;NA
+"459";"injection/infusion";"solution for infusion;solution for injection";246;NA
+"460";"immediate release capsule";"capsule";244;NA
+"461";"oral drops, suspension";"oral drops";242;NA
+"462";"vaginal tablets";"vaginal tablet";241;NA
+"463";"solution for sealant";"solution";241;NA
+"464";"liquid intravenous";"solution for injection";238;NA
+"465";"capsule, liquid filled";NA;233;NA
+"466";"oral gum";"chewable";232;NA
+"467";"inhalation vapour, capsule";"inhalation vapour";232;NA
+"468";"inj";"solution for injection";226;NA
+"469";"delayed-release capsules";"capsule-DR";224;NA
+"470";"suspension for oral suspension";"per os";222;NA
+"471";"capsule extended release";"capsule-XR";219;NA
+"472";"spray, suspension";"spray";217;NA
+"473";"rapdisc";NA;216;NA
+"474";"muco-adhesive buccal tablet";"tablet";216;NA
+"475";"solution for infusion or injection";"solution for infusion;solution for injection";215;NA
+"476";"concentrate for concentrate for solution for infus";"solution for infusion";213;NA
+"477";"cutaneous spray, solution";"cutaneous spray";210;NA
+"478";"endotracheopulmonary instillation, solution";"solution";210;NA
+"479";"tablet, gastro resistant";"tablet-gastroresistant";210;NA
+"480";"capsule, sustained release";"capsule";209;NA
+"481";"100009";NA;209;NA
+"482";"topical";"topical";208;NA
+"483";"tablet (extended-release)";"tablet-XR";205;NA
+"484";"film extended release";NA;203;NA
+"485";"inhalation powder, pre-dispensed";"inhalation powder";202;NA
+"486";"solution intramuscular";"solution for injection";200;NA
+"487";"er";"XR";198;NA
+"488";"vaginal capsule, soft";"vaginal capsule";197;NA
+"489";"rectal ointment";"rectal ointment";194;NA
+"490";"prolonged-release capsule, soft";"capsule-XR";194;NA
+"491";"gastro-resistant granules";"granules";194;NA
+"492";"solution for haemodialysis";"solution for haemodialysis";194;NA
+"493";"1fp";NA;194;NA
+"494";"delayed-release tablets";"tablet-DR";193;NA
+"495";"solution for solution for injection";"solution for injection";193;NA
+"496";"aerosol inhalant";"aerosol";190;NA
+"497";"soft capsules";"capsule";186;NA
+"498";"solution for injection in a pre-filled syringe";NA;186;NA
+"499";"concentrate";NA;184;NA
+"500";"spray, metered dose";"spray";184;NA
+"501";"powder + solvent for soln for injection";"powder for injection";183;NA
+"502";"sustained-release capsules";"capsule-XR";178;NA
+"503";"rectal solution";"rectal solution";176;NA
+"504";"suspension (nos)";NA;176;NA
+"505";"powder and solvent for oral suspension";"oral suspension";175;NA
+"506";"granules for syrup";"syrup";175;NA
+"507";"solution for haemodialysis/haemofiltration";NA;175;NA
+"508";"inhalation suspension";"inhalation suspension";173;NA
+"509";"pills";"pills";171;NA
+"510";"prolonged released capsule";"capsule-XR";169;NA
+"511";"medicated sponge";"medicated sponge";168;NA
+"512";"solution ophthalmic";"ophtalmic";168;NA
+"513";"suspension, extended release";"suspension";167;NA
+"514";"powder for concentrate for solution for injection/";"solution for injection";167;NA
+"515";"orodispersible cr tablet";"orodispersible tablet";165;NA
+"516";"oral";"per os";165;NA
+"517";"injections";"solution for injection";164;NA
+"518";"extra formulation";NA;162;NA
+"519";"amp iv";"ampoule";161;NA
+"520";"effervescent powder";"powder";161;NA
+"521";"dispersion";"dispersion";161;NA
+"522";"medicated thread";"medicated thread";159;NA
+"523";"tablet, modified release";"tablet-MR";158;NA
+"524";"tablet (uncoated, oral)";NA;158;NA
+"525";"powder and solvent for solution for injection/infu";"solution for infusion;solution for injection";157;NA
+"526";"nasal ointment";"nasal ointment";156;NA
+"527";"lyophilisate";"lyophilized powder";156;NA
+"528";"concentrate and solvent for infusion";"solution for infusion";156;NA
+"529";"ophthalmic suspension";NA;156;NA
+"530";"tablet delayed release";"tablet-DR";155;NA
+"531";"controlled release tablets";"tablet-CR";154;NA
+"532";"immediate release tablets";"tablet";154;NA
+"533";"sugar-coated tablet";"coated tablet";149;NA
+"534";"rectal cream";"rectal cream";148;NA
+"535";"powder for concen for soln for infusion";"powder for infusion";148;NA
+"536";"ampule";"ampoule";145;NA
+"537";"urethral gel";"urethral gel";145;NA
+"538";"ear spray, solution";"ear spray";141;NA
+"539";"nebuliser";"nebuliser";141;NA
+"540";"solution for haemodiafiltration";"solution for haemodialysis";140;NA
+"541";"gum, chewing";"chewable";140;NA
+"542";"solution for injection/infusion in pre-filled syri";"solution for infusion;solution for injection";138;NA
+"543";"effervescent tablets";"orodispersible tablet";137;NA
+"544";"for solution";"solution";137;NA
+"545";"cloth";NA;136;NA
+"546";"oral solid tablets";"tablet";135;NA
+"547";"powder and solvent for sealant";"solution";134;NA
+"548";"capsule, coated";"coated capsule";133;NA
+"549";"syringe";"solution for injection";132;NA
+"550";"powder for inhalation";NA;132;NA
+"551";"solution for injection or infusion";"solution for infusion;solution for injection";131;NA
+"552";"245 ()";NA;131;NA
+"553";"plaster";"plaster";130;NA
+"554";"nasal gel";"nasal gel";130;NA
+"555";"oromucosal solution";"solution";130;NA
+"556";"liquid for external use";NA;130;NA
+"557";"100204";NA;130;NA
+"558";"hard capsules";NA;130;NA
+"559";"nask";NA;130;NA
+"560";"nasal wash";"nasal wash";129;NA
+"561";"capsule (extended release)";"capsule-XR";129;NA
+"562";"inhalatant";"inhalant";129;NA
+"563";"nasal solution";NA;129;NA
+"564";"nebuliser dispersion";NA;129;NA
+"565";"injection, powder, for solution";"solution for injection";128;NA
+"566";"solution for inhalation";"inhalation solution";128;NA
+"567";"injection pen";NA;128;NA
+"568";"gas for inhalation";"inhalation gas";127;NA
+"569";"suspension for intravenous infusion";NA;127;NA
+"570";"prolonged release tablets";"tablet-XR";123;NA
+"571";"enteric-coated capsules";"coated capsule";122;NA
+"572";"orodisperible tablets";"tablet";122;NA
+"573";"powder for concentrate and solution for solution f";NA;122;NA
+"574";"xxx";NA;121;NA
+"575";"concentrate and solvent for solution for injection";"solution for injection";121;NA
+"576";"inhalation, vapour";"inhalation vapour";119;NA
+"577";"tablet, prolonged release";"tablet-XR";119;NA
+"578";"dental liquid";"dental liquid";118;NA
+"579";"tablet (extendedrelease)";"tablet-XR";118;NA
+"580";"accuhaler (diskus)";"accuhaler";117;NA
+"581";"ear gel";NA;116;NA
+"582";"powder and solvent for solution for injection in p";NA;115;NA
+"583";"endotracheopulmonary instillation,soln";NA;115;NA
+"584";"preparation for external use(nos)";NA;114;NA
+"585";"caplets";"caplet";114;NA
+"586";"delayed-release capsule";NA;114;NA
+"587";"endotracheopulmonary instillation, powder and solv";NA;114;NA
+"588";"repetabs";"tablet";113;NA
+"589";"medicated nail lacquer";"medicated nail lacquer";113;NA
+"590";"pump";"pump";113;NA
+"591";"aerosol, metered dose";"aerosol";112;NA
+"592";"gastroenteral solution";"solution";111;NA
+"593";"ear spray";"ear spray";109;NA
+"594";"powder for solution intramuscular";"solution for injection";109;NA
+"595";"0120";NA;109;NA
+"596";"solution topical";"solution";108;NA
+"597";"topical aerosol foam";"aerosol";108;NA
+"598";"powder for suspension";NA;106;NA
+"599";"vaginal suppository";"suppository";106;NA
+"600";"modified release capsule";"capsule-MR";105;NA
+"601";"100110";NA;105;NA
+"602";"tablet (delayed release)";"tablet-DR";104;NA
+"603";"pft-12200";NA;104;NA
+"604";"nasal cream";"nasal ointment";103;NA
+"605";"bath additive";"bath additive";103;NA
+"606";"granule, delayed release";"granules–DR";103;NA
+"607";"powder for gel";NA;102;NA
+"608";"solution for haemofiltration";"solution for haemodialysis";101;NA
+"609";"fine grain";"granules";101;NA
+"610";"powder for nebuliser solution";"nebuliser";100;NA
+"611";"nasal/oromucosal solution";"nasal wash";100;NA
+"612";"aerosol, powder";NA;98;NA
+"613";"extended-release";NA;98;NA
+"614";"controlled release tablet";"tablet-CR";97;NA
+"615";"topical spray";"cutaneous spray";96;NA
+"616";"powder and solvent for concentrate for solution fo";NA;96;NA
+"617";"capsule, prolonged release";"capsule-XR";96;NA
+"618";"oromucosal spray, solution";"spray";96;NA
+"619";"radiopharmaceutical precursor, solution";NA;94;NA
+"620";"iv";"solution for injection";94;NA
+"621";"gel capsules";"gel capsule";93;NA
+"622";"bladder irrigation";NA;93;NA
+"623";"eye cream";"eye cream";93;NA
+"624";"powder for dispersion for infusion";"powder for infusion";93;NA
+"625";"solution, concentrate";NA;92;NA
+"626";"tablet-dispersible";"orodispersible tablet";91;NA
+"627";"powder, for suspension";NA;91;NA
+"628";"swab";NA;90;NA
+"629";"tablet (enteric- coated)";NA;90;NA
+"630";"subling tablet";"sublingual tablet";89;NA
+"631";"ophthalmic drops";"eye drops";89;NA
+"632";"powder for injection or infusion";"powder for injection";89;NA
+"633";"dispersible tablets";"tablet";89;NA
+"634";"microtablets";"tablet";88;NA
+"635";"chewable capsule, soft";"capsule";88;NA
+"636";"modified-release capsule";"capsule-MR";88;NA
+"637";"nasal spray and oromucosal solution";"nasal spray";87;NA
+"638";"eye drop";"eye drops";86;NA
+"639";"oral drops, liquid";NA;86;NA
+"640";"oral paste";"oral paste";85;NA
+"641";"vaginal device";"vaginal delivery system";85;NA
+"642";"powder, metered";"aerosol";85;NA
+"643";"sublingual spray, solution";NA;84;NA
+"644";"6";NA;84;NA
+"645";"powder for dispersion for injection";NA;84;NA
+"646";"fast dissolving tablet";"orodispersible tablet";83;NA
+"647";"tablet for rectal solution";"rectal tablet";83;NA
+"648";"solution for injection in dose-dispenser cartridge";"solution for injection";83;NA
+"649";"transdermal gel";NA;83;NA
+"650";"matrix trans therapeutic syst.";"transdermal system";81;NA
+"651";"solution iv";"solution for injection";81;NA
+"652";"powder (except dusting powder)";"powder";81;NA
+"653";"solution for solution for infusion";NA;81;NA
+"654";"injectable, pre-filled pen";NA;81;NA
+"655";"lyophilisate for suspension";"suspension";80;NA
+"656";"autoinjector";NA;80;NA
+"657";"immediate release tablet";"tablet";79;NA
+"658";"rinse";"oral solution";79;NA
+"659";"metered-dose (aerosol)";"aerosol";79;NA
+"660";"concentrate for suspension for infusion";"solution for infusion";79;NA
+"661";"solution for injection in ampoule";NA;78;NA
+"662";"powder and solvent for prolonged-release suspensio";NA;78;NA
+"663";"nasal spray, powder for solution";NA;77;NA
+"664";"tablet, effervescent";NA;76;NA
+"665";"film, soluble";"film";75;NA
+"666";"pdf-10219000";NA;75;NA
+"667";"liposomal";NA;75;NA
+"668";"powder for solution for intravesical use";"solution for intravesical use";74;NA
+"669";"peroral";"per os";74;NA
+"670";"sol";"solution";74;NA
+"671";"245 (tablet)";"tablet";74;NA
+"672";"granulated powder";NA;74;NA
+"673";"intravenous solution";"solution for injection";74;NA
+"674";"puffs";"inhalant";73;NA
+"675";"dragees";"coated tablet";73;NA
+"676";"capsule xr";"capsule-XR";73;NA
+"677";"tablet sr";"tablet";73;NA
+"678";"vaginal inserts";"vaginal delivery system";73;NA
+"679";"8";NA;73;NA
+"680";"tablet-epivir-hbv";"tablet";72;NA
+"681";"powder for oral/rectal suspension";"oral powder;rectal powder";72;NA
+"682";"pump injection";NA;72;NA
+"683";"solvent for solution for infusion";NA;72;NA
+"684";"hard gelatin capsule";NA;72;NA
+"685";"lyophilized powder for iv infusion";NA;72;NA
+"686";"solution for injection in a pre-filled pen";NA;72;NA
+"687";"no drug";NA;71;NA
+"688";"oral tablets";NA;71;NA
+"689";"0293";NA;71;NA
+"690";"concentrate and diluent for solution for infusion";NA;70;NA
+"691";"powder for oral suspension in sachet";NA;70;NA
+"692";"nasal spray, emulsion";"nasal spray";69;NA
+"693";"100165";NA;69;NA
+"694";"ear cream";"ear cream";68;NA
+"695";"suspension aerosol";"aerosol";68;NA
+"696";"lotion/shampoo";NA;68;NA
+"697";"packet";NA;67;NA
+"698";"medicine for external use";NA;67;NA
+"699";"drops (for oral use)";"drops";66;NA
+"700";"concentrate for haemodialysis solution";NA;66;NA
+"701";"0245";NA;66;NA
+"702";"unknown; unknown";NA;66;NA
+"703";"tincture";"tincture";65;NA
+"704";"injection, emulsion";NA;65;NA
+"705";"delayed-release oral granules";"granules-DR";65;NA
+"706";"ointement";"ointment";65;NA
+"707";"injection syringe";NA;65;NA
+"708";"suspension intra-articular";"suspension";65;NA
+"709";"liquid oral";"liquid";65;NA
+"710";"inhalation powder, tablet";"tablet";64;NA
+"711";"suppositories";NA;64;NA
+"712";"cutaneous suspension";"suspension";63;NA
+"713";"suspension for inhalation";"inhalation suspension";63;NA
+"714";"tablet, film coated, extended release";NA;63;NA
+"715";"auto-injector";"solution for injection";62;NA
+"716";"inhalational powder";"inhalation powder";62;NA
+"717";"intracanalicular insert";"implant";62;NA
+"718";"ointment topical";NA;62;NA
+"719";"subcutaneous";NA;62;NA
+"720";"liquid, extended release";"liquid";61;NA
+"721";"powder and solution for suspension for injection";NA;61;NA
+"722";"tablet cr";"tablet-CR";60;NA
+"723";"tablet (pdf)";NA;60;NA
+"724";"capsule, coated, extended release";"capsule-XR";59;NA
+"725";"film, extended release";"film";59;NA
+"726";"gel, metered";NA;58;NA
+"727";"ophthalmic emulsion";NA;58;NA
+"728";"capsule, soft gel";NA;58;NA
+"729";"dental paste";NA;57;NA
+"730";"gastro-resistant capsule, soft";NA;57;NA
+"731";"odt (oral disintegrating tablet)";NA;56;NA
+"732";"powder for extended-release oral suspension";"per os";56;NA
+"733";"powder and solvent for injection";"powder for injection";56;NA
+"734";"crystal";NA;55;NA
+"735";"irrigation";"solution";55;NA
+"736";"granule, for solution";NA;55;NA
+"737";"powder for oral/rectal suspension in sachet";NA;55;NA
+"738";"lotion, augmented";NA;55;NA
+"739";"095 ()";NA;55;NA
+"740";"mdi-aerosol";NA;55;NA
+"741";"pads";"pad";54;NA
+"742";"solution inhalation";"inhalant";54;NA
+"743";"depot injection";NA;54;NA
+"744";"filmstrip";"film";53;NA
+"745";"eye drops, prolonged-release";"eye drops";53;NA
+"746";"granulate for oral suspension";"oral suspension";53;NA
+"747";"oral suspension in sachet";NA;53;NA
+"748";"powder in bottle (lyophilized powder)";"powder";53;NA
+"749";"tablet, sugar coated";NA;53;NA
+"750";"oromucosal spray, suspension";NA;53;NA
+"751";"concentrate for gargle";"oral solution";52;NA
+"752";"tablet (orally disintegrating)";NA;52;NA
+"753";"cellular sheet";NA;52;NA
+"754";"pellet";NA;52;NA
+"755";"drop(s)";"drops";51;NA
+"756";"suspension intra- articular";NA;51;NA
+"757";"anticoagulant and preservative solution for blood";NA;50;NA
+"758";"patches";NA;50;NA
+"759";"cell suspension for injection";NA;50;NA
+"760";"enteric coated capsule";"coated capsule";49;NA
+"761";"film-coated scored tablet";NA;49;NA
+"762";"chewable tablets";NA;48;NA
+"763";"injection for intravenous infusion";"solution for injection";48;NA
+"764";"solution for intravenous injection";"solution for injection";48;NA
+"765";"inhalation vapour, tablet";"inhalation vapour;tablet";47;NA
+"766";"controlled-release tablet ( extended)";"tablet-XR";47;NA
+"767";"nebuliser emulsion";"nebuliser";47;NA
+"768";"shot";NA;47;NA
+"769";"tablet er (extended release)";NA;47;NA
+"770";"nasal drops, powder for solution";NA;47;NA
+"771";"opthalmic";NA;46;NA
+"772";"ring";NA;46;NA
+"773";"injectible";NA;46;NA
+"774";"suspension/ drops";NA;46;NA
+"775";"ophthalmic ointment";NA;46;NA
+"776";"delayed- release capsule";"capsule-DR";46;NA
+"777";"cap";"caplet";45;NA
+"778";"external use";NA;45;NA
+"779";"tablet chewable";NA;45;NA
+"780";"suppository, extended release";"suppository";45;NA
+"781";"hyporet";NA;45;NA
+"782";"subcutaneous infusion";"subcutaneous infusion";45;NA
+"783";"concentrate and solvent for concentrate for soluti";NA;45;NA
+"784";"[unk]";NA;45;NA
+"785";"dental solution";"dental liquid";44;NA
+"786";"controlled release";NA;44;NA
+"787";"nasal/oromucosal spray, solution";NA;44;NA
+"788";"oral rinse";"oral solution";43;NA
+"789";"coated tablets";NA;43;NA
+"790";"vials";NA;43;NA
+"791";"ear drops, emulsion";NA;42;NA
+"792";"capsule, gelatin coated";NA;42;NA
+"793";"liquid concentrate";NA;42;NA
+"794";"minute grain";"granules";42;NA
+"795";"bdf-0051";NA;42;NA
+"796";"auto injector";NA;42;NA
+"797";"gastroenteral emulsion";"emulsion";41;NA
+"798";"liquid for inhalation";NA;41;NA
+"799";"suspension for injection in pre-filled injector";NA;41;NA
+"800";"pump injection, injection";NA;41;NA
+"801";"per oral";"per os";41;NA
+"802";"tablet extended release";NA;41;NA
+"803";"inhalation vapour, impregnated plug";NA;41;NA
+"804";"powder for nebuliser suspension";"nebuliser";40;NA
+"805";"solution/ drops";"drops";40;NA
+"806";"infusions";"solution for infusion";40;NA
+"807";"puff";NA;40;NA
+"808";"drops oral";NA;40;NA
+"809";"injection solution";NA;40;NA
+"810";"inhalant powder";NA;40;NA
+"811";"tablet-zyban";"tablet";39;NA
+"812";"pastille";NA;39;NA
+"813";"enteric-coated tablets";"coated tablet";39;NA
+"814";"powder for drink";NA;39;NA
+"815";"nebulizer solution";NA;39;NA
+"816";"powder for injectable solution";NA;39;NA
+"817";"gas";NA;39;NA
+"818";"intravesical solution";NA;39;NA
+"819";"suspension intraarticular";NA;39;NA
+"820";"oit";NA;39;NA
+"821";"geltabs";"tablet";38;NA
+"822";"tablet for vaginal solution";"vaginal tablet";38;NA
+"823";"for injection";"solution for injection";38;NA
+"824";"liquid intramuscular";NA;38;NA
+"825";"powder for solution for nasal spray";"nasal spray";38;NA
+"826";"pow";NA;38;NA
+"827";"dose unit: unknown";NA;38;NA
+"828";"tablet (delayed and extended release)";NA;38;NA
+"829";"intravenous (iv) infusion";NA;38;NA
+"830";"unspecified injectable";"solution for injection";37;NA
+"831";"injection-premixed";"solution for injection";37;NA
+"832";"stick";NA;37;NA
+"833";"concentrate for rectal solution";NA;37;NA
+"834";"powder and solvent for intravesical solution";NA;37;NA
+"835";"scrub brush";NA;37;NA
+"836";"sdv";NA;37;NA
+"837";"film coated tablet with prolonged release";NA;37;NA
+"838";"dose unit: ampule";NA;37;NA
+"839";"eye lotion";NA;36;NA
+"840";"tablet (enteric-coated)";NA;36;NA
+"841";"suspension ophthalmic";NA;36;NA
+"842";"tablet, delayed release particles";"tablet-DR";36;NA
+"843";"concentrate for solution for injection or infusion";NA;36;NA
+"844";"n/a";NA;36;NA
+"845";"injection, for intravenous use";"solution for injection";35;NA
+"846";"not applicable";NA;35;NA
+"847";"tablet, soluble";NA;35;NA
+"848";"granules (nos)";NA;35;NA
+"849";"gel capsule";NA;34;NA
+"850";"tablet for rectal suspension";NA;34;NA
+"851";"retard tablet";"tablet";34;NA
+"852";"injection for intravenous use";NA;34;NA
+"853";"solution form";NA;34;NA
+"854";"powder and solvent for sol for inj/inf";NA;34;NA
+"855";"injection (not otherwise specified)";NA;34;NA
+"856";"nasal drops (including nasal spray";"nasal drops;nasal spray";33;NA
+"857";"globules oral";NA;33;NA
+"858";"compressa";NA;33;NA
+"859";"concentrate and solvent for concentrate for sol...";NA;32;NA
+"860";"disc";NA;32;NA
+"861";"bolus";NA;32;NA
+"862";"pfs";NA;32;NA
+"863";"solution buccal";NA;32;NA
+"864";"solution for injection, single dose pen";NA;32;NA
+"865";"bdf-0083";NA;32;NA
+"866";"suspension for injection in cartridge";NA;31;NA
+"867";"lozenge (troche and candy too)";NA;31;NA
+"868";"concentrate for dispersion for infusion";NA;31;NA
+"869";"ophthalmic ointment/cream";NA;31;NA
+"870";"powder medicine";NA;31;NA
+"871";"concentrate for dispersion for injection";NA;31;NA
+"872";"gastroenteral liquid";NA;30;NA
+"873";"soap";NA;30;NA
+"874";"enteric capsule";NA;30;NA
+"875";"powder for concentrate for dispersion for infusion";NA;30;NA
+"876";"disintegrating tablet";NA;30;NA
+"877";"transdermal solution";NA;30;NA
+"878";"medicated chewing gum";NA;30;NA
+"879";"powder and suspension for suspension for injection";NA;30;NA
+"880";"tablet (enteric coated)";NA;30;NA
+"881";"drink";NA;30;NA
+"882";"0231";NA;30;NA
+"883";"injectable, pre-filled syringe";NA;30;NA
+"884";"tablet with sensor";NA;30;NA
+"885";"amp";NA;30;NA
+"886";"oromucosal ointment";NA;29;NA
+"887";"immediate release";NA;29;NA
+"888";"solution nasal";NA;29;NA
+"889";"gummy";NA;29;NA
+"890";"bead";NA;29;NA
+"891";"100193";NA;29;NA
+"892";"emulsion, ophthalmic";NA;29;NA
+"893";"modified release capsules";NA;28;NA
+"894";"drip";NA;28;NA
+"895";"liquid intra-articular";NA;28;NA
+"896";"retard";NA;28;NA
+"897";"59";NA;28;NA
+"898";"suspension for suspension for injection";NA;28;NA
+"899";"suspension intramuscular";NA;28;NA
+"900";"tbe";NA;28;NA
+"901";"infusion pump";NA;28;NA
+"902";"actpen";NA;28;NA
+"903";"pdf-11201000";NA;28;NA
+"904";"unknown,unknown";NA;27;NA
+"905";"injectable, lyophilized";NA;27;NA
+"906";"006 ()";NA;27;NA
+"907";"extended-release chewable tablets";"tablet";26;NA
+"908";"pen injector";NA;26;NA
+"909";"topical cream";NA;26;NA
+"910";"oral film";NA;26;NA
+"911";"inhalation powder 100 mcg/50 mcg";NA;26;NA
+"912";"120 ()";NA;26;NA
+"913";"implantation matrix";NA;26;NA
+"914";"oral granules for sprinkle";NA;26;NA
+"915";"intravesical delivery system";NA;26;NA
+"916";"oral solution/concentrate for nebuliser solution";NA;25;NA
+"917";"concentrate for concentrate for solution for in...";NA;25;NA
+"918";"per oral medicine";NA;25;NA
+"919";"implant in pre-filled syringe";NA;25;NA
+"920";"powder and solvent for solution for injection i...";NA;25;NA
+"921";"liquid inhalation";NA;25;NA
+"922";"7";NA;25;NA
+"923";"comprimido";NA;25;NA
+"924";"injection pump";NA;25;NA
+"925";"immediate-release tablet";NA;25;NA
+"926";"endocervical gel";NA;24;NA
+"927";"liniment";NA;24;NA
+"928";"tablet (entericcoated)";NA;24;NA
+"929";"bottle";NA;24;NA
+"930";"powdered medicine";NA;24;NA
+"931";"powder for solution oral";NA;24;NA
+"932";"act pen";NA;24;NA
+"933";"gel - tube";NA;24;NA
+"934";"sustained release coated tablet";NA;24;NA
+"935";"respules";NA;24;NA
+"936";"encapsulated tablet";NA;23;NA
+"937";"sterile concentrate";NA;23;NA
+"938";"effervescent vaginal tablet";NA;23;NA
+"939";"drops ophthalmic";NA;23;NA
+"940";"enteric capsules";NA;23;NA
+"941";"suspension (oral)";NA;23;NA
+"942";"injection, solution, concentrate";NA;23;NA
+"943";"metered dose inhaler";NA;23;NA
+"944";"orally-disintegrating tablet";NA;23;NA
+"945";"tablet er";NA;23;NA
+"946";"inhalation spray";NA;23;NA
+"947";"pouch";NA;23;NA
+"948";"sublingual";NA;23;NA
+"949";"powder needle";NA;23;NA
+"950";"oral dispersible tablets";NA;23;NA
+"951";"suspension, nasal";NA;23;NA
+"952";"tablet + capsule + tablet";NA;23;NA
+"953";"pre filled syringe with needle guard";NA;23;NA
+"954";"rinse mouth";NA;22;NA
+"955";"rectal capsule";NA;22;NA
+"956";"solution (oral use)";NA;22;NA
+"957";"pre-filled syringe included in a auto-injector";NA;22;NA
+"958";"inhaler,reusable";NA;22;NA
+"959";"tablet, orally disintegrating, delayed release";"tablet-DR";22;NA
+"960";"powder for solution intrathecal";NA;22;NA
+"961";"pump injection; injection";NA;22;NA
+"962";"prolonged-release solution for injection";NA;22;NA
+"963";"solution for infusion in cartridge";NA;22;NA
+"964";"nebulisation solution";NA;22;NA
+"965";"ear/eye drops, suspension";NA;22;NA
+"966";"liquid gels";NA;22;NA
+"967";"inhaler plus spacer";NA;21;NA
+"968";"medicated vaginal tampon";NA;21;NA
+"969";"chewable";NA;21;NA
+"970";"intrathecal";NA;21;NA
+"971";"powder + solvent for soln for infusion";NA;21;NA
+"972";"intravenous injection, injection";NA;21;NA
+"973";"sustained-release tablets";NA;21;NA
+"974";"1 fp";NA;21;NA
+"975";"slow-release";NA;21;NA
+"976";"lyophilized powder for injectable solution";NA;21;NA
+"977";"injection solution concentrate";NA;21;NA
+"978";"sustained release";NA;21;NA
+"979";"droperette";NA;21;NA
+"980";"powder for dental solution";NA;21;NA
+"981";"powder solvent";NA;21;NA
+"982";"concentrate for concentrate for solution for infusion";NA;21;NA
+"983";"dry powder aerosol";NA;20;NA
+"984";"oromucosal paste";NA;20;NA
+"985";"insert, extended release";NA;20;NA
+"986";"capsule;oral";NA;20;NA
+"987";"inhaled";NA;20;NA
+"988";"granules in sachet";NA;20;NA
+"989";"solution for injection in administration system";NA;20;NA
+"990";"pmdi";NA;20;NA
+"991";"ophtalmic solution";NA;20;NA
+"992";"100148";NA;20;NA
+"993";"sustained-release granules";NA;20;NA
+"994";"rectal suppository";NA;20;NA
+"995";"soft gel";NA;20;NA
+"996";"solvent";NA;20;NA
+"997";"preoral agent";NA;20;NA
+"998";"endosinusial solution";NA;20;NA
+"999";"durule";NA;20;NA
+"1000";"slow release granule";NA;19;NA
+"1001";"concentrate and diluent for solution for injection";NA;19;NA
+"1002";"gargle, powder for solution";NA;19;NA
+"1003";"capsule cr";NA;19;NA
+"1004";"100091";NA;19;NA
+"1005";"gel for gel";NA;19;NA
+"1006";"not provided.";NA;19;NA
+"1007";"capsule hard";NA;19;NA
+"1008";"liquid medicine for external use";NA;19;NA
+"1009";"solution for suspension for injection";NA;19;NA
+"1010";"gel - pump";NA;19;NA
+"1011";"gel - packet";NA;19;NA
+"1012";"suspension for iv infusion";NA;19;NA
+"1013";"intravenous or intramuscular injection";NA;18;NA
+"1014";"slow release";NA;18;NA
+"1015";"solution aerosol";NA;18;NA
+"1016";"instant herbal tea";NA;18;NA
+"1017";"oral drops, emulsion";NA;18;NA
+"1018";"oromucosal gel";NA;18;NA
+"1019";"eye drops, powder and solvent for solution";NA;18;NA
+"1020";"enteric coated tablets";NA;18;NA
+"1021";"solution (topical)";NA;18;NA
+"1022";"powder for suspension subcutaneous";NA;18;NA
+"1023";"100308";NA;18;NA
+"1024";"prolonged-release capsules";NA;18;NA
+"1025";"powder for cutaneous solution";NA;18;NA
+"1026";"extract";NA;18;NA
+"1027";"100149";NA;18;NA
+"1028";"alectinib 150 mg";NA;18;NA
+"1029";"topical ointment";NA;18;NA
+"1030";"lozenges";NA;18;NA
+"1031";"capsule (nos)";NA;18;NA
+"1032";"ingestion";NA;18;NA
+"1033";"cream emollient";NA;17;NA
+"1034";"sr";NA;17;NA
+"1035";"modified release";NA;17;NA
+"1036";"gastro-resistant granules for oral suspension";NA;17;NA
+"1037";"gastro resistant tablets";NA;17;NA
+"1038";"enteric coated capsules";NA;17;NA
+"1039";"aerosol (inhalation)";NA;17;NA
+"1040";"strip";NA;17;NA
+"1041";"005 ()";NA;17;NA
+"1042";"tab uncoated";NA;17;NA
+"1043";"emulsion for injection/infusion in pre-filled syri";NA;17;NA
+"1044";"topical suspension";NA;17;NA
+"1045";"gel cap";NA;17;NA
+"1046";"suspension intravenous";NA;17;NA
+"1047";"(oral drug unspecified form)";NA;17;NA
+"1048";"gel (reconstituted gel)";NA;16;NA
+"1049";"lyophilized formulation";NA;16;NA
+"1050";"topical powder";NA;16;NA
+"1051";"for suspension";NA;16;NA
+"1052";"immediate-release";NA;16;NA
+"1053";"vaccine";NA;16;NA
+"1054";"aerochamber";NA;16;NA
+"1055";"spray metered dose";NA;16;NA
+"1056";"tablett";NA;16;NA
+"1057";"tablet, for suspension";NA;16;NA
+"1058";"film-coated granules";NA;16;NA
+"1059";"enteric form";NA;15;NA
+"1060";"solution (cutaneous)";NA;15;NA
+"1061";"capsules modified release";NA;15;NA
+"1062";"solution in ampoule";NA;15;NA
+"1063";"ear ointment";NA;15;NA
+"1064";"dental suspension";NA;15;NA
+"1065";"dragee";NA;15;NA
+"1066";"nasal suspension";NA;15;NA
+"1067";"lyophilisate for solution for infusion";NA;15;NA
+"1068";"solution for injection in needle-free injector";NA;15;NA
+"1069";"solution injectable";NA;15;NA
+"1070";"powder for intravesical solution";NA;15;NA
+"1071";"eye drops_";NA;15;NA
+"1072";"topical lotion";NA;15;NA
+"1073";"syrup,syrup";NA;15;NA
+"1074";"oromucosal suspension, solution for injection";NA;15;NA
+"1075";"300 mg single-use vial";NA;15;NA
+"1076";"intramuscular/intravenous injection";NA;14;NA
+"1077";"oromucosal liquid";NA;14;NA
+"1078";"solution for infusion and oral solution";NA;14;NA
+"1079";"powder for oral solution in sachet-dose";NA;14;NA
+"1080";"9";NA;14;NA
+"1081";"liquid medicine for internal use";NA;14;NA
+"1082";"injectable emulsion";NA;14;NA
+"1083";"soft gelatin capsules";NA;14;NA
+"1084";"shampoo, suspension";NA;14;NA
+"1085";"v4u000000000647";NA;14;NA
+"1086";"solution for injection/infusion in pre-filled s...";NA;14;NA
+"1087";"external cream";NA;14;NA
+"1088";"gastro resistant";NA;14;NA
+"1089";"bdf-0085";NA;14;NA
+"1090";"ubidecarenone";NA;14;NA
+"1091";"injection (single dose vial)";NA;14;NA
+"1092";"ear powder";NA;13;NA
+"1093";"tablet-chewable";NA;13;NA
+"1094";"tablet-modified release";NA;13;NA
+"1095";"powder for bladder irrigation";NA;13;NA
+"1096";"150 mg/ml";NA;13;NA
+"1097";"powder for solution subcutaneous";NA;13;NA
+"1098";"respiratory (inhalation)";NA;13;NA
+"1099";"vaccination";NA;13;NA
+"1100";"otic suspension";NA;13;NA
+"1101";"sublingual tablets";NA;13;NA
+"1102";"neb";NA;13;NA
+"1103";"granule, for suspension";NA;13;NA
+"1104";"liquid suspension";NA;13;NA
+"1105";"pre-filled syringes";NA;13;NA
+"1106";"transdermal (patch)";NA;13;NA
+"1107";"solution intraarterial";NA;13;NA
+"1108";"er tablet";NA;13;NA
+"1109";"tablets for oral suspension";NA;13;NA
+"1110";"tablet;oral";NA;13;NA
+"1111";"subdermal implant";NA;13;NA
+"1112";"solution for spray";NA;13;NA
+"1113";"perfusion";NA;13;NA
+"1114";"solution for injection in prefilled pen";NA;13;NA
+"1115";"gas-solvent for dispersion for injection/infusion";NA;13;NA
+"1116";"extended- release capsule";NA;13;NA
+"1117";"solution for nasal spray";NA;13;NA
+"1118";"oral/rectal suspension";NA;13;NA
+"1119";"0200";NA;13;NA
+"1120";"solution for iv infusion";NA;13;NA
+"1121";"0039";NA;13;NA
+"1122";"soution for injection";NA;12;NA
+"1123";"aqueous solution";NA;12;NA
+"1124";"gargle/mouth wash";NA;12;NA
+"1125";"powder for suspension intravenous";NA;12;NA
+"1126";"liquid formulation for internal use";NA;12;NA
+"1127";"0.75 mg/ml";NA;12;NA
+"1128";"disintegrating tablets";NA;12;NA
+"1129";"subcutaneous solution";NA;12;NA
+"1130";"solution for intraocular irrigation";NA;12;NA
+"1131";"tablet, sublingual";NA;12;NA
+"1132";"100209";NA;12;NA
+"1133";"retard tablets";NA;12;NA
+"1134";"delayed release";"DR";12;NA
+"1135";"comprimido revestido por pelicula";NA;12;NA
+"1136";"dispersible";NA;12;NA
+"1137";"prolonged-release tablets";NA;12;NA
+"1138";"powder for solutionv intravenous";NA;12;NA
+"1139";"sustained-release";NA;12;NA
+"1140";"suspension for spray";NA;12;NA
+"1141";"tbc";NA;12;NA
+"1142";"100 ()";NA;12;NA
+"1143";"blood fraction modifier";NA;12;NA
+"1144";"medicinal gas";NA;12;NA
+"1145";"ear spray, suspension";NA;11;NA
+"1146";"tablet dispersible";NA;11;NA
+"1147";"membrane cont. trans therapeut";NA;11;NA
+"1148";"vaginal solution";NA;11;NA
+"1149";"impregnated dressing";NA;11;NA
+"1150";"ear wash, solution";NA;11;NA
+"1151";"cutaneous spray, suspension";NA;11;NA
+"1152";"collodion";NA;11;NA
+"1153";"intrauterine liquid";NA;11;NA
+"1154";"transfusion";NA;11;NA
+"1155";"solution injection";NA;11;NA
+"1156";"implants";NA;11;NA
+"1157";"dermal patch";NA;11;NA
+"1158";"teaspoonful";NA;11;NA
+"1159";"nasal drop";NA;11;NA
+"1160";"powder for soln for intravesical use";NA;11;NA
+"1161";"not reported";NA;11;NA
+"1162";"gummies";NA;11;NA
+"1163";"intraocular irrigation solution";NA;11;NA
+"1164";"267 mg";NA;11;NA
+"1165";"capsule, sustainedrelease";NA;11;NA
+"1166";"\";NA;11;NA
+"1167";"oral disintegrating tablet";NA;11;NA
+"1168";"granules for oral solution in sachet";NA;11;NA
+"1169";"tbd";NA;11;NA
+"1170";"powder + solvent for suspen for injecti";NA;11;NA
+"1171";"liquidintravenous";NA;11;NA
+"1172";"powder for dip solution";NA;11;NA
+"1173";"pdf-50053500";NA;11;NA
+"1174";"solution (nos)";NA;11;NA
+"1175";"injection, unclassified";NA;11;NA
+"1176";"powder and solvent for prolonged-release suspension for inje";NA;11;NA
+"1177";"rotadisk";NA;10;NA
+"1178";"tablet-effervescent";NA;10;NA
+"1179";"unspecified spray";NA;10;NA
+"1180";"unspecified topical formulation";NA;10;NA
+"1181";"lyophilized";NA;10;NA
+"1182";"dry-coated tablet";NA;10;NA
+"1183";"periodontal insert";NA;10;NA
+"1184";"pressurised inhalation, emulsion";NA;10;NA
+"1185";"salve";NA;10;NA
+"1186";"enteric coated";NA;10;NA
+"1187";"oral drops, powder for suspension";NA;10;NA
+"1188";"aerosol inhaler";NA;10;NA
+"1189";"rrgcps";NA;10;NA
+"1190";"tablet for cutaneous solution";NA;10;NA
+"1191";"syr";NA;10;NA
+"1192";"prolonged-release table";NA;10;NA
+"1193";"filmdragerad tablett";NA;10;NA
+"1194";"liquid subcutaneous";NA;10;NA
+"1195";"injection solution concentr ate";NA;10;NA
+"1196";"sprays";NA;10;NA
+"1197";"ampul";NA;10;NA
+"1198";"modified-release capsules";NA;10;NA
+"1199";"dispersion for injection/infusion";NA;10;NA
+"1200";"solution;oral";NA;10;NA
+"1201";"tablet,tablet";NA;10;NA
+"1202";"gargle/mouthwash";NA;10;NA
+"1203";"cpd";NA;10;NA
+"1204";"single-use vial";NA;10;NA
+"1205";"powder for concentrate";NA;10;NA
+"1206";"transmucosal film";NA;10;NA
+"1207";"divisible coated tablet";NA;10;NA
+"1208";"transdermal";NA;10;NA
+"1209";"0082";NA;10;NA
+"1210";"tablet + capsule";NA;10;NA
+"1211";"injection with an autoinjector";NA;10;NA
+"1212";"209 ()";NA;10;NA
+"1213";"287 ()";NA;10;NA
+"1214";"pod";NA;10;NA
+"1215";"liquid (nos)";NA;10;NA
+"1216";"radiopharmaceutical";NA;10;NA
+"1217";"pump/injection";NA;10;NA
+"1218";"granules, film coated";NA;10;NA
+"1219";"injection/pump";NA;10;NA
+"1220";"flush";NA;9;NA
+"1221";"aerosol with liquid content";NA;9;NA
+"1222";"powder  for rectal solution";NA;9;NA
+"1223";"radiopharmaceutical precursor";NA;9;NA
+"1224";"rectal emulsion";NA;9;NA
+"1225";"mouth wash, tablet for solution";NA;9;NA
+"1226";"powder and solvent for cutaneous solution";NA;9;NA
+"1227";"tablet and solvent for rectal suspension";NA;9;NA
+"1228";"powder and solvent for endosinusial solution";NA;9;NA
+"1229";"solution and suspension for suspension for injecti";NA;9;NA
+"1230";"capsule, enteric coated";NA;9;NA
+"1231";"solution (extended release)";NA;9;NA
+"1232";"concentrate and solvent for injection";NA;9;NA
+"1233";"oral solution in sachet";NA;9;NA
+"1234";"tap";NA;9;NA
+"1235";"tablet (extendedrelease";NA;9;NA
+"1236";"triple intrathecal injectiona";NA;9;NA
+"1237";"eye drops,soln in single-dose container";NA;9;NA
+"1238";"solution for subcutaneous";NA;9;NA
+"1239";"respiratory inhalation";NA;9;NA
+"1240";"kwikpen";NA;9;NA
+"1241";"metered dose";NA;9;NA
+"1242";"concentrate for emulsion for infusion";NA;9;NA
+"1243";"opthalmic suspension";NA;9;NA
+"1244";"alternative form";NA;9;NA
+"1245";"inhalation power";NA;9;NA
+"1246";"nebulizer vial";NA;9;NA
+"1247";"ophthalmic gel forming solution";NA;9;NA
+"1248";"dosage aerosol";NA;9;NA
+"1249";"compressed";NA;9;NA
+"1250";"071 ()";NA;9;NA
+"1251";"gastro resistant tablet";NA;9;NA
+"1252";"pump injection, powder injection";NA;9;NA
+"1253";"transdermal spray, solution";NA;9;NA
+"1254";"bdf-0082";NA;9;NA
+"1255";"iv (for injection)";NA;9;NA
+"1256";"comprimido revestido por pel?cula";NA;9;NA
+"1257";"solution for injection/skin-prick test";NA;9;NA
+"1258";"che";NA;9;NA
+"1259";"cutanenous foam";NA;9;NA
+"1260";"injectable, liposomal";NA;9;NA
+"1261";"solution for infusion in administration system";NA;9;NA
+"1262";"gargle/nasal wash";NA;9;NA
+"1263";"suspension oral";NA;9;NA
+"1264";"dose unit: puff";NA;9;NA
+"1265";"injection, intravenous infusion";NA;9;NA
+"1266";"powder and reconstituted to an oral solution";NA;9;NA
+"1267";"solution for intravitreal injection";NA;9;NA
+"1268";"blets";NA;9;NA
+"1269";"oromucosal capsule";NA;8;NA
+"1270";"dr capsule";NA;8;NA
+"1271";"wound stick";NA;8;NA
+"1272";"powder for rectal suspension";NA;8;NA
+"1273";"nasal stick";NA;8;NA
+"1274";"gingival gel";NA;8;NA
+"1275";"solution for injection in pre filled pen";NA;8;NA
+"1276";"liq";NA;8;NA
+"1277";"inhalatanat";NA;8;NA
+"1278";"solution intravitreal";NA;8;NA
+"1279";"fgr";NA;8;NA
+"1280";"prefilled syringes";NA;8;NA
+"1281";"cream, augmented";NA;8;NA
+"1282";"powder for supension";NA;8;NA
+"1283";"ointment dental";NA;8;NA
+"1284";"eed";NA;8;NA
+"1285";"105mg/0.7ml";NA;8;NA
+"1286";"tablet (delayedrelease)";"tablet-DR";8;NA
+"1287";"needle";NA;8;NA
+"1288";"crystals";NA;8;NA
+"1289";"1200mg/20ml/vial, injection";NA;8;NA
+"1290";"capsule (immediate and extended release)";NA;8;NA
+"1291";"liquid, intravenous infusion";NA;8;NA
+"1292";"solution oral";NA;8;NA
+"1293";"infusion solution";NA;8;NA
+"1294";"solution opthalmic";NA;8;NA
+"1295";"shots";NA;8;NA
+"1296";"concen + solvent for soln for infusion";NA;8;NA
+"1297";"solution intra-arterial";NA;8;NA
+"1298";"powder solution";NA;8;NA
+"1299";"edoxaban) 11/18/2021 to ongoing 19) beclometasone";NA;8;NA
+"1300";"nose drops";NA;8;NA
+"1301";"push";NA;8;NA
+"1302";"c?psula";NA;8;NA
+"1303";"intra-nasal";NA;8;NA
+"1304";"entericcoated capsules";NA;8;NA
+"1305";"pump,applicator";NA;8;NA
+"1306";"rescue inhaler";NA;8;NA
+"1307";"pellet, implantable";NA;8;NA
+"1308";"scored film coated capsule";NA;8;NA
+"1309";"prolonged release capsules";NA;8;NA
+"1310";"60mg/0.4ml";NA;8;NA
+"1311";"eye drops, powder for solution";NA;8;NA
+"1312";"tablets, sustained release";NA;8;NA
+"1313";"concentration for solution for infusion";NA;8;NA
+"1314";"concen for soln for injection/infusion";NA;8;NA
+"1315";"solution subcutaneous, solution for injection";NA;8;NA
+"1316";"pre-filled syringe,pre-filled syringe";NA;8;NA
+"1317";"197 ()";NA;8;NA
+"1318";"softgel capsules";NA;8;NA
+"1319";"solution 0- unassigned";NA;8;NA
+"1320";"ointment, augmented";NA;8;NA
+"1321";"110 ()";NA;8;NA
+"1322";"oromucosal cream";NA;8;NA
+"1323";"powder and solvent for solution for injection in c";NA;8;NA
+"1324";"gastro resistant film-coated tablet";NA;8;NA
+"1325";"solution for injection in vial";NA;8;NA
+"1326";"solution subcutaenous";NA;8;NA
+"1327";"microspheres for injection";NA;8;NA
+"1328";"sliding scale";NA;7;NA
+"1329";"injection for solution";NA;7;NA
+"1330";"meltaways";NA;7;NA
+"1331";"lyposome";NA;7;NA
+"1332";"ir";NA;7;NA
+"1333";"liposome";NA;7;NA
+"1334";"oromucosal drops";NA;7;NA
+"1335";"vaginal ointment";NA;7;NA
+"1336";"medicine for external";NA;7;NA
+"1337";"inhalation powder 250 mcg/50 mcg";NA;7;NA
+"1338";"lot";NA;7;NA
+"1339";"neb 1mg/ml";NA;7;NA
+"1340";"extend release";NA;7;NA
+"1341";"dissolvable tablet";NA;7;NA
+"1342";"dose cups";NA;7;NA
+"1343";"sterile solution";NA;7;NA
+"1344";"continuous infusions";NA;7;NA
+"1345";"tablet (quadrisec)";NA;7;NA
+"1346";"not specifed";NA;7;NA
+"1347";"tablet (entericcoated";NA;7;NA
+"1348";"tablet, multilayer, extended release";NA;7;NA
+"1349";"dry vial";NA;7;NA
+"1350";"extended released";NA;7;NA
+"1351";"novorapid pump";NA;7;NA
+"1352";"pump (novorapid)";NA;7;NA
+"1353";"solution topical hospital/facilities";NA;7;NA
+"1354";"gastroresistant tablet";NA;7;NA
+"1355";"powder and solvent for dispersion for injection";NA;7;NA
+"1356";"liquid gel";NA;7;NA
+"1357";"tablet(extended release)";NA;7;NA
+"1358";"powder for suspension, sustained release";NA;7;NA
+"1359";"gra";NA;7;NA
+"1360";"prolonged-release granules for oral suspension";NA;7;NA
+"1361";"extend released";NA;7;NA
+"1362";"capsula";NA;7;NA
+"1363";"tablet ( extended release)";NA;7;NA
+"1364";"depot";NA;7;NA
+"1365";"film coated gastro-resistant tablet";NA;7;NA
+"1366";"powder and solvent for suspension for injection...";NA;7;NA
+"1367";"oral suspension delayed release";NA;7;NA
+"1368";"tablet uncoated";NA;7;NA
+"1369";"sus";NA;7;NA
+"1370";"250 ()";NA;7;NA
+"1371";"tabelt";NA;7;NA
+"1372";"powder for prolonged-release suspension for inject";NA;7;NA
+"1373";"nebulization";NA;7;NA
+"1374";"pen/injection";NA;7;NA
+"1375";"mouthwash, powder for solution";NA;7;NA
+"1376";"package";NA;7;NA
+"1377";"dose unit: tablet";NA;7;NA
+"1378";"extended capsules";NA;7;NA
+"1379";"metered-dose(aerosol)";NA;7;NA
+"1380";"082 ()";NA;7;NA
+"1381";"prolonged-release granules in sachet";NA;7;NA
+"1382";"anhydrous for oral solution";NA;7;NA
+"1383";"injection/pen";NA;7;NA
+"1384";"gastro resistant capsule";NA;7;NA
+"1385";"powder for concentrate for solution for injection/infusion";NA;7;NA
+"1387";"inhalation powder (capsule)";NA;7;NA
+"1388";"douche";NA;6;NA
+"1389";"solvent for solution for intraocular irrigation";NA;6;NA
+"1390";"er capsules";NA;6;NA
+"1391";"dispersable tablet";NA;6;NA
+"1392";"dental stick";NA;6;NA
+"1393";"cutaneous sponge";NA;6;NA
+"1394";"suspension and effervescent granules for oral susp";NA;6;NA
+"1395";"implantation  chain";NA;6;NA
+"1396";"powder and solvent for prolong-rel susp, injection";NA;6;NA
+"1397";"ear/eye/nose drops, solution";NA;6;NA
+"1398";"syrup pediatric";NA;6;NA
+"1399";"inh";NA;6;NA
+"1400";"inhalation vapour,capsule";NA;6;NA
+"1401";"capsule, prolonged release, hard";NA;6;NA
+"1402";"oral/rectal solution";NA;6;NA
+"1403";"150 mg";NA;6;NA
+"1404";"-";NA;6;NA
+"1405";"injectable emulsion, for intravenous use";NA;6;NA
+"1406";"continuous infusion";NA;6;NA
+"1407";"concentrate for suspension for injection";NA;6;NA
+"1408";"granules for oral drops, solution";NA;6;NA
+"1409";"implanted infusion pump";NA;6;NA
+"1410";"150 mg, 224 capsules";NA;6;NA
+"1411";"100mg";NA;6;NA
+"1412";"tampon";NA;6;NA
+"1413";"injection, lipid complex";NA;6;NA
+"1414";"pre filled syringes";NA;6;NA
+"1415";"oral drop solution";NA;6;NA
+"1416";"concentrate for oral suspension";NA;6;NA
+"1417";"1200mg/20ml, injection";NA;6;NA
+"1418";"comprimido revestido";NA;6;NA
+"1419";"feeding tube - liquid";NA;6;NA
+"1420";"powder for suspension, sustainedrelease";NA;6;NA
+"1421";"drinkable solution";NA;6;NA
+"1422";"dressing";NA;6;NA
+"1423";"cough";NA;6;NA
+"1424";"metered dose aerosol";NA;6;NA
+"1425";"aerosol spray";NA;6;NA
+"1426";"solution for injection, pre filled syringe";NA;6;NA
+"1427";"concentrate and solvent for suspension for injecti";NA;6;NA
+"1428";"lumbar puncture + intrathecal injection";NA;6;NA
+"1429";"nasal drops, emulsion";NA;6;NA
+"1430";"cartridge";NA;6;NA
+"1431";"nasogastric tube / reconstituted powder";NA;6;NA
+"1432";"tb2";NA;6;NA
+"1433";"cpe";NA;6;NA
+"1434";"0071";NA;6;NA
+"1435";"enteric-coated capsule";NA;6;NA
+"1436";"tablet (delayed- release)";NA;6;NA
+"1437";"insulin pump";NA;6;NA
+"1438";"immediate-release tablets; oral";NA;6;NA
+"1439";"nasal spary";NA;6;NA
+"1440";"oral solution in ampoule";NA;6;NA
+"1441";"extended-released tablets";NA;6;NA
+"1442";"controlled-release";NA;6;NA
+"1443";"extended-release oral tablets";NA;6;NA
+"1444";"vaginal ovules";NA;6;NA
+"1445";"pre-filled syringes, pens";NA;6;NA
+"1446";"^";NA;6;NA
+"1447";"gastro-enteral suspension";NA;6;NA
+"1448";"scalp lotion";NA;6;NA
+"1449";"intra-articular injection";NA;6;NA
+"1450";"perioral medicine";NA;6;NA
+"1451";"0005";NA;6;NA
+"1452";"concentrate for infusion solution, solution";NA;6;NA
+"1453";"pre-filled injector";NA;6;NA
+"1454";"otc tablet";NA;5;NA
+"1455";"gingival paste";NA;5;NA
+"1456";"ear wash, emulsion";NA;5;NA
+"1457";"gargle, tablet for solution";NA;5;NA
+"1458";"periodontal gel";NA;5;NA
+"1459";"aerosol cfc-free";NA;5;NA
+"1460";"5 mg tablet";NA;5;NA
+"1461";"capsule, hard modified-release";NA;5;NA
+"1462";"sustain release tablet";NA;5;NA
+"1463";"srt";NA;5;NA
+"1464";"powder for suspension oral";NA;5;NA
+"1465";"injection, injection";NA;5;NA
+"1466";"powder, solution";NA;5;NA
+"1467";"application";NA;5;NA
+"1468";"concentrate for infusion";NA;5;NA
+"1469";"hemlibra sdv 150 mg/ml";NA;5;NA
+"1470";"nasal decongestant";NA;5;NA
+"1471";"concentrate for solution/injection";NA;5;NA
+"1472";"thoracic infusion";NA;5;NA
+"1473";"ointment ophthalmic";NA;5;NA
+"1474";"gastro resistant capsules, hard";NA;5;NA
+"1475";"preparations for inhalation";NA;5;NA
+"1476";"teaspoonfuls";NA;5;NA
+"1477";"inj.";NA;5;NA
+"1478";"gelcap";NA;5;NA
+"1479";"infusion/injection";NA;5;NA
+"1480";"capsule er";NA;5;NA
+"1481";"intravenous (not otherwise specified)";NA;5;NA
+"1482";"periodontal powder";NA;5;NA
+"1483";"intravitreal injection";NA;5;NA
+"1484";"intravitreal implant";NA;5;NA
+"1485";"aer";NA;5;NA
+"1486";"sus 400 mg/10";NA;5;NA
+"1487";"fish oil";NA;5;NA
+"1488";"solution for injection in pre-filled syring";NA;5;NA
+"1489";"aerosol solution";NA;5;NA
+"1490";"solution for topical";NA;5;NA
+"1491";"prolonged relase tablet";NA;5;NA
+"1492";"tablet (effervescent)";NA;5;NA
+"1493";"pow/solv fr instil sol fr intraocul use";NA;5;NA
+"1494";"solution, non-oral";NA;5;NA
+"1495";"capsule, sustained-release";NA;5;NA
+"1496";"globules";NA;5;NA
+"1497";"p? para concentrado para solu??o para perfus?o";NA;5;NA
+"1498";"eyedrops solution";NA;5;NA
+"1499";"concentrate for solution for heamodialysis";NA;5;NA
+"1500";"puffer";NA;5;NA
+"1501";"controlled-release tablets";NA;5;NA
+"1502";"additive (unspecified)";NA;5;NA
+"1503";"extended release unknown";NA;5;NA
+"1504";"eye injection";NA;5;NA
+"1505";"ear/eye/nasal drops, solution";NA;5;NA
+"1506";"enteral";NA;5;NA
+"1507";"od tablet";NA;5;NA
+"1508";"injection/(powder for solution intravenous)";NA;5;NA
+"1509";"nasal";NA;5;NA
+"1510";"solution in sachet";NA;5;NA
+"1511";"soft gel capsule";NA;5;NA
+"1512";"inject";NA;5;NA
+"1513";"capful";NA;5;NA
+"1514";"gastro-resistant granules for oral suspension in s";NA;5;NA
+"1515";"extended released capsule";NA;5;NA
+"1516";"irrigant";NA;5;NA
+"1517";"dry suspension";NA;5;NA
+"1518";"pen injection";NA;5;NA
+"1519";"sub";NA;5;NA
+"1520";"powder for concentrate for solution for haemodialy";NA;5;NA
+"1521";"metered dose (aerosol)";NA;5;NA
+"1522";"0201";NA;5;NA
+"1523";"capsule, film coated, extended release";NA;5;NA
+"1524";"transdermal ointment";NA;5;NA
+"1525";"0156";NA;5;NA
+"1526";"anticoagulant + preserva soln for blood";NA;5;NA
+"1527";"212 ()";NA;5;NA
+"1528";"suspension in dmso";NA;5;NA
+"1529";"injection, powder, for suspension";NA;5;NA
+"1530";"powder and solution for bee-hive solution";NA;5;NA
+"1531";"100512";NA;5;NA
+"1532";"reconstituted powder";NA;5;NA
+"1533";"aerosol, spray";NA;5;NA
+"1534";"scored coated tablet";NA;5;NA
+"1535";"intranasal";NA;5;NA
+"1536";"pfs/pump";NA;5;NA
+"1537";"powder for oral solution in sachet dose";NA;5;NA
+"1538";"chewables";NA;5;NA
+"1539";"tablet - compound drug";NA;5;NA
+"1540";"094 ()";NA;5;NA
+"1541";"concentrate for oral/rectal solution";NA;5;NA
+"1542";"10 mg auto pen";NA;5;NA
+"1543";"percutaneous j-tube";NA;5;NA
+"1544";"powder formulation";NA;5;NA
+"1545";"solution intra- arterial";NA;5;NA
+"1546";"nasal spray (pft)";NA;5;NA
+"1547";"capsule, hard gelatin";NA;5;NA
+"1548";"powder for concentrate and solution for solution for infusio";NA;5;NA
+"1549";"estrabiol transdermal spray";NA;5;NA
+"1550";"actpen autoinjector";NA;5;NA
+"1551";"solution for organ preservation";NA;4;NA
+"1552";"ear drop";NA;4;NA
+"1553";"divitab";NA;4;NA
+"1554";"dental powder";NA;4;NA
+"1555";"ear spray, emulsion";NA;4;NA
+"1557";"eye drops md preserved";NA;4;NA
+"1558";"powder and solvent for endocervical gel";NA;4;NA
+"1559";"intravenous drip";NA;4;NA
+"1560";"100 mg tablet";NA;4;NA
+"1561";"eye drops solution";NA;4;NA
+"1562";"prn";NA;4;NA
+"1563";"syringes";NA;4;NA
+"1564";"gargle liquid";NA;4;NA
+"1565";"sucking tablet";NA;4;NA
+"1566";"20 mg tablet";NA;4;NA
+"1567";"5 mg tab";NA;4;NA
+"1568";"tablet via nasogastric tube";NA;4;NA
+"1569";"gummie";NA;4;NA
+"1570";"powder in sachets";NA;4;NA
+"1571";"fluid";NA;4;NA
+"1572";"liquid epidural";NA;4;NA
+"1573";"liquid intraarticular";NA;4;NA
+"1574";"inhalation powder 250/50 mcg";NA;4;NA
+"1575";"soft gel capsules";NA;4;NA
+"1576";"modified-release tablets";NA;4;NA
+"1577";"low-molecular-weight";NA;4;NA
+"1578";"2000 unit";NA;4;NA
+"1579";"hemlibra sdv 150mg/ml; 60mg/0.4ml";NA;4;NA
+"1580";"hemlibra sdv 60mg/0.4ml";NA;4;NA
+"1581";"hemlibra sdv 105 mg/ 0.7 ml";NA;4;NA
+"1582";"pil";NA;4;NA
+"1583";"inhlant";NA;4;NA
+"1584";"prolongedrelease tablets";NA;4;NA
+"1585";"tablet, for solution";NA;4;NA
+"1586";"(retard)sustained release";NA;4;NA
+"1587";"tablet dr";NA;4;NA
+"1588";"injectable solution in pre-filled syringe";NA;4;NA
+"1589";"tabets";NA;4;NA
+"1590";"pen-injection";NA;4;NA
+"1591";"infusion; injection";NA;4;NA
+"1592";"granules and solvent for suspension for injection";NA;4;NA
+"1593";"solution intrathecal";NA;4;NA
+"1594";"hard gastro-resistant capsules";NA;4;NA
+"1595";"gel pill";NA;4;NA
+"1596";"not specfied";NA;4;NA
+"1597";"inhalation powder 250mcg/50mcg";NA;4;NA
+"1598";"powder and solvent for solution intravenous";NA;4;NA
+"1599";"5mg tablet";NA;4;NA
+"1600";"ring slow release";NA;4;NA
+"1601";"suspension inhalant";NA;4;NA
+"1602";"inhalation vapour, emulsion";NA;4;NA
+"1603";"capsules, hard";NA;4;NA
+"1604";"endotracheopulmonary instillation, powder/solvent";NA;4;NA
+"1605";"100024";NA;4;NA
+"1606";"0.12% solution";NA;4;NA
+"1607";"2% cream";NA;4;NA
+"1608";"5000 plus dental 1% dental cream";NA;4;NA
+"1609";"extended released tablet";NA;4;NA
+"1610";"asked but unknown";NA;4;NA
+"1611";"injection, suspension, sonicated";NA;4;NA
+"1612";"local administration";NA;4;NA
+"1613";"clickjet";NA;4;NA
+"1614";"effervescent granules for oral suspension";NA;4;NA
+"1615";"capsule, enteric-coated";NA;4;NA
+"1616";"solutio for?injection?in?pre-filled?pen";NA;4;NA
+"1617";"eye solution";NA;4;NA
+"1618";"10 mg";NA;4;NA
+"1619";"not specified u";NA;4;NA
+"1620";"powder for reconstitution";NA;4;NA
+"1621";"toothbrush";NA;4;NA
+"1622";"metered-dose (aerosol";NA;4;NA
+"1623";"powder for external use";NA;4;NA
+"1624";"drops 0.1% w/v";NA;4;NA
+"1625";"infusion through port catheter on right chest";NA;4;NA
+"1626";"mixture";NA;4;NA
+"1627";"packing";NA;4;NA
+"1628";"micro-continuous pumping";NA;4;NA
+"1629";"liquiid";NA;4;NA
+"1630";"retard capsule";NA;4;NA
+"1631";"v4u000000000321";NA;4;NA
+"1632";"nose spray";NA;4;NA
+"1633";"block";NA;4;NA
+"1634";"liquid spray";NA;4;NA
+"1635";"gastro resistent tablet";NA;4;NA
+"1636";"intravenous bolus";NA;4;NA
+"1637";"tablet, coated particles";NA;4;NA
+"1638";"v4u000000000333";NA;4;NA
+"1639";"gastrostomy - reconstituted powder";NA;4;NA
+"1640";"1 ampule";NA;4;NA
+"1641";"embolus";NA;4;NA
+"1642";"ear/eye ointment";NA;4;NA
+"1644";"150mg/ml";NA;4;NA
+"1645";"tablet, multilayer";NA;4;NA
+"1646";"suspension via nebulizer";NA;4;NA
+"1647";"solution for injection or infusion in pre-filled s";NA;4;NA
+"1648";"nasal spray,suspension";NA;4;NA
+"1649";"solution for injection in pre filled syringe";NA;4;NA
+"1650";"liquid,liquid";NA;4;NA
+"1651";"contraceptive coil";NA;4;NA
+"1652";"easy syrup";NA;4;NA
+"1653";"dose unit: u";NA;4;NA
+"1654";"0194";NA;4;NA
+"1655";"pre filled syringe (device)";NA;4;NA
+"1656";"150mg*224capsules, capsule";NA;4;NA
+"1657";"u";NA;4;NA
+"1658";"transcapsule";NA;4;NA
+"1659";"liquid parenteral";NA;4;NA
+"1660";"fluid drip";NA;4;NA
+"1661";"satralizumab 120 mg";NA;4;NA
+"1662";"pft-22010";NA;4;NA
+"1663";"1 dosage form";NA;4;NA
+"1664";"soft gels";NA;4;NA
+"1665";"capsule, coated pellets";NA;4;NA
+"1666";"231 ()";NA;4;NA
+"1667";"suspension intra articular";NA;4;NA
+"1668";"capsule, hard gel";NA;4;NA
+"1669";"pdf-10221000";NA;4;NA
+"1670";"intra-pump injection;injection";NA;4;NA
+"1671";"topical oil";NA;4;NA
+"1672";"metered- dose (aerosol)";NA;4;NA
+"1673";"powder for solution fo injection";NA;4;NA
+"1674";"(oxaliplatin) injection";NA;4;NA
+"1675";"lyophilisate for solution for injection";NA;4;NA
+"1676";"extended-released capsule";NA;4;NA
+"1677";"crea";NA;4;NA
+"1678";"balm";NA;4;NA
+"1679";"film-coated breakable tablet";NA;4;NA
+"1680";"aerosol hfa";NA;4;NA
+"1681";"senso-read pen";NA;4;NA
+"1682";"0169";NA;4;NA
+"1683";"topical solution usp";NA;4;NA
+"1684";"sugar coated tablet";NA;4;NA
+"1685";"68";NA;4;NA
+"1686";"injection, suspension, liposomal";NA;4;NA
+"1687";"coated tablets, film";NA;4;NA
+"1688";"_ solution for injection";NA;4;NA
+"1689";"dropper applicator";NA;4;NA
+"1690";"cart";NA;4;NA
+"1691";"powder and solvent for prolonged-release";NA;4;NA
+"1692";"capsules, controlled delivery";NA;4;NA
+"1693";"oral solution in drops";NA;4;NA
+"1694";"v4u000000000217";NA;4;NA
+"1695";"through g tube";NA;4;NA
+"1696";"film-coated-tablet";NA;4;NA
+"1697";"powder for solution injection";NA;4;NA
+"1698";"tabletoral";NA;4;NA
+"1699";"disperable tablet";NA;4;NA
+"1700";"liquid dilution";NA;4;NA
+"1701";"syringe injection";NA;4;NA
+"1702";"10 mg tablet";NA;4;NA
+"1703";"injeksjonsv?ske, oppl?sning";NA;4;NA
+"1705";"throat spray";NA;4;NA
+"1706";"single-dose vial";NA;4;NA
+"1707";"vial for injection";NA;4;NA
+"1708";"dilution in 100ml of 0.9% sodium chloride";NA;4;NA
+"1709";"endotracheopulmonary instillation, powder for solu";NA;4;NA
+"1710";"(tablet, orally disintegrating)";NA;4;NA
+"1711";"nuspin pen";NA;4;NA
+"1712";"oral solution in single-dose container";NA;4;NA
+"1713";"lumbar puncture sheath injection";NA;4;NA
+"1714";"pharmaceutical dose form not applicable";NA;4;NA
+"1715";"emicizumab 150 mg/ ml";NA;4;NA
+"1716";"infusion bag";NA;4;NA
+"1717";"tablet; tablet";NA;4;NA
+"1718";"serum";NA;4;NA
+"1719";"tended release tablet";NA;4;NA
+"1720";"immediate-release capsule";NA;4;NA
+"1721";"eye drops, solution in single-dose";NA;4;NA
+"1722";"pre filled pen";NA;4;NA
+"1723";"bdf-0074";NA;4;NA
+"1724";"concentrate and solvent for concentrate for solution for inf";NA;4;NA
+"1725";"prolongedrelease tablet";NA;4;NA
+"1726";"capsules/ointment";NA;4;NA
+"1727";"powder and solvent for solution for injection in pre-filled";NA;4;NA
+"1728";"film coated, extended release tablet";NA;4;NA
+"1729";"solution intra arterial";NA;4;NA
+"1730";"vaginal ovule";NA;3;NA
+"1731";"capsule research 1st formulation";NA;3;NA
+"1732";"pediatric suspension";NA;3;NA
+"1733";"liquid (external use)";NA;3;NA
+"1734";"pour-on";NA;3;NA
+"1735";"spot-on";NA;3;NA
+"1736";"solution for iontophoresis";NA;3;NA
+"1738";"eye drops, solvent for reconstitution";NA;3;NA
+"1739";"eye drops, powder and solvent for suspension";NA;3;NA
+"1740";"ear wash";NA;3;NA
+"1741";"vaginal emulsion";NA;3;NA
+"1742";"ear tampon";NA;3;NA
+"1743";"flex pen";NA;3;NA
+"1744";"0.5 tablet";NA;3;NA
+"1745";"er capsule";NA;3;NA
+"1746";"respiratory tonic";NA;3;NA
+"1747";"powder for pral solution 0.75mg/1ml in glass bottl";NA;3;NA
+"1748";"odt";NA;3;NA
+"1749";"parenteral";NA;3;NA
+"1750";"gel cap or gelcap";NA;3;NA
+"1751";"ctb";NA;3;NA
+"1752";"sprinkle cap";NA;3;NA
+"1753";"via continuous intravenous injection for 46 hours";NA;3;NA
+"1754";"intravenous pump injection, injection";NA;3;NA
+"1755";"powder for drinkable solution in sachet";NA;3;NA
+"1756";"viscous";NA;3;NA
+"1757";"injection/infusion solution";NA;3;NA
+"1758";"capsule, gastro. res.";NA;3;NA
+"1759";"gas and solvent";NA;3;NA
+"1760";"orodispersible tablets";NA;3;NA
+"1761";"pronged-release tablet";NA;3;NA
+"1762";"liqiud";NA;3;NA
+"1763";"soultion for injcetion";NA;3;NA
+"1764";"solu";NA;3;NA
+"1765";"sup";NA;3;NA
+"1766";"capsue";NA;3;NA
+"1767";"no specified";NA;3;NA
+"1768";"aqueous";NA;3;NA
+"1769";"disolving tablet";NA;3;NA
+"1770";"mwh";NA;3;NA
+"1771";"pre filled syringes, subcutaneous";NA;3;NA
+"1772";"actuation aerosol inhaler";NA;3;NA
+"1773";"100 mcg / 25 mcg powder for inhalation";NA;3;NA
+"1774";"90 mcg/actuation";NA;3;NA
+"1775";"solution intra- articular";NA;3;NA
+"1776";"single oral liquid dose";NA;3;NA
+"1777";"dual release enteric-coated capsules";NA;3;NA
+"1779";"intravenous injection, powder injection";NA;3;NA
+"1780";"intravenous pump";NA;3;NA
+"1781";"not specified.";NA;3;NA
+"1782";"not sepcified";NA;3;NA
+"1783";"1 per day";NA;3;NA
+"1784";"granules for oral and rectal suspension";NA;3;NA
+"1785";"nuspin 10 pen";NA;3;NA
+"1786";"dispersible tablet_custom";NA;3;NA
+"1787";"g-tube";NA;3;NA
+"1788";"gtube";NA;3;NA
+"1789";"via feeding tube";NA;3;NA
+"1790";"liquefied gas for dental use";NA;3;NA
+"1791";"cr";NA;3;NA
+"1792";"juice";NA;3;NA
+"1793";"prolonged-release scored tablet";NA;3;NA
+"1794";"oinment";NA;3;NA
+"1795";"powder and solution for oral solution";NA;3;NA
+"1796";"1 cup";NA;3;NA
+"1797";"solution pen -injection";NA;3;NA
+"1798";"iud";NA;3;NA
+"1799";"solution, non-oral, ampule";NA;3;NA
+"1800";"soultion";NA;3;NA
+"1801";"liquid ophthalmic";NA;3;NA
+"1802";"inhalation powder, capsule";NA;3;NA
+"1803";"vaginal suspension";NA;3;NA
+"1804";"muco adhesive buccal tablet";NA;3;NA
+"1805";"solution for nebulization";NA;3;NA
+"1806";"pre mixed cream";NA;3;NA
+"1807";"prolonged release";NA;3;NA
+"1808";"sol inj";NA;3;NA
+"1809";"unspecified form";NA;3;NA
+"1810";"and manufacturing site for devices)";NA;3;NA
+"1811";"powder for suspension, sustained-release";NA;3;NA
+"1812";"oromucosal patch";NA;3;NA
+"1813";"inhalant spray";NA;3;NA
+"1814";"inhalations";NA;3;NA
+"1815";"unknown, 160/120 mg";NA;3;NA
+"1816";"open label";NA;3;NA
+"1817";"tablet oral solution";NA;3;NA
+"1818";"p  para inalacao, capsula";NA;3;NA
+"1819";"solution subcutaneos";NA;3;NA
+"1820";"concentrate for infusion solution";NA;3;NA
+"1821";"1 percent";NA;3;NA
+"1822";"actuation inhaler";NA;3;NA
+"1823";"ed tablet";NA;3;NA
+"1824";"pre-filled syringe x100l";NA;3;NA
+"1825";"lyophilized powder for solution for injection";NA;3;NA
+"1826";"suspension drops";NA;3;NA
+"1827";"unknown, 1 %";NA;3;NA
+"1828";"emolient";NA;3;NA
+"1829";"continuous perfusion";NA;3;NA
+"1830";"50 mcg/act suspension";NA;3;NA
+"1831";"intrathecal injection";NA;3;NA
+"1832";"enteric soluble capsule";NA;3;NA
+"1833";"l";NA;3;NA
+"1834";"softgels";NA;3;NA
+"1835";"delay release";NA;3;NA
+"1836";"injection, powder injection";NA;3;NA
+"1837";"solution for infusion_custom";NA;3;NA
+"1838";"gel drops";NA;3;NA
+"1839";"packets";NA;3;NA
+"1840";"coated beads";NA;3;NA
+"1841";"lyophilized powder for injection";NA;3;NA
+"1842";"concentrate solution for infusion";NA;3;NA
+"1843";"solution of injection";NA;3;NA
+"1844";"solution, subcutaneous";NA;3;NA
+"1845";"solution (oral topical)";NA;3;NA
+"1846";"liquid aerosol";NA;3;NA
+"1847";"pll";NA;3;NA
+"1848";"soluble";NA;3;NA
+"1849";"ovule";NA;3;NA
+"1850";"2df 1every 1 day";NA;3;NA
+"1851";"1 every 1 day";NA;3;NA
+"1852";"10 milligram";NA;3;NA
+"1853";"solution pen";NA;3;NA
+"1854";"extra strength";NA;3;NA
+"1855";"rectal";NA;3;NA
+"1856";"pdf-10502000";NA;3;NA
+"1857";"emulsion for injection/infusion in pre-filled s...";NA;3;NA
+"1858";"smelttablet";NA;3;NA
+"1859";"system";NA;3;NA
+"1860";"capsules, 150mg * 224capsules";NA;3;NA
+"1861";"breezhaler";NA;3;NA
+"1862";"intrauterine hormonal device";NA;3;NA
+"1863";"cutaneous";NA;3;NA
+"1864";"concentrated powder for solution for infusion";NA;3;NA
+"1865";"enterokapsel, hard";NA;3;NA
+"1866";"solution, inhalation";NA;3;NA
+"1867";"inhalation use";NA;3;NA
+"1868";"concentrate for solution for injection;";NA;3;NA
+"1869";"uncertainty";NA;3;NA
+"1870";"inhale";NA;3;NA
+"1871";"0230";NA;3;NA
+"1872";"tabet";NA;3;NA
+"1873";"preoral medicine";NA;3;NA
+"1874";"no dose form";NA;3;NA
+"1875";"suspension and solvent for suspension for injectio";NA;3;NA
+"1876";"intraocular instillation solution";NA;3;NA
+"1877";"prolonged-release microgranules in capsule";NA;3;NA
+"1878";"pdf-10110000";NA;3;NA
+"1879";"gas for dispersion for infusion";NA;3;NA
+"1880";"eye gel in single-dose container";NA;3;NA
+"1881";"1-2 puffs as needed";NA;3;NA
+"1882";"solution/drops";NA;3;NA
+"1883";"gastro-resistant tablets";NA;3;NA
+"1884";"204 ()";NA;3;NA
+"1885";"round ball";NA;3;NA
+"1886";"liquid oral,liquid oral";NA;3;NA
+"1887";"intravenous use";NA;3;NA
+"1888";"freeze-dried injection";NA;3;NA
+"1889";"powder pack";NA;3;NA
+"1890";"granule, effervescent";NA;3;NA
+"1891";"0017";NA;3;NA
+"1892";"intravesical solution/solution for injection";NA;3;NA
+"1893";"single dose pen";NA;3;NA
+"1894";"one pharmaceutical form";NA;3;NA
+"1895";"ophthalmic strip";NA;3;NA
+"1896";"solution for infusion/oral solution";NA;3;NA
+"1897";"trastuzumab";NA;3;NA
+"1898";"powder for oral use (sachet)";NA;3;NA
+"1899";"oral powder in sachet-dose";NA;3;NA
+"1900";"powder for intravesical suspension";NA;3;NA
+"1901";"gastro-resistant capsule/coated tablet";NA;3;NA
+"1902";"(5-fluorouracil) injection";NA;3;NA
+"1903";"controlled-release tablet";NA;3;NA
+"1904";"nasal spray nos";NA;3;NA
+"1905";"oral use drug unspecified form";NA;3;NA
+"1906";"xarope";NA;3;NA
+"1907";"spary";NA;3;NA
+"1908";"liqiud intravenous";NA;3;NA
+"1909";"patched";NA;3;NA
+"1910";"suspension for injection, pre-filled syringe";NA;3;NA
+"1911";"quadriseparable tablet";NA;3;NA
+"1912";"solution for external use";NA;3;NA
+"1913";"aerosol powder";NA;3;NA
+"1914";"pdf-50048750";NA;3;NA
+"1915";"micropump infusion; powder injection";NA;3;NA
+"1916";"long-acting injectable";NA;3;NA
+"1917";"alcohol free solution";NA;3;NA
+"1918";"tablet (delayed and immediate release)";NA;3;NA
+"1919";"pre-filled syringe (device)";NA;3;NA
+"1920";"pellets in packet(s) for reconstitution";NA;3;NA
+"1921";"pills; unknown";NA;3;NA
+"1922";"actuation aerosol";NA;3;NA
+"1923";"nasal aerosol";NA;3;NA
+"1924";"granule, for suspension, extended release";NA;3;NA
+"1925";"dalyed release capsule";NA;3;NA
+"1926";"delayed and extended release tablet";NA;3;NA
+"1927";"liquid gel capsule";NA;3;NA
+"1928";"comprimido de liberta??o prolongada";NA;3;NA
+"1929";"pre filled vial";NA;3;NA
+"1930";"ampules";NA;3;NA
+"1931";"prefilled syringe injection";NA;3;NA
+"1932";"modified-release tablett";NA;3;NA
+"1933";"modified-release tablet;";NA;3;NA
+"1934";"solution for lnjectlon in pre-fllled pen";NA;3;NA
+"1935";"film-coated tablet and gastro-resistant granules i";NA;3;NA
+"1936";"magic mouthwash";NA;3;NA
+"1937";"iv push injection";NA;3;NA
+"1938";"auto pen";NA;3;NA
+"1939";"091 ()";NA;3;NA
+"1940";"nuspin";NA;3;NA
+"1941";"powder and solvent for concentrate for solution for infusion";NA;3;NA
+"1942";"minitablet";NA;3;NA
+"1943";"modified release formulation";NA;3;NA
+"1944";"powder and gel for gel";NA;3;NA
+"1945";"chewable dispersible tablet";NA;3;NA
+"1946";"halation";NA;3;NA
+"1947";"solution for dilution for infusion";NA;3;NA
+"1948";"injection in pre-filled pen";NA;3;NA
+"1949";"injection, single-dose vials";NA;3;NA
+"1950";"injection/infusion pump";NA;3;NA
+"1951";"drops suspension";NA;3;NA
+"1952";"c60884";NA;3;NA
+"1953";"injection (multiple dose vial)";NA;3;NA
+"1954";"enteric coated tablet bottle pack";NA;3;NA
+"1955";"transdermal system patch";NA;3;NA
+"1956";"dry powder multiple dose inh";NA;2;NA
+"1957";"pediatric tablet";NA;2;NA
+"1958";"foame (emollient foam)";NA;2;NA
+"1959";"vitreous injection";NA;2;NA
+"1960";"respirator solution";NA;2;NA
+"1961";"taablet";NA;2;NA
+"1962";"eye drops sdu unpreserved";NA;2;NA
+"1963";"rectal tampon";NA;2;NA
+"1964";"solution for skin-scratch test";NA;2;NA
+"1965";"vaginal foam";NA;2;NA
+"1966";"tablet (sustained release)";NA;2;NA
+"1967";"125 mg solution for injection";NA;2;NA
+"1968";"50 mcg (2000 unit) tablet";NA;2;NA
+"1969";"wound covering";NA;2;NA
+"1970";"single use vial";NA;2;NA
+"1971";"not speicifed";NA;2;NA
+"1972";"blister pack";NA;2;NA
+"1973";"peroral medical";NA;2;NA
+"1974";"solution cutaneous";NA;2;NA
+"1975";"emulsion for emulsion for injection";NA;2;NA
+"1976";"powder for solution for intraocular irrigation";NA;2;NA
+"1977";"jet";NA;2;NA
+"1978";"solution buvable";NA;2;NA
+"1979";"75 mg tablet";NA;2;NA
+"1980";"1 mg tablet";NA;2;NA
+"1981";"80 mg tablet";NA;2;NA
+"1982";"40 mg capsule";NA;2;NA
+"1983";"macrogol";NA;2;NA
+"1984";"suspension for injection in pre-filled syringes";NA;2;NA
+"1985";"dispersion to be diluted for injection";NA;2;NA
+"1986";"catheter arterial chemoembolization";NA;2;NA
+"1987";"4 mg/ml solution for injection; solution for injec";NA;2;NA
+"1988";"ampoule + syringe driver";NA;2;NA
+"1989";"pad";NA;2;NA
+"1990";"compounded liquid";NA;2;NA
+"1991";"cre";NA;2;NA
+"1992";"solution for oral cavity";NA;2;NA
+"1993";"v";NA;2;NA
+"1994";"vial, injection";NA;2;NA
+"1995";"injection, intravenous injection";NA;2;NA
+"1996";"scalp oil";NA;2;NA
+"1997";"intravenous injection; injection";NA;2;NA
+"1998";"inhalation powder 100 mcg / 50 mcg";NA;2;NA
+"1999";"ready-to-fill syringes";NA;2;NA
+"2000";"hypopen";NA;2;NA
+"2001";"pre-filled syringe for subcutaneous injection";NA;2;NA
+"2002";"intrapleural infusion";NA;2;NA
+"2003";"intraperitoneal perfusion";NA;2;NA
+"2004";"inhalers";NA;2;NA
+"2005";"lyophilized vials";NA;2;NA
+"2006";"sdv strength: 30 mg/ml";NA;2;NA
+"2007";"via nasal prongs";NA;2;NA
+"2008";"extented release";NA;2;NA
+"2009";"peroral medcine";NA;2;NA
+"2010";"spr";NA;2;NA
+"2011";"cutaneous spray, ointment";NA;2;NA
+"2012";"endosinusal wash, suspension";NA;2;NA
+"2013";"dose powder";NA;2;NA
+"2014";"inhalator";NA;2;NA
+"2015";"dual chamber cartridge";NA;2;NA
+"2016";"tablet film coated";NA;2;NA
+"2017";"transhepatic arterial injection";NA;2;NA
+"2018";"concentrate for solution/infusion";NA;2;NA
+"2019";"mouthwash oral rinse";NA;2;NA
+"2020";"not specifeid";NA;2;NA
+"2021";"tablespoonfuls";NA;2;NA
+"2022";"18 mg tab";NA;2;NA
+"2023";"injektionsvatska, l sning";NA;2;NA
+"2024";"100 mcg tablet";NA;2;NA
+"2025";"injection, intramuscular injection";NA;2;NA
+"2026";"powder for prolonged-release injection";NA;2;NA
+"2027";"inection";NA;2;NA
+"2028";"powder and solvent for gingival gel";NA;2;NA
+"2029";"solution for injection in prefilled syringe";NA;2;NA
+"2030";"0";NA;2;NA
+"2031";"prolonged release suspension for injection";NA;2;NA
+"2032";"rotacap";NA;2;NA
+"2033";"50 mg";NA;2;NA
+"2034";"capsule,delayed release";NA;2;NA
+"2035";"nos";NA;2;NA
+"2036";"oral solutions";NA;2;NA
+"2037";"injection vial";NA;2;NA
+"2038";"injectable gel";NA;2;NA
+"2039";"pressurized inhalation, solution";NA;2;NA
+"2040";"spray,metered dose";NA;2;NA
+"2041";"respir";NA;2;NA
+"2042";"200mg/ml";NA;2;NA
+"2043";"cutaneous and nasal ointment";NA;2;NA
+"2044";"wash";NA;2;NA
+"2045";"pak";NA;2;NA
+"2046";"xolair vial";NA;2;NA
+"2047";"solution for injection for infusion";NA;2;NA
+"2048";"oral inhalation";NA;2;NA
+"2049";"xolair sdv 150mg";NA;2;NA
+"2050";"intravenous pump injection";NA;2;NA
+"2051";"inhalation powder 250 mcg / 50 mcg";NA;2;NA
+"2052";"injection, 1200 mg/20 ml/vial";NA;2;NA
+"2053";"40 mg tablet";NA;2;NA
+"2054";"solution in pre-filled pen";NA;2;NA
+"2055";"injection; continuous micropump pumping";NA;2;NA
+"2056";"prefilled syringe; solution subcutaneous";NA;2;NA
+"2057";"100 mg capsule";NA;2;NA
+"2058";"5-325 mg tablet";NA;2;NA
+"2060";"single-use prefilled syringe";NA;2;NA
+"2061";"tablet enteric coated";NA;2;NA
+"2062";"fine granle";NA;2;NA
+"2063";"5 mg tablets";NA;2;NA
+"2064";"80 mg tablets";NA;2;NA
+"2065";"100 mg tablets";NA;2;NA
+"2066";"gel tablet";NA;2;NA
+"2067";"subcutaneous injection/infusion port needle";NA;2;NA
+"2068";"koncentrat till injektionsv?tska, dispersion";NA;2;NA
+"2069";"prolonged tablets";NA;2;NA
+"2070";"capsules, soft";NA;2;NA
+"2071";"25 mg tablet";NA;2;NA
+"2072";"not spcecified";NA;2;NA
+"2073";"cutaneous spray, emulsion";NA;2;NA
+"2074";"powder and solvent for intravesical suspension";NA;2;NA
+"2075";"pf";NA;2;NA
+"2076";"pac";NA;2;NA
+"2077";"powder for solution infusion";NA;2;NA
+"2078";"mothwash";NA;2;NA
+"2079";"co-infusion";NA;2;NA
+"2080";"liquid form";NA;2;NA
+"2081";"ointment and cream";NA;2;NA
+"2082";"nasal cannula";NA;2;NA
+"2083";"267mg";NA;2;NA
+"2084";"liquid intra- articular";NA;2;NA
+"2085";"spray (not inhalation";NA;2;NA
+"2086";"500mg tablet";NA;2;NA
+"2087";"400 unit tab";NA;2;NA
+"2088";"801 mg";NA;2;NA
+"2089";"tableted";NA;2;NA
+"2090";"pilll";NA;2;NA
+"2091";"not  specified";NA;2;NA
+"2092";"powder and solvent for solution for injection or i";NA;2;NA
+"2093";"inhalation powder, hard capsules";NA;2;NA
+"2094";"tablets and other";NA;2;NA
+"2095";"tablet prolonged release";NA;2;NA
+"2096";"(lidocaine hydrochloride) gel";NA;2;NA
+"2097";"senso-ready injection pen";NA;2;NA
+"2098";"lipstick";NA;2;NA
+"2099";"0.1g/vial";NA;2;NA
+"2100";"0.2g";NA;2;NA
+"2101";"0.75mg";NA;2;NA
+"2102";"8mg, injection";NA;2;NA
+"2103";"25mg, tablets";NA;2;NA
+"2104";"powder+solvent for prolonged-release suspension fo";NA;2;NA
+"2105";"dispersible tablets for oral suspension";NA;2;NA
+"2106";"liquid dosage form";NA;2;NA
+"2107";"injection fluid";NA;2;NA
+"2108";"extended-release (er)";NA;2;NA
+"2109";"powder packets";NA;2;NA
+"2110";"laryngopharyngeal solution";NA;2;NA
+"2111";"1% gel";NA;2;NA
+"2112";"powder for intraocular instillation solution";NA;2;NA
+"2113";"thoracic perfusion";NA;2;NA
+"2114";"syringe through g-tube";NA;2;NA
+"2115";"syrup;oral";NA;2;NA
+"2116";"implantation chain";NA;2;NA
+"2117";"20 mg";NA;2;NA
+"2118";"50 mcg";NA;2;NA
+"2119";"disk";NA;2;NA
+"2120";"soultion for injection";NA;2;NA
+"2121";"intramuscular intrarticular";NA;2;NA
+"2122";"solution subcutaneous, injection";NA;2;NA
+"2123";"tablet, slow release";NA;2;NA
+"2124";"20 meq/15 ml";NA;2;NA
+"2125";"150 mg/ml solution for injection";NA;2;NA
+"2126";"powder for solution nasal";NA;2;NA
+"2127";"modified release tablets";NA;2;NA
+"2128";"piece";NA;2;NA
+"2129";"aep";NA;2;NA
+"2130";"1200mg, injection";NA;2;NA
+"2131";"soliutiion";NA;2;NA
+"2132";"toothbrush head refill";NA;2;NA
+"2133";"(valaciclovir hydrochloride)";NA;2;NA
+"2134";"u-100/pump";NA;2;NA
+"2135";"solution subcutanoeus";NA;2;NA
+"2136";"injvlst; injection fluid";NA;2;NA
+"2137";"(powder, metered)";NA;2;NA
+"2138";"tablet, extended release;oral";NA;2;NA
+"2139";"drops 3mg/ml / 1mg/ml";NA;2;NA
+"2140";"not  provided";NA;2;NA
+"2141";"film coated";NA;2;NA
+"2142";"injection needle";NA;2;NA
+"2143";"hydrocortisone cream";NA;2;NA
+"2144";"amp sc.";NA;2;NA
+"2145";"tablet or chewable";NA;2;NA
+"2146";"suspension for nasal spray";NA;2;NA
+"2147";"ophthalamic solution";NA;2;NA
+"2148";"tablet gastro.res.";NA;2;NA
+"2149";"ounce";NA;2;NA
+"2150";"150mg";NA;2;NA
+"2151";"strength: 150mg";NA;2;NA
+"2152";"concentrated solution for perfusion";NA;2;NA
+"2153";"injeciton";NA;2;NA
+"2154";"pumping; injection";NA;2;NA
+"2155";"sustained release capsules";NA;2;NA
+"2156";"topical 0.05% topical solution";NA;2;NA
+"2157";"0.05% topical cream";NA;2;NA
+"2158";"0.05% topical foam";NA;2;NA
+"2159";"injector";NA;2;NA
+"2160";"semi-annual injection";NA;2;NA
+"2161";"diserable tablet";NA;2;NA
+"2162";"emollient cream";NA;2;NA
+"2163";"4mg tablet";NA;2;NA
+"2164";"eye emulsion";NA;2;NA
+"2165";"extended relaese";NA;2;NA
+"2166";"droper gel";NA;2;NA
+"2167";"insert (extendedrelease)";NA;2;NA
+"2168";"solution non-oral";NA;2;NA
+"2169";"sirup";NA;2;NA
+"2170";"extended release, tablet";NA;2;NA
+"2171";"ophthalmic irrigation";NA;2;NA
+"2172";"15/11/2022";NA;2;NA
+"2173";"100 mg in sodium chloride";NA;2;NA
+"2174";"aerosol dosing";NA;2;NA
+"2175";"(powder (except [dpo]))";NA;2;NA
+"2176";"film coated tabelt";NA;2;NA
+"2177";"prolonged rekease tablet";NA;2;NA
+"2178";"60mg/0.4 ml";NA;2;NA
+"2179";"sustainable release tablets";NA;2;NA
+"2180";"as needed";NA;2;NA
+"2181";"film tb";NA;2;NA
+"2182";"intramuscular";NA;2;NA
+"2183";"solution for parenteral nutrition";NA;2;NA
+"2184";"sterile liquid";NA;2;NA
+"2185";"enteric coating drug";NA;2;NA
+"2186";"tablet (uncoated)";NA;2;NA
+"2187";"intraperitoneal solution";NA;2;NA
+"2188";"nail solution";NA;2;NA
+"2189";"solution prefil";NA;2;NA
+"2190";"lyophilized powder, pump injection";NA;2;NA
+"2191";"solutionsubcutaneous";NA;2;NA
+"2192";"293 ()";NA;2;NA
+"2193";"emulsion injection";NA;2;NA
+"2194";"bdf-0061";NA;2;NA
+"2195";"col";NA;2;NA
+"2196";"6 mg";NA;2;NA
+"2197";"169 ()";NA;2;NA
+"2198";"emollient";NA;2;NA
+"2199";"4";NA;2;NA
+"2200";"60 mg/bottle";NA;2;NA
+"2201";"micropump pumping";NA;2;NA
+"2202";"gums";NA;2;NA
+"2203";"powder v drink in sachet";NA;2;NA
+"2204";"concentrate for injection";NA;2;NA
+"2205";"=";NA;2;NA
+"2206";"extended- release capsules";NA;2;NA
+"2207";"injection,solution";NA;2;NA
+"2208";"solution, powder";NA;2;NA
+"2209";"solution for inejction";NA;2;NA
+"2210";"tablet,dispersible";NA;2;NA
+"2211";"inhalation, solution";NA;2;NA
+"2212";"230-21 mcg inhaler mcg/actuation";NA;2;NA
+"2213";"137-50 mcg/spray";NA;2;NA
+"2214";"inhale spray 2.5 mcg/actuation";NA;2;NA
+"2215";"45 mcg inhaler mcg/actuation";NA;2;NA
+"2216";"cough syrup";NA;2;NA
+"2217";"susp";NA;2;NA
+"2218";"tb1";NA;2;NA
+"2219";"kapsel, hard";NA;2;NA
+"2220";"powder for solution for iontophoresis";NA;2;NA
+"2221";"solution for injection/solution subcutaneous";NA;2;NA
+"2222";"microgranule with extended release in capsule";NA;2;NA
+"2223";"preservative-free sterile solution";NA;2;NA
+"2224";"implante";NA;2;NA
+"2225";"strips";NA;2;NA
+"2226";"spray (oral)";NA;2;NA
+"2227";"hfa";NA;2;NA
+"2228";"liquidpneumon";NA;2;NA
+"2229";"oral glucose gel";NA;2;NA
+"2230";"scored breakable tablet";NA;2;NA
+"2231";"1 df";NA;2;NA
+"2232";"nebu";NA;2;NA
+"2233";"emicizumab";NA;2;NA
+"2234";"cartridge holder only";NA;2;NA
+"2235";"solution for injection in pre-filled injection";NA;2;NA
+"2236";"liquid intra articular";NA;2;NA
+"2237";"100 unit/ml solution";NA;2;NA
+"2238";"one pill";NA;2;NA
+"2239";"iv push";NA;2;NA
+"2240";"pomada oft?lmica";NA;2;NA
+"2241";"eye drops,liquid";NA;2;NA
+"2242";"capsule sustainedrelease";NA;2;NA
+"2243";"oromucosal/laryngopharyngeal solution/spray, solut";NA;2;NA
+"2244";"solution (0.75 mg/ml)";NA;2;NA
+"2245";"tablet effervescent";NA;2;NA
+"2246";"liquid formulation";NA;2;NA
+"2247";"pediatric formulation";NA;2;NA
+"2248";"powder for drinkable suspension in sachet";NA;2;NA
+"2249";"concentrate for perfusion solution";NA;2;NA
+"2250";"dusting powder";NA;2;NA
+"2251";"pellets, coated, extended release";NA;2;NA
+"2252";"otic";NA;2;NA
+"2253";"solution reconstituted";NA;2;NA
+"2254";"inhalation, powder";NA;2;NA
+"2255";"sublingual films";NA;2;NA
+"2256";"feeding tube";NA;2;NA
+"2257";"solution epidural";NA;2;NA
+"2258";"pdf-10228000";NA;2;NA
+"2259";"xr";NA;2;NA
+"2260";"drops in the hair";NA;2;NA
+"2261";"0374";NA;2;NA
+"2262";"prolonged-release hard capsules";NA;2;NA
+"2263";"017 ()";NA;2;NA
+"2264";"0250";NA;2;NA
+"2265";"capsule,sustained-release";NA;2;NA
+"2266";"feeding tube (g tube)";NA;2;NA
+"2267";"oral viscous";NA;2;NA
+"2268";"aersol, metered dose";NA;2;NA
+"2269";"198 ()";NA;2;NA
+"2270";"158 ()";NA;2;NA
+"2271";"injection/solution intravenous";NA;2;NA
+"2272";"170 ()";NA;2;NA
+"2273";"satchet";NA;2;NA
+"2274";"powder for solution for injection or infusio";NA;2;NA
+"2275";"aerosol metered dose";NA;2;NA
+"2276";"150 mg capsule";NA;2;NA
+"2277";"242 ()";NA;2;NA
+"2278";"coated granules";NA;2;NA
+"2279";"oral solution in bottle";NA;2;NA
+"2280";"oral soultion in ampoule";NA;2;NA
+"2281";"control release";NA;2;NA
+"2282";"suspension (extended release)";NA;2;NA
+"2283";"film agent";NA;2;NA
+"2284";"245 (2.1)";NA;2;NA
+"2285";"powder and solution";NA;2;NA
+"2286";"bag, iv";NA;2;NA
+"2287";"extended-release, pills";NA;2;NA
+"2288";"tablet (chewable)";NA;2;NA
+"2289";"infusion, injection";NA;2;NA
+"2290";"240 mg";NA;2;NA
+"2291";"capsule,extended release";NA;2;NA
+"2292";"hepatic artery";NA;2;NA
+"2293";"injection; pump injection";NA;2;NA
+"2294";"dispersable tablets";NA;2;NA
+"2295";"delayed released tablet";NA;2;NA
+"2296";"solid pill";NA;2;NA
+"2297";"sublingual lyophilisate";NA;2;NA
+"2298";"table";NA;2;NA
+"2299";"metformin hydrochloride) film-coat";NA;2;NA
+"2300";"(capecitabine) tablet";NA;2;NA
+"2301";"caps";NA;2;NA
+"2302";"gastro-resistant microgranules in capsule";NA;2;NA
+"2303";"tab oral susp";NA;2;NA
+"2304";"capsule,soft";NA;2;NA
+"2305";"dispersion to dilute for injection";NA;2;NA
+"2306";"267 mg capsule";NA;2;NA
+"2307";"solution bucca";NA;2;NA
+"2308";"powder packet";NA;2;NA
+"2309";"perfusion, injection";NA;2;NA
+"2310";"delayed-release oral suspension";NA;2;NA
+"2311";"long-acting";NA;2;NA
+"2312";"scored tablets";NA;2;NA
+"2313";"comprimido gastrorresistente";NA;2;NA
+"2314";"powder oral solution in sachet";NA;2;NA
+"2315";"solution for infusion/injection";NA;2;NA
+"2316";"prolonged-release microgranules in hard capsules";NA;2;NA
+"2317";"spray ,metered dose";NA;2;NA
+"2318";"powder and solution for dental cement";NA;2;NA
+"2319";"prefilled pen, injection";NA;2;NA
+"2320";"0.25%";NA;2;NA
+"2321";"diluted solution for infusion";NA;2;NA
+"2322";"extended release pills";NA;2;NA
+"2323";"nebulized";NA;2;NA
+"2324";"lyophilized dosage form";NA;2;NA
+"2325";"eye drops, solution in single dose container";NA;2;NA
+"2326";"inhelation";NA;2;NA
+"2327";"micronised";NA;2;NA
+"2328";"tablet, chewable, extended release";NA;2;NA
+"2329";"injection (autoinjector)";NA;2;NA
+"2330";"prefilled autoinjector";NA;2;NA
+"2331";"prolonged-release suspension for injection in pre-";NA;2;NA
+"2332";"sustained-release coated tablet";NA;2;NA
+"2333";"coated tablet,coated tablet";NA;2;NA
+"2334";"nebulizer (direct patient interface)";NA;2;NA
+"2335";"powder for concentrate for infusion solution, solu";NA;2;NA
+"2336";"inhalation aerosal";NA;2;NA
+"2337";"tablet disintegrating";NA;2;NA
+"2338";"powd. and solv. f. prolonged-release susp. for inj";NA;2;NA
+"2339";"gastric button";NA;2;NA
+"2340";"gel coated tablet";NA;2;NA
+"2341";"inhalation-aerosol";NA;2;NA
+"2342";"soulution, injection";NA;2;NA
+"2343";"gel in sachet";NA;2;NA
+"2344";"delayed capsule";NA;2;NA
+"2345";"_ oral suspension";NA;2;NA
+"2346";"lyophilisate and solution for parenteral use";NA;2;NA
+"2347";"bdf-0068";NA;2;NA
+"2348";"elx,usp160 mg-8mg/5ml/ elixir";NA;2;NA
+"2349";"alcohol free/solution buccal";NA;2;NA
+"2350";"solution for subcutaneous injection";NA;2;NA
+"2351";"pft-31120";NA;2;NA
+"2352";"dry powder for inhalation";NA;2;NA
+"2353";"rectal suppositories";NA;2;NA
+"2354";"sodium chloride 0.9% 100 ml";NA;2;NA
+"2355";"concentrate for nebuliser solution";NA;2;NA
+"2356";"band aid";NA;2;NA
+"2357";"nasal drops, powder and solvent for solution";NA;2;NA
+"2358";"(formulation: syringe)";NA;2;NA
+"2359";"oral powder sachet,";NA;2;NA
+"2360";"quadridispersible tablet";NA;2;NA
+"2361";"rusty colored capsule";NA;2;NA
+"2362";"talc";NA;2;NA
+"2363";"prolonged-release";NA;2;NA
+"2364";"un-coated tablet";NA;2;NA
+"2365";"injection/cart";NA;2;NA
+"2366";"scored tablet,scored tablet";NA;2;NA
+"2367";"endosinusial wash, suspension";NA;2;NA
+"2368";"intravenous infusion, injection";NA;2;NA
+"2369";"solution for injection vial";NA;2;NA
+"2370";"rigid capsules";NA;2;NA
+"2371";"solution subutaneous";NA;2;NA
+"2372";"0207";NA;2;NA
+"2373";"extended release tablet_custom";NA;2;NA
+"2374";"dispersible tablets for dose dispenser";NA;2;NA
+"2375";"nebulization solution";NA;2;NA
+"2376";"intra-articular suspension";NA;2;NA
+"2377";"via catheter";NA;2;NA
+"2378";"concentrat for solution for infusion";NA;2;NA
+"2379";"(powder for) oral solution";NA;2;NA
+"2380";"pdf-11208500";NA;2;NA
+"2381";"prolonged release microgranules in capsule";NA;2;NA
+"2382";"intravenous (nos)";NA;2;NA
+"2383";"compounded form of liquid";NA;2;NA
+"2384";"topical foam";NA;2;NA
+"2385";"concentrado para solu??o para perfus?o";NA;2;NA
+"2386";"infision";NA;2;NA
+"2387";"short infusion";NA;2;NA
+"2388";"enteric-coated hard capsules";NA;2;NA
+"2389";"500 mg capsule";NA;2;NA
+"2390";"solution infusion";NA;2;NA
+"2391";"powder for injection]";NA;2;NA
+"2392";"pwder for injection";NA;2;NA
+"2393";"0113";NA;2;NA
+"2394";"spray. metered dose";NA;2;NA
+"2395";"oral solution in drops,oral solution in drops";NA;2;NA
+"2396";"pdf-11211500";NA;2;NA
+"2397";"intracardiac";NA;2;NA
+"2398";"1 mg tab";NA;2;NA
+"2399";"injection/infuse";NA;2;NA
+"2400";"gel + solution + lotion";NA;2;NA
+"2401";"modified- release";NA;2;NA
+"2402";"oral soluble pellicles";NA;2;NA
+"2403";"ear/nasal drops, suspension";NA;2;NA
+"2404";"little pill";NA;2;NA
+"2405";"extended release tablet 24 hr";NA;2;NA
+"2406";"powder mixed with water";NA;2;NA
+"2407";"infusion for solution";NA;2;NA
+"2408";"420 mg single-use vial";NA;2;NA
+"2409";"teriparatide injection";NA;2;NA
+"2410";"injector pen";NA;2;NA
+"2411";"vaginal moisturiser";NA;2;NA
+"2412";"nasal spray aerosol";NA;2;NA
+"2413";"salbutamol";NA;2;NA
+"2414";"injection with autoinjector";NA;2;NA
+"2415";"liquid intravenous injectcion";NA;2;NA
+"2416";"tablet xr";NA;2;NA
+"2417";"transdermal system patches";NA;2;NA
+"2418";"pre-filled injection pen";NA;2;NA
+"2419";"0095";NA;2;NA
+"2420";"extended release oral suspension";NA;2;NA
+"2421";"pod/pump";NA;2;NA
+"2422";"delay release capsule";NA;2;NA
+"2423";"powder for concentrate solution for infusion";NA;2;NA
+"2424";"eye drops,  prolon. rel.sol. in single-dose cont.";NA;2;NA
+"2425";"suspension buvable";NA;2;NA
+"2426";"0212";NA;2;NA
+"2427";"powder and solvent for prolonged-release inject";NA;2;NA
+"2428";"conditioner";NA;2;NA
+"2429";"drinkable solution in ampoule";NA;2;NA
+"2430";"tablets (extended relase)";NA;2;NA
+"2431";"0242";NA;2;NA
+"2432";"auto injector pen";NA;2;NA
+"2433";"otic solution";NA;2;NA
+"2434";"tablet (controlled release)";NA;2;NA
+"2435";"unknwon";NA;2;NA
+"2436";"vial injection";NA;2;NA
+"2437";"nebulizer inhalation";NA;2;NA
+"2438";"genetical recombination";NA;2;NA
+"2439";"pre-fixed injection";NA;2;NA
+"2440";"capsule; capsule";NA;2;NA
+"2441";"solution for infusion^";NA;2;NA
+"2442";"wash/cleanser";NA;2;NA
+"2443";"autoinj";NA;2;NA
+"2444";"eye drops, solution in a single-dose container";NA;2;NA
+"2445";"extended-release-capsule";NA;2;NA
+"2446";"gel coated tablets";NA;2;NA
+"2447";"solution for injection pfs";NA;2;NA
+"2448";"vaginal capusle";NA;2;NA
+"2449";"buccal";NA;2;NA
+"2450";"solution for injection in single dose prefilled au";NA;2;NA
+"2451";"patch (nos)";NA;2;NA
+"2452";"sublingual solution";NA;2;NA
+"2453";"enteric-coated";NA;2;NA
+"2454";"mucous membrane solution";NA;2;NA
+"2455";"ophthalmic solution, 1 drop(s)";NA;2;NA
+"2456";"herbal material (unprocessed)";NA;2;NA
+"2457";"pds";NA;2;NA
+"2458";"alcohol (drink)";NA;2;NA
+"2459";"177 ()";NA;2;NA
+"2460";"pft-31100";NA;2;NA
+"2461";"prolonged release tablet / enteric coated tablet";NA;2;NA
+"2462";"lyophilised injection";NA;2;NA
+"2463";"film-coated tablet blister pack";NA;2;NA
+"2464";"powder pour solution buvable";NA;2;NA
+"2465";"inhaler, metered dose";NA;2;NA
+"2466";"films";NA;2;NA
+"2467";"injection/infusion/pump";NA;2;NA
+"2468";"infusion cartridge";NA;2;NA
+"2469";"intravesical";NA;2;NA
+"2470";"not providded";NA;2;NA
+"2471";"tablet (delayed release";NA;2;NA
+"2472";"pre-filled syringe (pfs)";NA;2;NA
+"2473";"anti-perspirant and deodorant";NA;2;NA
+"2474";"syringe pen";NA;2;NA
+"2475";"inhaled medication";NA;2;NA
+"2476";"pen/inject";NA;2;NA
+"2477";"solution for injections";NA;2;NA
+"2478";"split vial";NA;2;NA
+"2479";"infusional";NA;1;NA
+"2480";"dispersible tablet (thin strip)";NA;1;NA
+"2481";"cutaneous emulsions";NA;1;NA
+"2482";"pudding";NA;1;NA
+"2483";"thermagel";NA;1;NA
+"2484";"inlay tablet";NA;1;NA
+"2485";"wafers";NA;1;NA
+"2486";"drug implant";NA;1;NA
+"2487";"commercial tablet";NA;1;NA
+"2488";"capsules for infusion";NA;1;NA
+"2489";"penile band";NA;1;NA
+"2490";"toner";NA;1;NA
+"2491";"cups";NA;1;NA
+"2492";"panty liner";NA;1;NA
+"2493";"dissolved solids";NA;1;NA
+"2494";"oral suspension-bid";NA;1;NA
+"2495";"sol. for intraocular injection";NA;1;NA
+"2496";"sustained release (slow)";NA;1;NA
+"2497";"controlled-release tablet ( medium)";NA;1;NA
+"2498";"stomach irrigation";NA;1;NA
+"2499";"oromucosal/laryngopharyngeal solution/spray";NA;1;NA
+"2500";"inhalation vapour, effervescent tablet";NA;1;NA
+"2501";"dental insert";NA;1;NA
+"2502";"endotracheopulmonary instillation, combined";NA;1;NA
+"2503";"light bulb-drinking solution";NA;1;NA
+"2504";"er coated beads";NA;1;NA
+"2505";"catridge";NA;1;NA
+"2506";"powder and solvent for nebuliser solution";NA;1;NA
+"2507";"ih (inhaled)";NA;1;NA
+"2508";"sterile solution for injection";NA;1;NA
+"2509";"powder for suspension subcutaneou";NA;1;NA
+"2510";"solution for injectio";NA;1;NA
+"2511";"beverage powder";NA;1;NA
+"2512";"62.5 mcg/25 mcg umeclidinium, vilanterol inhalatoi";NA;1;NA
+"2513";"0.15-0.02/0.01 mg tablet";NA;1;NA
+"2514";"extended release coated capsule";NA;1;NA
+"2515";"1 puff/die";NA;1;NA
+"2516";"smoke";NA;1;NA
+"2517";"orodispersable film";NA;1;NA
+"2518";"100 unit vial";NA;1;NA
+"2519";"topical (scalp) solution";NA;1;NA
+"2520";"pre-filled syringe, solution subcutaneous";NA;1;NA
+"2521";"lynparza";NA;1;NA
+"2522";"236 g suspension";NA;1;NA
+"2523";"10 meq tablet";NA;1;NA
+"2524";"1200mg/20ml/bottle,injection";NA;1;NA
+"2525";"100mg(4ml)/bottle/box,injection";NA;1;NA
+"2526";"2 mg/day";NA;1;NA
+"2527";"20 mg/day";NA;1;NA
+"2528";"tablet or solution";NA;1;NA
+"2529";"2.52 mg/3 ml; 0.83%";NA;1;NA
+"2530";"via g-tube";NA;1;NA
+"2531";"110 mcg/act; 2 puffs";NA;1;NA
+"2532";"chewable tablet,chewable tablet";NA;1;NA
+"2533";"extended release in 24 hr tablets";NA;1;NA
+"2534";"140mg";NA;1;NA
+"2535";"granules for suspension";NA;1;NA
+"2536";"fine gran";NA;1;NA
+"2537";"powder for solution for injection;";NA;1;NA
+"2538";"rolonged release tablets";NA;1;NA
+"2539";"pulver till oral l sning i dospase";NA;1;NA
+"2540";"oral powder or for rectal solution in a jar";NA;1;NA
+"2541";"25 mg  tablet";NA;1;NA
+"2542";"8 mg disintergrating tablet";NA;1;NA
+"2543";"duodenal coated pellets";NA;1;NA
+"2544";"vilanterol trifenatate";NA;1;NA
+"2545";"solution for injection pre-filled syringe";NA;1;NA
+"2546";"liquid filled capsule";NA;1;NA
+"2547";"pulmozyme neb 1mg/ml";NA;1;NA
+"2548";"nebulizer 1 mg/ml";NA;1;NA
+"2549";"tablet er (extended release )";NA;1;NA
+"2550";"5000 unit/ml liqd";NA;1;NA
+"2551";"25 mg capsule";NA;1;NA
+"2552";"325 mg";NA;1;NA
+"2553";"10 meq tab";NA;1;NA
+"2554";"120 mg";NA;1;NA
+"2555";"3 mg tablet";NA;1;NA
+"2556";"9 mg/15ml liquid";NA;1;NA
+"2557";"100 mg/ml  solution";NA;1;NA
+"2558";"intravenous infusion, 100mg/160mg";NA;1;NA
+"2559";"perfusion; injection";NA;1;NA
+"2560";"spacer beads";NA;1;NA
+"2561";"0.05";NA;1;NA
+"2562";"ns 500";NA;1;NA
+"2563";"nasal solution 0.06% (42 mcg / spray)";NA;1;NA
+"2564";"600 mg in 500 ml 0.9% ns";NA;1;NA
+"2565";"nasal solution/spray";NA;1;NA
+"2566";"suspdr pkt";NA;1;NA
+"2567";".15 mg / .03 mg";NA;1;NA
+"2568";"film-coated extended release tablet";NA;1;NA
+"2569";"1% suspension";NA;1;NA
+"2570";"5 mg x 1vial/year x 3years";NA;1;NA
+"2571";"10 mg hydrocodone/ 350 mg tylenol";NA;1;NA
+"2572";"pre-filled syringe, preservative-free, solution";NA;1;NA
+"2573";"80units/ml gel";NA;1;NA
+"2574";"100mcg/ml solution";NA;1;NA
+"2575";"108 (90 base)mcg/act aerosol soln";NA;1;NA
+"2576";"44 mcg/0.5 ml solution pref syr";NA;1;NA
+"2577";"160 mcg/4.5 mcg aerosol";NA;1;NA
+"2578";"108 (90 base) mcg/act";NA;1;NA
+"2579";"0.083 % nebu solution";NA;1;NA
+"2580";"cpap machine";NA;1;NA
+"2581";"solution for parenteral";NA;1;NA
+"2582";"strength: 300mg/10 ml";NA;1;NA
+"2583";"powder sachets";NA;1;NA
+"2584";"infant liquid";NA;1;NA
+"2585";"tabelet";NA;1;NA
+"2586";"tabletter";NA;1;NA
+"2587";"liquid for infusion";NA;1;NA
+"2588";"tablet/capsule";NA;1;NA
+"2589";"solution block / infiltration";NA;1;NA
+"2590";"intramuscular solution";NA;1;NA
+"2591";"not pressure";NA;1;NA
+"2592";"250 mcg / 50 mcg inhalation powder";NA;1;NA
+"2593";"solution, topical";NA;1;NA
+"2594";"kram";NA;1;NA
+"2595";"orondroppar";NA;1;NA
+"2596";"infiltration";NA;1;NA
+"2597";"tbalet delayed release";NA;1;NA
+"2598";"supplement";NA;1;NA
+"2599";"cylinder ampoules";NA;1;NA
+"2600";"oral syringe";NA;1;NA
+"2601";"powder solution intravenous";NA;1;NA
+"2602";"powder for the preparation of a suspension for ora";NA;1;NA
+"2603";"granules for the preparation of a suspension for o";NA;1;NA
+"2604";"injection, intravenous injection via pump";NA;1;NA
+"2605";"intrapleural  infusion";NA;1;NA
+"2606";"injectable or infusion solution";NA;1;NA
+"2607";"injectable or infusion emulsion";NA;1;NA
+"2608";"powder for concentrate for solution for injection";NA;1;NA
+"2609";"liquid for inhalation by vaporization";NA;1;NA
+"2610";"injection, ubcutaneous injection";NA;1;NA
+"2611";"powder for soln for inject or infusion";NA;1;NA
+"2612";"red top inhaler/unknown";NA;1;NA
+"2613";"nasal canula";NA;1;NA
+"2614";"neusspray suspension";NA;1;NA
+"2615";"compound oral powder";NA;1;NA
+"2616";"extended release tablet 12 hours";NA;1;NA
+"2617";"product used for unknown indication";NA;1;NA
+"2618";"j";NA;1;NA
+"2619";"prolonged release suspension";NA;1;NA
+"2620";"solution for injection/infusion in prefilled syrin";NA;1;NA
+"2621";"1 percent, injection";NA;1;NA
+"2622";"infustion";NA;1;NA
+"2623";"25/100 mg";NA;1;NA
+"2624";"800/160 mg";NA;1;NA
+"2625";"150 mg/ml vial";NA;1;NA
+"2626";"105 mg/ 7ml";NA;1;NA
+"2627";"60 mg/0.4 m l";NA;1;NA
+"2628";"300 mg vials";NA;1;NA
+"2629";"injectable kit";NA;1;NA
+"2630";"spoon";NA;1;NA
+"2631";"5% cold cream";NA;1;NA
+"2632";"powder for solutio intravenous";NA;1;NA
+"2633";"endovervical";NA;1;NA
+"2634";"solution for injection, pre-filled auto-injector";NA;1;NA
+"2635";"analgesia (pca ) pump";NA;1;NA
+"2636";"aminobuttriol powder";NA;1;NA
+"2637";"suspension injectable";NA;1;NA
+"2638";"hydro-gel";NA;1;NA
+"2639";"tablet film coted";NA;1;NA
+"2640";"chewable gummy tablet";NA;1;NA
+"2641";"inhalation suspension in pressurized bottle";NA;1;NA
+"2642";"105mg/0.7ml vial";NA;1;NA
+"2643";"strength: 60 mg/0.4 ml";NA;1;NA
+"2644";"injectables";NA;1;NA
+"2645";"300 mg(10% ,3 ml)";NA;1;NA
+"2646";"tablet for suspension";NA;1;NA
+"2647";"eye drops/ointment";NA;1;NA
+"2648";"ophthalmologic solution";NA;1;NA
+"2649";"concomitant not specified";NA;1;NA
+"2650";"4 tablets";NA;1;NA
+"2651";"dilution dispersion for injection";NA;1;NA
+"2652";"50 mcg tablet";NA;1;NA
+"2653";"4 mg tablet as needed";NA;1;NA
+"2654";"liqui gels";NA;1;NA
+"2655";"180 mg";NA;1;NA
+"2656";"dis tab";NA;1;NA
+"2657";"capsule dr";NA;1;NA
+"2658";"aer pow ba";NA;1;NA
+"2659";"tablet (entericcoated-coated)";NA;1;NA
+"2660";"adh patch";NA;1;NA
+"2661";"gastric";NA;1;NA
+"2662";"1.5mg/0.5 pen inctr";NA;1;NA
+"2663";"300/ml insulin pen";NA;1;NA
+"2664";"70/30ml vial";NA;1;NA
+"2665";"tiny pil";NA;1;NA
+"2666";"100 unit/ml soln pen-injector";NA;1;NA
+"2667";"lyophilisat";NA;1;NA
+"2668";"pre filled syringe (device) injection";NA;1;NA
+"2669";"solution intraveous";NA;1;NA
+"2670";"subcutaneous syringe";NA;1;NA
+"2671";"actuation nasal spray, suspension";NA;1;NA
+"2672";"tabblet";NA;1;NA
+"2673";"depotplaster";NA;1;NA
+"2674";"25/5 mg";NA;1;NA
+"2675";"tablets (extended release)";NA;1;NA
+"2676";"injjection";NA;1;NA
+"2677";"eye dropperful";NA;1;NA
+"2678";"external solution";NA;1;NA
+"2679";"3 tablets";NA;1;NA
+"2680";"risdiplam";NA;1;NA
+"2681";"ointment  250 unit/g";NA;1;NA
+"2682";"100mg/ml solution for injection";NA;1;NA
+"2683";"1 pae size pump";NA;1;NA
+"2684";"0.25 g /10 ml";NA;1;NA
+"2685";"0.1 g / 10 ml";NA;1;NA
+"2686";"piggyback set to gravity";NA;1;NA
+"2687";"inhalation gas 0.6 mg/ml";NA;1;NA
+"2688";"soultion intravenous";NA;1;NA
+"2689";"chewable form";NA;1;NA
+"2690";"dilutable dispersion for injection";NA;1;NA
+"2691";"drinkable solution in sachet";NA;1;NA
+"2692";"suspension subcutaneous";NA;1;NA
+"2693";"40 mg";NA;1;NA
+"2694";"2.5-2.5% cream";NA;1;NA
+"2695";"4 mg tablet";NA;1;NA
+"2696";"solution for injection in a pre-filled injection p";NA;1;NA
+"2697";"solution for injection in a pre-filled injection";NA;1;NA
+"2698";"40 mg per day";NA;1;NA
+"2699";"powder for solution parenteral (unspecified)";NA;1;NA
+"2700";"concentrate for solution";NA;1;NA
+"2701";"gasto-resistant tablets";NA;1;NA
+"2702";"powder for rectal solution";NA;1;NA
+"2703";"denture lacquer";NA;1;NA
+"2704";"5 drops";NA;1;NA
+"2705";"halft tablet";NA;1;NA
+"2706";"powder and solvent for soln for injection";NA;1;NA
+"2707";"tablets gastro-resistant";NA;1;NA
+"2708";"loose";NA;1;NA
+"2709";"1 per month";NA;1;NA
+"2710";"injektions-/infusionsv?tska, l?sning";NA;1;NA
+"2711";"solution for injection_custom";NA;1;NA
+"2712";"mis";NA;1;NA
+"2713";"6mg/0.5";NA;1;NA
+"2714";"20mg/0.4ml";NA;1;NA
+"2715";"tablet(enteric coated)";NA;1;NA
+"2716";"aq nuspin 10 pen";NA;1;NA
+"2717";"nuspin 5 pen";NA;1;NA
+"2718";"injektionsvatska";NA;1;NA
+"2719";"aq nuspin 20 pen";NA;1;NA
+"2720";"4% patch";NA;1;NA
+"2721";"50 mcg/ actuation spray";NA;1;NA
+"2722";"15-2.6 mg lozenges";NA;1;NA
+"2723";"20-100 mcg/actuation";NA;1;NA
+"2724";"capsle, delayed release";NA;1;NA
+"2725";"tablets.";NA;1;NA
+"2726";"ec";NA;1;NA
+"2727";"ophtalmic ointment";NA;1;NA
+"2728";"film strip";NA;1;NA
+"2729";"liposome powder for suspension for infusion";NA;1;NA
+"2730";"tablet, ooated,";NA;1;NA
+"2731";"powder for solution intravenos";NA;1;NA
+"2732";"vaping";NA;1;NA
+"2733";"capsule dealyed release";NA;1;NA
+"2734";"suspension for injection in pfs";NA;1;NA
+"2735";"150 mg/ml pfs";NA;1;NA
+"2736";"150 er";NA;1;NA
+"2737";"pfs 150 mg/ml";NA;1;NA
+"2738";"180 mcg-4.5mcg/inh";NA;1;NA
+"2739";"0.5 mg-2.5mg/3 ml";NA;1;NA
+"2740";"90 mcg/inh";NA;1;NA
+"2741";"137 mcg/inh";NA;1;NA
+"2742";"50 mcg/inh";NA;1;NA
+"2743";"10mg/ml";NA;1;NA
+"2744";"pfs 150mg/ml";NA;1;NA
+"2745";"150mg/ml syr";NA;1;NA
+"2746";"inj 162";NA;1;NA
+"2747";"150 mg /ml pfs";NA;1;NA
+"2748";"75 mg pfs";NA;1;NA
+"2749";"150 mg sd pfs";NA;1;NA
+"2750";"25 mg solution for injection in prefilled syringe";NA;1;NA
+"2751";"capsule, immediate release";NA;1;NA
+"2752";"100mg(4ml)/bottle/box";NA;1;NA
+"2753";"50 mg tablet";NA;1;NA
+"2754";"220 mg capsule";NA;1;NA
+"2755";"strips and tablets";NA;1;NA
+"2756";"concentration: 1200 mg";NA;1;NA
+"2757";"powder injection; continuous micropump pumping";NA;1;NA
+"2758";"gastroresistant microgranules in capsule";NA;1;NA
+"2759";"powder for oral solution sachet-dose";NA;1;NA
+"2760";"powder for dillution";NA;1;NA
+"2761";"lution subcutaneous";NA;1;NA
+"2762";"14 ml vial; conc sol";NA;1;NA
+"2764";"100118";NA;1;NA
+"2765";"300 mg capsule";NA;1;NA
+"2766";"200 mg tablet";NA;1;NA
+"2767";"20 mg delayed release tablet";NA;1;NA
+"2768";"specified";NA;1;NA
+"2769";"rapid dissolve tablet";NA;1;NA
+"2770";"200 mg capsule";NA;1;NA
+"2771";"400 mg tablets";NA;1;NA
+"2772";"300 mg tablets";NA;1;NA
+"2773";"420 mg tablets";NA;1;NA
+"2774";"200mg tablets";NA;1;NA
+"2775";"0.5 mg tablets";NA;1;NA
+"2776";"25 mg tablets";NA;1;NA
+"2777";"0.4 mg capsule";NA;1;NA
+"2778";"inhalation capsule";NA;1;NA
+"2779";"tablet, sugarcoated";NA;1;NA
+"2780";"mouth rinse";NA;1;NA
+"2781";"infused";NA;1;NA
+"2782";"liquid solution for inhalation";NA;1;NA
+"2783";"80 mg 4 ml sdv";NA;1;NA
+"2784";"200mg/ml suspension";NA;1;NA
+"2785";"0.5 mg/2 ml suspension for nebulization";NA;1;NA
+"2786";"100 unit/ ml (3 ml) subcutanenous insulin pen";NA;1;NA
+"2787";"20 mg capsule delayed release";NA;1;NA
+"2788";"0.25 mg tablet";NA;1;NA
+"2789";"50 mg tablets";NA;1;NA
+"2790";"tukysa 150 mg tablets";NA;1;NA
+"2791";"magox 400";NA;1;NA
+"2792";"oral spray";NA;1;NA
+"2793";"0.5 gm / inhalation";NA;1;NA
+"2794";"not specified  (inhalation)";NA;1;NA
+"2795";"powder and solvent for conc for soln for infusion";NA;1;NA
+"2796";"effervescent nos";NA;1;NA
+"2797";"pca";NA;1;NA
+"2798";"gastro resistant coated tablet";NA;1;NA
+"2799";"kapsel, h?rd";NA;1;NA
+"2800";"solution in infusion";NA;1;NA
+"2801";"granulated powde";NA;1;NA
+"2802";"solution drinkable in ampoule";NA;1;NA
+"2803";"high-flow nasal cannula";NA;1;NA
+"2804";"gastro-resistant film-coated tablet";NA;1;NA
+"2805";"200,000 units/ ml suspension";NA;1;NA
+"2806";"100 mg softgel";NA;1;NA
+"2807";"1.25 mg (50,000 unit)";NA;1;NA
+"2808";"1 mg capsule";NA;1;NA
+"2809";"0.5 mg capsule";NA;1;NA
+"2810";"750 mg/5 ml";NA;1;NA
+"2811";"owder for solution intravenous";NA;1;NA
+"2812";"tablets efg";NA;1;NA
+"2813";"pressured inhalation solution";NA;1;NA
+"2814";"liquid intravvenous";NA;1;NA
+"2815";"scrub";NA;1;NA
+"2816";"powder for solution iintramuscular";NA;1;NA
+"2817";"powder for solution intramusclar";NA;1;NA
+"2818";"solution intra-articular";NA;1;NA
+"2819";"750mg/5ml suspension";NA;1;NA
+"2820";"bag";NA;1;NA
+"2821";"soft gastro-resistant capsules";NA;1;NA
+"2822";"coated tabled";NA;1;NA
+"2823";"2tb";NA;1;NA
+"2824";"all tab";NA;1;NA
+"2825";"nasal cannulation";NA;1;NA
+"2826";"aer 108";NA;1;NA
+"2827";"cannula";NA;1;NA
+"2828";"capsule 267mg";NA;1;NA
+"2829";"unknown 267mg";NA;1;NA
+"2830";"unknown 801 mg";NA;1;NA
+"2831";"oin";NA;1;NA
+"2832";"sol 500 mg";NA;1;NA
+"2833";"1000 units cap";NA;1;NA
+"2834";"0.63 mg/3ml nebu soln inhalation solution";NA;1;NA
+"2835";"2.65 % solution";NA;1;NA
+"2836";"not spesified";NA;1;NA
+"2837";"injrction";NA;1;NA
+"2838";"suspension for emulsion and suspension";NA;1;NA
+"2839";"hemlibra sdv 105 mg/ 0.7ml";NA;1;NA
+"2840";"regular pill, not a capsule";NA;1;NA
+"2841";"venetoclax";NA;1;NA
+"2842";"infusion,solution";NA;1;NA
+"2843";"tablet prolonged-release";NA;1;NA
+"2844";"300mg/10ml sdv";NA;1;NA
+"2845";"extended-release microgranules in capsule";NA;1;NA
+"2846";"externally lotion";NA;1;NA
+"2847";"externally cream";NA;1;NA
+"2848";"tablet-10mg";NA;1;NA
+"2849";"autu injector";NA;1;NA
+"2850";"1 application";NA;1;NA
+"2851";"intramuscular injection; injection";NA;1;NA
+"2852";"dilutable solution for infusion";NA;1;NA
+"2853";"psyllium capsule";NA;1;NA
+"2854";"cement application";NA;1;NA
+"2855";"injektionsv?tska, l?sning i f?rfylld spruta";NA;1;NA
+"2856";"powder for solutiuon for infusion 4 g/0.5 g";NA;1;NA
+"2857";"ampoul";NA;1;NA
+"2858";"canister";NA;1;NA
+"2859";"pseudoephedrine hydrochloride";NA;1;NA
+"2860";"tablets delayed release";NA;1;NA
+"2861";"supension";NA;1;NA
+"2862";"amphotericin b";NA;1;NA
+"2863";"not specifiied";NA;1;NA
+"2864";"30mg/ml 14 ml";NA;1;NA
+"2865";"--select--";NA;1;NA
+"2866";"oral concentrate usp (cherry)";NA;1;NA
+"2867";"oral concentrate/red-collored oral solution";NA;1;NA
+"2868";"nebulisers";NA;1;NA
+"2869";"intravenous infusion,";NA;1;NA
+"2870";"solution subcutaneou";NA;1;NA
+"2871";"100mg, injection";NA;1;NA
+"2872";"oral solution 5 mg / 5 ml";NA;1;NA
+"2873";"konsentrat";NA;1;NA
+"2874";"elixer";NA;1;NA
+"2875";"tablet film-coated";NA;1;NA
+"2876";"micropump pump; injection";NA;1;NA
+"2877";"peritoneal perfusion";NA;1;NA
+"2878";"peritoneal perfusion; injection";NA;1;NA
+"2879";"pump injection;injection";NA;1;NA
+"2880";"continuous intravenous injection; injection";NA;1;NA
+"2881";"metred nasal spray";NA;1;NA
+"2882";"jel tab";NA;1;NA
+"2883";"spray, non aerosol";NA;1;NA
+"2884";"powder for solution ophthalmic";NA;1;NA
+"2885";"subcutaneous injection; injection";NA;1;NA
+"2886";"pump injection,  powder injection";NA;1;NA
+"2887";"solucao injetavel";NA;1;NA
+"2888";"injection liquid";NA;1;NA
+"2889";"stomach-resistant tablet";NA;1;NA
+"2890";"film-wrapped tablet";NA;1;NA
+"2891";"intrapleural administration; injection";NA;1;NA
+"2892";"inhalationspulver";NA;1;NA
+"2893";"inhalationsv?tska, l?sning";NA;1;NA
+"2894";"tuggtablett";NA;1;NA
+"2895";"21 mg/ml";NA;1;NA
+"2896";"vials, subcutaneous";NA;1;NA
+"2897";"infusion liquid, emulsion";NA;1;NA
+"2898";"8mg/kg";NA;1;NA
+"2899";"powder to concentrate for solution for infusion";NA;1;NA
+"2900";"gastroresistent hard capsules";NA;1;NA
+"2901";"100 mg/10 ml";NA;1;NA
+"2902";"not provide";NA;1;NA
+"2903";"0.2 to 0.5 percent eye drop";NA;1;NA
+"2904";"dr";NA;1;NA
+"2905";"0.4mg";NA;1;NA
+"2906";"0043";NA;1;NA
+"2907";"sustained release depot";NA;1;NA
+"2908";"gel pump";NA;1;NA
+"2909";")";NA;1;NA
+"2910";"capsule deleayed release";NA;1;NA
+"2911";"depottablett";NA;1;NA
+"2912";"5 ()";NA;1;NA
+"2913";"840 mg vial";NA;1;NA
+"2914";"capsule 0.4 mg";NA;1;NA
+"2915";"injectable solution for i.v. infusion";NA;1;NA
+"2916";"prolonged relesase tablet";NA;1;NA
+"2917";"plv ifo";NA;1;NA
+"2918";"tbl obd";NA;1;NA
+"2919";"plv ino";NA;1;NA
+"2920";"tbl";NA;1;NA
+"2921";"cps";NA;1;NA
+"2922";"entero capsule, hard";NA;1;NA
+"2923";"tablet -extended release";NA;1;NA
+"2924";"powder for solution to dilute for infusion";NA;1;NA
+"2925";"18 mg";NA;1;NA
+"2926";"220 mcg";NA;1;NA
+"2927";"0.5 mg";NA;1;NA
+"2928";"0.35 mg";NA;1;NA
+"2929";"4 mg";NA;1;NA
+"2930";"1-0.05%";NA;1;NA
+"2931";"2.5 mg/ 3ml";NA;1;NA
+"2932";"0.9% solution";NA;1;NA
+"2933";"flexpen";NA;1;NA
+"2934";"intravenous injection bag";NA;1;NA
+"2935";"10 meq";NA;1;NA
+"2936";"aerosol, metered dose inhalation";NA;1;NA
+"2937";"suspension spray, metered dose intra-nasal";NA;1;NA
+"2938";"vaginal soft capsule";NA;1;NA
+"2939";"powder in a drink";NA;1;NA
+"2940";"tab 100 mg";NA;1;NA
+"2941";"tab 10 mg";NA;1;NA
+"2942";"1000 mg-400 unit/30 ml , liq";NA;1;NA
+"2943";"10 mg/ml (1 %)";NA;1;NA
+"2944";"sol 5 mg/ 5ml";NA;1;NA
+"2945";"tab delayed release before breakfast";NA;1;NA
+"2946";"1 capful with water";NA;1;NA
+"2947";"20 mg tab";NA;1;NA
+"2948";"20 mcg/dose, 600 mcg/2.4 ml, inject";NA;1;NA
+"2949";"oropharyngeal";NA;1;NA
+"2950";"not specifiedvvvvvvvv";NA;1;NA
+"2951";"insulin (globules)";NA;1;NA
+"2952";"film coated tab";NA;1;NA
+"2953";"subcutaneous formulation";NA;1;NA
+"2954";"soluution";NA;1;NA
+"2955";"paclitaxel injection";NA;1;NA
+"2956";"100mg(4mg)/vial/box, injection";NA;1;NA
+"2957";"unknown, 875/125 mg";NA;1;NA
+"2958";"normal saline) 03/16/2022 to 03/16/2022 19) bisaco";NA;1;NA
+"2959";"solution for injection/231";NA;1;NA
+"2960";"opthalmic ointment";NA;1;NA
+"2961";"ultratabs";NA;1;NA
+"2962";"p? para solu??o oral";NA;1;NA
+"2963";"concentrate for solution for intraocular irriga...";NA;1;NA
+"2964";"spray metered, dose";NA;1;NA
+"2965";"powder solution for infusion";NA;1;NA
+"2966";"in 1000 ml physiological solution";NA;1;NA
+"2967";"in 500 ml glucose solution 5%";NA;1;NA
+"2968";"hard capsule with gastro-resistant pellets";NA;1;NA
+"2969";"tablets 100 mg";NA;1;NA
+"2970";"injection 6 mg / .5 ml";NA;1;NA
+"2971";"colonosoluble capsules";NA;1;NA
+"2972";"emulsion and suspension for emulsion for injection";NA;1;NA
+"2973";"low flow";NA;1;NA
+"2974";"ribbon";NA;1;NA
+"2975";"coated granules in sachet";NA;1;NA
+"2976";"delayed release capsuled";NA;1;NA
+"2977";"flluid";NA;1;NA
+"2978";"injection fluid, solution";NA;1;NA
+"2979";"60mg vial";NA;1;NA
+"2980";"eye formula";NA;1;NA
+"2981";"film-coated tablet 49/51 mg";NA;1;NA
+"2982";"oral drops solution";NA;1;NA
+"2983";"pen device for injection";NA;1;NA
+"2984";"tablets 8 mg / 2 mg";NA;1;NA
+"2985";"tablets 2 mg/0.5 mg";NA;1;NA
+"2986";"sublingual tablets 8 mg / 2 mg";NA;1;NA
+"2987";"sublingual tablets 8mg/2mg";NA;1;NA
+"2988";"solution, nasal";NA;1;NA
+"2989";"concen for peritoneal dialysis soln";NA;1;NA
+"2990";"solution for perfusion";NA;1;NA
+"2991";"injection, 5ml:30mg";NA;1;NA
+"2992";"injection, 5ml:50mg";NA;1;NA
+"2993";"tablet, uncoated";NA;1;NA
+"2994";"1 ounce";NA;1;NA
+"2995";"spray non aerosol";NA;1;NA
+"2996";"15 mg/day";NA;1;NA
+"2997";"tablet extended release 24 hour";NA;1;NA
+"2998";"(2.5 mg/3ml) 0.083% nebulization solution";NA;1;NA
+"2999";"discus";NA;1;NA
+"3000";"0.15% drop";NA;1;NA
+"3001";"extended release film tablet";NA;1;NA
+"3002";"film-coated tablet_custom";NA;1;NA
+"3003";"micro pump, injection";NA;1;NA
+"3004";"filmed coated tablet";NA;1;NA
+"3005";"unknwon,unknwon";NA;1;NA
+"3006";"sodium phosphate monobasic";NA;1;NA
+"3007";"p  para inalacao em recipiente unidose";NA;1;NA
+"3008";"c?psula/ capsule";NA;1;NA
+"3009";"24 hour extended release";NA;1;NA
+"3010";"injectable solution on pre-filled syringe";NA;1;NA
+"3011";"nasal spray, solution/oromucosal solution";NA;1;NA
+"3012";"perles";NA;1;NA
+"3013";"200 mg";NA;1;NA
+"3014";"restasis ophthalmic emulsion";NA;1;NA
+"3015";"guaifenesin-codeine oral solution 1";NA;1;NA
+"3016";"dacogen intravenous solution recons";NA;1;NA
+"3017";"p  para inalacao";NA;1;NA
+"3019";"4 percent";NA;1;NA
+"3020";"extended";NA;1;NA
+"3021";"roll";NA;1;NA
+"3022";"60mg/0,4ml";NA;1;NA
+"3023";"vcm, 1g per 12 hours";NA;1;NA
+"3024";"0.5 g, qd";NA;1;NA
+"3025";"0.45 g, qm";NA;1;NA
+"3026";"evrysdi x 4 weeks";NA;1;NA
+"3027";"liquid via ng tube";NA;1;NA
+"3028";"capsule, 600mg";NA;1;NA
+"3029";"insulin";NA;1;NA
+"3030";"100/50mcg";NA;1;NA
+"3031";"injectable gel with lidocaine";NA;1;NA
+"3032";"extended release tablet, 0.25 mg";NA;1;NA
+"3033";"fast acting";NA;1;NA
+"3034";"slow acting";NA;1;NA
+"3035";"time release";NA;1;NA
+"3036";"solution for injection in pre- filled pen";NA;1;NA
+"3037";"effervescent granules for sachet oral solution";NA;1;NA
+"3038";"pdf-10504000";NA;1;NA
+"3039";"micropump pumping; injection";NA;1;NA
+"3040";"micropump pumping; powder injection";NA;1;NA
+"3041";"inhalation.gas";NA;1;NA
+"3042";"inhaled aerosol powder";NA;1;NA
+"3043";"powder for suspension, sustain sustained release";NA;1;NA
+"3044";"pflaster";NA;1;NA
+"3045";"pen needle";NA;1;NA
+"3046";"30mg capsule dr";NA;1;NA
+"3047";"600mg tablet";NA;1;NA
+"3048";"15mg tablet";NA;1;NA
+"3049";"20mg capsule dr";NA;1;NA
+"3050";"injection,  injection";NA;1;NA
+"3051";"jnj 78436735)";NA;1;NA
+"3052";"gel in pressurised container";NA;1;NA
+"3053";"disintegrating talet";NA;1;NA
+"3054";"click pen";NA;1;NA
+"3055";"extended release in 12 hr capsule";NA;1;NA
+"3056";"extended release tablets in 24 hours";NA;1;NA
+"3057";"extended release tablets in 12 hours";NA;1;NA
+"3058";"10 drop";NA;1;NA
+"3059";"premedicated syringe";NA;1;NA
+"3060";"solotion";NA;1;NA
+"3061";"perora";NA;1;NA
+"3062";"bdf-0096 ()";NA;1;NA
+"3063";"ring (slowrelease)";NA;1;NA
+"3064";"solutions subcutaneous";NA;1;NA
+"3065";"powder bag";NA;1;NA
+"3066";"injection (albumin bound-form)";NA;1;NA
+"3067";"demand, metered dose inhaler";NA;1;NA
+"3068";"ongoing";NA;1;NA
+"3069";"solu?o injet?el";NA;1;NA
+"3070";"10mg-50mg-100mg tablets";NA;1;NA
+"3071";"cpasule";NA;1;NA
+"3072";"xr tablet";NA;1;NA
+"3073";"injektionsv?tska";NA;1;NA
+"3074";"sdv 60 mg/0.4 ml";NA;1;NA
+"3075";"sdv 105 mg/0.7 ml";NA;1;NA
+"3076";"not speccified";NA;1;NA
+"3077";"95 mg in dextrose 5 %";NA;1;NA
+"3078";"solution subcutaneo us";NA;1;NA
+"3079";"mw";NA;1;NA
+"3080";"dilution";NA;1;NA
+"3081";"loz";NA;1;NA
+"3082";"tablet (extendedreleas)";NA;1;NA
+"3083";"capsule, controlleddelivery";NA;1;NA
+"3084";"occlusive dressing technique";NA;1;NA
+"3085";"metered dose spray";NA;1;NA
+"3086";"implant (nos)";NA;1;NA
+"3087";"(tape (including poultice))";NA;1;NA
+"3088";"mr";NA;1;NA
+"3089";"et tablet";NA;1;NA
+"3090";"powder for solution, intravenous";NA;1;NA
+"3091";"ccapsule,hard";NA;1;NA
+"3092";"drops susp";NA;1;NA
+"3093";"solution for injection in prefilled  pen";NA;1;NA
+"3094";"act suspension nasal";NA;1;NA
+"3095";"actuation";NA;1;NA
+"3096";"sftg";NA;1;NA
+"3097";"pastilles";NA;1;NA
+"3098";"filgrastim (genetical recombination)";NA;1;NA
+"3099";"ptf-22010";NA;1;NA
+"3100";"sol inj fr iv powder";NA;1;NA
+"3101";"oral disentigrating tablet (odt)";NA;1;NA
+"3102";"blisters";NA;1;NA
+"3103";"polvo y disolvente para soluci?n inyectable";NA;1;NA
+"3104";"moisturizing mouth spray";NA;1;NA
+"3105";"146 ()";NA;1;NA
+"3106";"extended releasetablet";NA;1;NA
+"3107";"delayed release pellets";NA;1;NA
+"3108";"nooot specified";NA;1;NA
+"3109";"powder for solution for injection/skin-prick test";NA;1;NA
+"3110";"self-injectable pen";NA;1;NA
+"3111";"retard-tablets";NA;1;NA
+"3112";"pflaster transdermal";NA;1;NA
+"3113";"solution for injection in pre-filled pen, mycli...";NA;1;NA
+"3114";"solution for unfusion";NA;1;NA
+"3115";"100178";NA;1;NA
+"3116";"v4u000000000616";NA;1;NA
+"3117";"solution a diluer pour perfusion";NA;1;NA
+"3118";"autohaler";NA;1;NA
+"3119";"paclitaxel";NA;1;NA
+"3120";"sustained release implant";NA;1;NA
+"3121";"coated pill";NA;1;NA
+"3122";"controlle-release";NA;1;NA
+"3123";"212 (2.1)";NA;1;NA
+"3124";"capsulas duras efg";NA;1;NA
+"3125";"emicizumab 60 mg/0.4 ml";NA;1;NA
+"3126";"7.5/325 mg";NA;1;NA
+"3127";"230 mcg-21 mcg/ inh";NA;1;NA
+"3128";"injection (pen)";NA;1;NA
+"3129";"spray (not inhalation), metered dose";NA;1;NA
+"3130";"aerosol for inhalation, metered dose";NA;1;NA
+"3131";"delayed rele tablet";NA;1;NA
+"3132";"powder inhaler";NA;1;NA
+"3133";"(powder inhaler)";NA;1;NA
+"3134";"injection, infusion";NA;1;NA
+"3135";"sponges";NA;1;NA
+"3136";"1 packet";NA;1;NA
+"3137";"atomization inhalation solution";NA;1;NA
+"3138";"laxative";NA;1;NA
+"3139";"]";NA;1;NA
+"3140";"bdf-0054";NA;1;NA
+"3141";"drp";NA;1;NA
+"3142";"anhydrous";NA;1;NA
+"3143";"solution opthlamic";NA;1;NA
+"3144";"round white";NA;1;NA
+"3145";"concentrate for infusion solution 160 mg/8 ml";NA;1;NA
+"3146";"powder for cencentrate";NA;1;NA
+"3147";"external patch 5%";NA;1;NA
+"3148";"nasal solution 0.03%, 21 mcg / spray";NA;1;NA
+"3149";"v4u000000000648";NA;1;NA
+"3150";"100078";NA;1;NA
+"3151";"1200 mg/ 20 ml";NA;1;NA
+"3152";"sol 1 mg ml";NA;1;NA
+"3153";"intraocular implant";NA;1;NA
+"3154";"injection into the eye";NA;1;NA
+"3155";"60mg/80ml";NA;1;NA
+"3156";"v4u000000000302";NA;1;NA
+"3157";"inhalation ae";NA;1;NA
+"3158";"sustained released";NA;1;NA
+"3159";"film-coated tab";NA;1;NA
+"3160";"164 ()";NA;1;NA
+"3161";"enteric";NA;1;NA
+"3162";"pre-filled syringe, preservative free";NA;1;NA
+"3163";"bump injection, injection";NA;1;NA
+"3164";"puff inhaler";NA;1;NA
+"3165";"powd pack";NA;1;NA
+"3166";"50mg tablet-check";NA;1;NA
+"3167";"dissolvable tablets";NA;1;NA
+"3168";"`";NA;1;NA
+"3169";"gas and solvent for dispersion for injection/infus";NA;1;NA
+"3170";"capsule for inhalation";NA;1;NA
+"3171";"injetion";NA;1;NA
+"3172";"slow release bd";NA;1;NA
+"3173";"pen, injection";NA;1;NA
+"3174";"drips";NA;1;NA
+"3175";"eextended-release capsules";NA;1;NA
+"3176";"flu vaccine";NA;1;NA
+"3177";"lyophilisat oral";NA;1;NA
+"3178";"ear wax sol";NA;1;NA
+"3179";"1 m sop";NA;1;NA
+"3180";"sop";NA;1;NA
+"3181";"transmission of drug via semen";NA;1;NA
+"3182";"spray-dry tablet";NA;1;NA
+"3183";"ihnaled";NA;1;NA
+"3184";"0.1 mg/gram cream";NA;1;NA
+"3185";"90 mcg inhelar";NA;1;NA
+"3186";"solution (except syrup))";NA;1;NA
+"3187";"100 unit/ ml (70/30) suspesion";NA;1;NA
+"3188";"150/ml";NA;1;NA
+"3189";"makeup";NA;1;NA
+"3190";"suspention";NA;1;NA
+"3191";"water pill";NA;1;NA
+"3192";"inhalation, suspention";NA;1;NA
+"3193";"(extra formulation)";NA;1;NA
+"3194";"solution for injection in pre-filled pen, myclic p";NA;1;NA
+"3195";"starter pack, 10mg-50mg-100mg tablets";NA;1;NA
+"3196";"inhaler 90mcg/actuation";NA;1;NA
+"3197";"25mg extended release 24 hr tablet (succinate)";NA;1;NA
+"3198";"delayed release capsule, enteric coated";NA;1;NA
+"3199";"powder and solvent for concentrate for solution...";NA;1;NA
+"3200";"opth solution";NA;1;NA
+"3201";"pre-filled syringe,direct auto-injector";NA;1;NA
+"3202";"injection (prefilled pen)";NA;1;NA
+"3203";"delayed-released tablet";NA;1;NA
+"3204";"not specififed";NA;1;NA
+"3205";"intramammary solution";NA;1;NA
+"3206";"dispersion injectable";NA;1;NA
+"3207";"senso-ready pen";NA;1;NA
+"3208";"cutaneous/nasal ointment";NA;1;NA
+"3209";"powder vial";NA;1;NA
+"3210";"hemlibra sdv 105mg/ 0.7 ml";NA;1;NA
+"3211";"105mg/0.7 ml";NA;1;NA
+"3212";"150mg/ml vial";NA;1;NA
+"3213";"antiemetic ampoule";NA;1;NA
+"3214";"child solution";NA;1;NA
+"3215";"peppermint oil tablets";NA;1;NA
+"3216";"extr tab";NA;1;NA
+"3217";"ch tbc";NA;1;NA
+"3218";"su neb";NA;1;NA
+"3219";"b sus";NA;1;NA
+"3220";"alle sus";NA;1;NA
+"3221";"s tb2";NA;1;NA
+"3222";"ab";NA;1;NA
+"3223";"tablet mga";NA;1;NA
+"3224";"pdr f drink (sachet)";NA;1;NA
+"3225";"intravenous infusion,intravenous infusion";NA;1;NA
+"3226";"intravenous infusion,solution for infusion";NA;1;NA
+"3227";"continuous intravenous injection 46 hours";NA;1;NA
+"3228";"inhallation powder";NA;1;NA
+"3229";"metronomic";NA;1;NA
+"3230";"powder for prolonged-release suspension";NA;1;NA
+"3231";"glass vial";NA;1;NA
+"3232";"enteric-soluble tablet";NA;1;NA
+"3233";"0.1 percent ns";NA;1;NA
+"3234";"cleanser";NA;1;NA
+"3235";"gas for dispersion for injection/infusion";NA;1;NA
+"3236";"pain patches";NA;1;NA
+"3237";"eye ointment_do not use";NA;1;NA
+"3238";"powder for solution for injection,powder for so...";NA;1;NA
+"3239";"bar soap";NA;1;NA
+"3240";"powder+solvent for concentrate for solution for in";NA;1;NA
+"3241";"powder metered dose";NA;1;NA
+"3242";"injetable";NA;1;NA
+"3243";"sr liquid";NA;1;NA
+"3244";"lyophilized powder vial for iv injectable solution";NA;1;NA
+"3245";"ta";NA;1;NA
+"3246";"3 mg/ml";NA;1;NA
+"3247";"powder, lyophilized";NA;1;NA
+"3248";"ec capsule";NA;1;NA
+"3249";"inhalation soln,";NA;1;NA
+"3250";"20mg-800";NA;1;NA
+"3251";"injection, 1200 mg/20ml";NA;1;NA
+"3252";"injection, 1200 mg";NA;1;NA
+"3253";"177 (2.1)";NA;1;NA
+"3254";"via peg (percutaneous endoscopic gastrostomy) tube";NA;1;NA
+"3255";"via peg";NA;1;NA
+"3256";"modified-release granules for oral suspension";NA;1;NA
+"3257";"otic drops";NA;1;NA
+"3258";"capsule 0.5 mg/300 mg";NA;1;NA
+"3259";"capsule, powder";NA;1;NA
+"3260";"solucao para inalacao por nebulizacao";NA;1;NA
+"3261";"inhalor";NA;1;NA
+"3262";"compressed long-release divisible";NA;1;NA
+"3263";"solution fot infusion";NA;1;NA
+"3264";"compressed breakable film";NA;1;NA
+"3265";"nasal rinse";NA;1;NA
+"3266";"pink and white capsules";NA;1;NA
+"3267";"soft tablet";NA;1;NA
+"3268";"inhalator aerosol solution";NA;1;NA
+"3269";"auto-injector solution";NA;1;NA
+"3270";"injection, solution pre-filled pen";NA;1;NA
+"3271";"powder for soulution for infusion";NA;1;NA
+"3272";"rotacaps";NA;1;NA
+"3273";"92";NA;1;NA
+"3274";"powder and solvent for prolonged-release suspen...";NA;1;NA
+"3275";"unknown, 300 mg/30 mg";NA;1;NA
+"3276";"powder for concentrate for solution for injecti...";NA;1;NA
+"3277";"continuous pump 24 hours";NA;1;NA
+"3278";"powder and solvent for solution for injection 1000";NA;1;NA
+"3279";"002 ()";NA;1;NA
+"3280";"coated";NA;1;NA
+"3281";"cataplasms";NA;1;NA
+"3282";"ridisplam - reconstituted powder";NA;1;NA
+"3283";"infusion; powder injection";NA;1;NA
+"3284";"troches";NA;1;NA
+"3285";"dissolvable capsule";NA;1;NA
+"3286";"capsule delayed relased";NA;1;NA
+"3288";"1.5mg feed tube";NA;1;NA
+"3289";"100unit/ml";NA;1;NA
+"3290";"40 mg/ml oral suspension";NA;1;NA
+"3291";"15mg/ml syrup";NA;1;NA
+"3292";"inhaled via nebulizer";NA;1;NA
+"3293";"pf pen,pf pen";NA;1;NA
+"3294";"oral solution (pink)";NA;1;NA
+"3295";"solution for injetion";NA;1;NA
+"3296";"powder for concentrate for solution for infusion a";NA;1;NA
+"3297";"concentrate for cutaneous spray, emulsion";NA;1;NA
+"3298";"lumbar puncture";NA;1;NA
+"3299";"eye drops, liquid";NA;1;NA
+"3300";"1% eye drops, liquid";NA;1;NA
+"3301";"concentrate for solution for infusion unknown";NA;1;NA
+"3302";"syruo";NA;1;NA
+"3303";"injectons";NA;1;NA
+"3304";"also reported as tablet";NA;1;NA
+"3305";"100mg/5ml oral conc";NA;1;NA
+"3306";"2,000 units cap";NA;1;NA
+"3307";"microspheres sustained release for injection";NA;1;NA
+"3308";"099 ()";NA;1;NA
+"3309";"powder for oral solution solution in sachet-dose";NA;1;NA
+"3310";"liquid swish and spit";NA;1;NA
+"3311";"ogondroppar, l sning i endosbehallare";NA;1;NA
+"3312";"nasspray, suspension";NA;1;NA
+"3313";"rektall sning";NA;1;NA
+"3314";"l sning";NA;1;NA
+"3315";"oralt pulver i dospase";NA;1;NA
+"3316";"injection; sustained-release implant";NA;1;NA
+"3317";"opthalmic ointment/cream";NA;1;NA
+"3318";"pump spray";NA;1;NA
+"3319";"intravenous fat emulsion";NA;1;NA
+"3320";"45 mcg/act inhaler, aerosol";NA;1;NA
+"3321";"500 mg 24 hr tablet (extended release)";NA;1;NA
+"3322";"aerosol 110mcg/act";NA;1;NA
+"3323";"80mcg/act";NA;1;NA
+"3324";"500 mg tablet";NA;1;NA
+"3325";"gel pum";NA;1;NA
+"3326";"both ampoules and tablets";NA;1;NA
+"3327";"prolong release";NA;1;NA
+"3328";"091 (2.1)";NA;1;NA
+"3329";"prolonged-release solution for injection in pre-fi";NA;1;NA
+"3330";"otic solution 1%-0.35%-10000u/1ml";NA;1;NA
+"3331";"ampule for injection";NA;1;NA
+"3332";"was on hold";NA;1;NA
+"3333";"aerosal";NA;1;NA
+"3334";"801 mg tablet";NA;1;NA
+"3335";"powder that reconstitutes with lidocaine";NA;1;NA
+"3336";"infusion through her port";NA;1;NA
+"3337";"esbriet 267 mg";NA;1;NA
+"3338";"cart ms";NA;1;NA
+"3339";"hc tb2";NA;1;NA
+"3340";"aer 108 (90)";NA;1;NA
+"3341";"tablet 267mg";NA;1;NA
+"3342";"100 unit";NA;1;NA
+"3343";"capsules , 150 mg * 56 capsules * 4 small boxes";NA;1;NA
+"3344";"10 mg/2 ml, solution injectable,solution for in...";NA;1;NA
+"3345";"skin foam";NA;1;NA
+"3346";"^tape^";NA;1;NA
+"3347";"tablet 60 mg";NA;1;NA
+"3348";"tablet 5 mg";NA;1;NA
+"3349";"powder for solution for skin-prick test";NA;1;NA
+"3350";"polatuzumab vedotine 140 mg";NA;1;NA
+"3351";"nasal liquid";NA;1;NA
+"3352";"solution, intravenous";NA;1;NA
+"3353";"solution(extended release)";NA;1;NA
+"3354";"vapor";NA;1;NA
+"3355";"modified-relase tablet";NA;1;NA
+"3356";"coated tablet 0.2 mg + 200 mg + 100 mg";NA;1;NA
+"3357";"creme";NA;1;NA
+"3358";"film-coated tablet 1000 mg + 50 mg";NA;1;NA
+"3359";"pdf-50049250";NA;1;NA
+"3360";"yearly infusion";NA;1;NA
+"3361";"suspension otic";NA;1;NA
+"3362";"pft-18080";NA;1;NA
+"3363";"bdf-0094";NA;1;NA
+"3364";"pdf-11109000";NA;1;NA
+"3365";"1.5 tespoonful";NA;1;NA
+"3366";"2 tespoonfuls";NA;1;NA
+"3367";"1 teaspoonfuls";NA;1;NA
+"3368";"injection, lyophilized powder";NA;1;NA
+"3369";"300 mg vials x 2";NA;1;NA
+"3370";"125 mcg per pill takes one piell";NA;1;NA
+"3371";"35 mg /gummy";NA;1;NA
+"3372";"100 mg / gummy";NA;1;NA
+"3373";"90 mcg per puff";NA;1;NA
+"3374";"microspheres sustained release";NA;1;NA
+"3375";"mouthwash liquid";NA;1;NA
+"3376";"powder for solution interavenous";NA;1;NA
+"3377";"topical film";NA;1;NA
+"3378";"400 mg/20 ml vials";NA;1;NA
+"3379";"taper";NA;1;NA
+"3380";"oral suspension_custom";NA;1;NA
+"3381";"nebuliser solution_custom";NA;1;NA
+"3382";"oral, drops solution";NA;1;NA
+"3383";"pressurized inhalation solution";NA;1;NA
+"3384";"intradermal device";NA;1;NA
+"3385";"readyfill syringe";NA;1;NA
+"3386";"vial adaptor";NA;1;NA
+"3387";"monoject safety needle";NA;1;NA
+"3388";"oral drops, granules for solution";NA;1;NA
+"3389";"8 mg/2 mg";NA;1;NA
+"3390";"nebulisation";NA;1;NA
+"3391";"sustained release 50 mg";NA;1;NA
+"3392";"1.87% paste";NA;1;NA
+"3393";"solution for hemodialysis / haemofiltration";NA;1;NA
+"3394";"diphenhydramine";NA;1;NA
+"3395";"bolus injection";NA;1;NA
+"3396";"metered spray";NA;1;NA
+"3397";"puff into lungs";NA;1;NA
+"3398";"infusion premix";NA;1;NA
+"3399";"transplacental";NA;1;NA
+"3400";"sus 200mg/ml";NA;1;NA
+"3401";"liquid ntravenous";NA;1;NA
+"3402";"extended release tablet,extended release tablet";NA;1;NA
+"3403";"capsule sustained release";NA;1;NA
+"3404";"controlled release formulation";NA;1;NA
+"3405";"saline solution";NA;1;NA
+"3406";"solution for injection in unspecified device";NA;1;NA
+"3407";"solution subcuatenous";NA;1;NA
+"3408";"tablet extended-release";NA;1;NA
+"3409";"nassel spray";NA;1;NA
+"3410";"nebuliser, 0.5/3 mg";NA;1;NA
+"3411";"inhalation powder 250/50 mg";NA;1;NA
+"3412";"tablet, piece, chewable";NA;1;NA
+"3413";"tablets extended-release";NA;1;NA
+"3414";"capsules sustained release";NA;1;NA
+"3415";"tablets delayed and extended release";NA;1;NA
+"3416";"spray, non-aerosol";NA;1;NA
+"3417";"extended release 24 hr tablet";NA;1;NA
+"3418";"tablet, rapid dissolve";NA;1;NA
+"3419";"solution, intraveneous";NA;1;NA
+"3420";"supplementation";NA;1;NA
+"3421";"valerate cream";NA;1;NA
+"3422";"127 ()";NA;1;NA
+"3423";"3.25 mg/4.3ml";NA;1;NA
+"3424";"not asked";NA;1;NA
+"3425";"60mg/0.4ml vial";NA;1;NA
+"3426";"0.05 % ointment";NA;1;NA
+"3427";"0.05 % liquid";NA;1;NA
+"3428";"nebulizer inhalation solution";NA;1;NA
+"3429";"h2 antihistamine";NA;1;NA
+"3430";"powder for oral solution, 60mg";NA;1;NA
+"3431";"injection, prefilled syringe";NA;1;NA
+"3432";"aerosol,foam";NA;1;NA
+"3433";"injection (preservative free) 1%";NA;1;NA
+"3434";"bdf-0069: tablet";NA;1;NA
+"3435";"gel/paste";NA;1;NA
+"3436";"35mg/250cc saline solution in 60 minutes";NA;1;NA
+"3437";"150 mg/500cc saline solution in 1 hour";NA;1;NA
+"3438";"100cc saline solution in 15 minutes";NA;1;NA
+"3439";"sublingual tablets 8 mg/2 mg";NA;1;NA
+"3440";"powder forsolutionintramuscular";NA;1;NA
+"3441";"micropump injection;powder injection";NA;1;NA
+"3442";"micropump injection";NA;1;NA
+"3443";"not speciifed";NA;1;NA
+"3444";"not speciified";NA;1;NA
+"3445";"injection solution reconsti";NA;1;NA
+"3446";"100-25mc";NA;1;NA
+"3447";"cdf-50048500";NA;1;NA
+"3448";"pdf-10210000";NA;1;NA
+"3449";"translingual spray, non-aerosol";NA;1;NA
+"3450";"intrapump injection;injection";NA;1;NA
+"3451";"insert (extended-release)";NA;1;NA
+"3452";"tablet (delayed-release)";NA;1;NA
+"3453";"powder and solvent foe solution for injection";NA;1;NA
+"3454";"0.05 percent";NA;1;NA
+"3455";"delay release capusle";NA;1;NA
+"3456";"continuous intravenous drip for 48 h";NA;1;NA
+"3457";"2.2 mg/ml solution";NA;1;NA
+"3458";"1 puff";NA;1;NA
+"3459";"1 puffs";NA;1;NA
+"3460";"chewable/dispersible tablets";NA;1;NA
+"3461";"intra-pump injection; powder injection";NA;1;NA
+"3463";"lyophilisate for parenteral use";NA;1;NA
+"3464";"aerosol,powder";NA;1;NA
+"3465";"delayed release particles capsule";NA;1;NA
+"3466";"extended-release injection, for subcutaneous use";NA;1;NA
+"3467";"belt";NA;1;NA
+"3468";"bdf-0073";NA;1;NA
+"3469";"spincap";NA;1;NA
+"3470";"injection; micro injection pump";NA;1;NA
+"3471";"enteric coated delayed release tablets";NA;1;NA
+"3472";"powder for intramuscular";NA;1;NA
+"3473";"tablet, sugar-coated";NA;1;NA
+"3474";"sublingual tablet,sublingual tablet";NA;1;NA
+"3475";"solution for intravenous";NA;1;NA
+"3476";"product taken by baby?s mother";NA;1;NA
+"3477";"sublingual spray, emulsion";NA;1;NA
+"3478";"15 mg/5ml solution";NA;1;NA
+"3479";"solu-medrol";NA;1;NA
+"3480";"inhalational";NA;1;NA
+"3481";"ophthalmic gel in a single-dose container";NA;1;NA
+"3482";"scored film coated tablet";NA;1;NA
+"3483";"modified released scored tablet";NA;1;NA
+"3484";"powder for liposome suspension for infusion";NA;1;NA
+"3485";"extended-release (xr)";NA;1;NA
+"3486";"intra-pump injection, injection";NA;1;NA
+"3487";"pump injection; powder injection";NA;1;NA
+"3488";"medicated pellets";NA;1;NA
+"3489";"sublingual spray, suspension";NA;1;NA
+"3490";"injection under the skin";NA;1;NA
+"3491";"controlled-delivery";NA;1;NA
+"3492";"6mg/.05ml";NA;1;NA
+"3493";"intra-pump injection; injection";NA;1;NA
+"3494";"intra-pump injection;powder injection";NA;1;NA
+"3495";"chw";NA;1;NA
+"3496";"kapsel, myk";NA;1;NA
+"3497";"sub-tenon injection";NA;1;NA
+"3498";"concentrate. single use vial";NA;1;NA
+"3499";"brush";NA;1;NA
+"3500";"gel and ring";NA;1;NA
+"3501";"gastro-resistant microgranule in capsule";NA;1;NA
+"3502";"auto-injectors mdu";NA;1;NA
+"3503";"6 ounces";NA;1;NA
+"3504";"1gm/10ml";NA;1;NA
+"3505";"sf sol 1gm/10ml";NA;1;NA
+"3506";"sol 0.2/0.5%";NA;1;NA
+"3507";"acdl gel 5-10mg";NA;1;NA
+"3508";"20 mg/4ml (5 mg/ml)";NA;1;NA
+"3509";"prolonged-release chewable tablet";NA;1;NA
+"3510";"dosage form: powder for solution for injection";NA;1;NA
+"3511";"powder for solution intravenousninfusion";NA;1;NA
+"3512";"iv powder for solution intravenousninfusion";NA;1;NA
+"3513";"lyophilized lump or powder";NA;1;NA
+"3514";"aero solution";NA;1;NA
+"3515";"tablet delayed response";NA;1;NA
+"3516";"powder and solution for parenteral use";NA;1;NA
+"3517";"injection concentrate";NA;1;NA
+"3518";"disintegrating table";NA;1;NA
+"3519";"17g/dose powder";NA;1;NA
+"3520";"pen, disposable";NA;1;NA
+"3521";"pump/pfs";NA;1;NA
+"3522";"capsule, sustained release,capsule, sustained r...";NA;1;NA
+"3523";"solution injectable in pre-filled pen,solution ...";NA;1;NA
+"3524";"per oral  medicine";NA;1;NA
+"3525";"poutice";NA;1;NA
+"3526";"lyophilisate and solution for injection";NA;1;NA
+"3527";"tablet, immediate-release";NA;1;NA
+"3528";"drinkable suspension";NA;1;NA
+"3529";"powder for oral inhalation";NA;1;NA
+"3530";"powder for suspension,sustained-release";NA;1;NA
+"3531";"gastric button; reconstituted powder 60 mg/80 ml";NA;1;NA
+"3532";"injection;injection";NA;1;NA
+"3533";"dry film-coated tablet";NA;1;NA
+"3534";"cream in tube";NA;1;NA
+"3535";"oral soluble film";NA;1;NA
+"3536";"intramuscular inje";NA;1;NA
+"3537";"coat";NA;1;NA
+"3538";"(leucovorin) injection";NA;1;NA
+"3539";"soluti";NA;1;NA
+"3540";"intrathecal pump";NA;1;NA
+"3541";"interferon beta-1b 8000 000";NA;1;NA
+"3542";"atomized solution";NA;1;NA
+"3543";"solution block/in filtration";NA;1;NA
+"3544";"metformin hydrochloride) film-coated tablet";NA;1;NA
+"3545";"tabletora";NA;1;NA
+"3546";"four-packable tablet";NA;1;NA
+"3547";"dispersable";NA;1;NA
+"3548";"injection infusion";NA;1;NA
+"3549";"subcutaneous injectio";NA;1;NA
+"3550";"??";NA;1;NA
+"3551";"bdf-0066";NA;1;NA
+"3552";"quadrisectible tablet";NA;1;NA
+"3553";"t";NA;1;NA
+"3554";"intravenous i";NA;1;NA
+"3555";"respiratory";NA;1;NA
+"3556";"film- coated scored tablet";NA;1;NA
+"3557";"delayed release (enteric coated) tablet";NA;1;NA
+"3558";"oral solutio";NA;1;NA
+"3559";"5 mg";NA;1;NA
+"3560";"drug delivery system";NA;1;NA
+"3561";"liquide intramuscular";NA;1;NA
+"3562";"1 pharmaceutical form";NA;1;NA
+"3563";"ear drops, powder for suspension";NA;1;NA
+"3564";"software";NA;1;NA
+"3565";"injectable solution 1 prefilled pen of 0.5 ml";NA;1;NA
+"3566";"450 iu/0.75 ml injectable solution in pre-filled p";NA;1;NA
+"3567";"liquid solution";NA;1;NA
+"3568";"micropump injection , powder injection";NA;1;NA
+"3569";"ado-trastuzumab emtansine";NA;1;NA
+"3570";"extended release coated tablets";NA;1;NA
+"3571";"tablet (enteric- coated";NA;1;NA
+"3572";"spray susp";NA;1;NA
+"3573";"oral solution drops";NA;1;NA
+"3574";"floss";NA;1;NA
+"3575";"pegylated liposomal infusion";NA;1;NA
+"3576";"powder and solvent for solution for injection (dev";NA;1;NA
+"3577";"tablet delayed and extended release";NA;1;NA
+"3578";"150 mg vial";NA;1;NA
+"3579";"pfs 0.5mg/0.05 ml";NA;1;NA
+"3580";"injection via pen";NA;1;NA
+"3581";"topical ophthalmic solution";NA;1;NA
+"3582";"solution subcutenous";NA;1;NA
+"3583";"intra thecal";NA;1;NA
+"3584";"acutation nasal spray";NA;1;NA
+"3585";"roll-on";NA;1;NA
+"3586";"injectable in pre-filled pen";NA;1;NA
+"3587";"ounces";NA;1;NA
+"3588";"2.12 ounces";NA;1;NA
+"3589";"oral spray solution";NA;1;NA
+"3590";"suspension for inhalation in pressurized bottle";NA;1;NA
+"3591";"thoracic perfusion; injection";NA;1;NA
+"3592";"spot-on solution";NA;1;NA
+"3593";"fiber, extended release";NA;1;NA
+"3594";"jar";NA;1;NA
+"3595";"film coated tablet +  tablet";NA;1;NA
+"3596";"substained-release capsule";NA;1;NA
+"3597";"impel";NA;1;NA
+"3598";"hemlibra sdv";NA;1;NA
+"3599";"60 mg/0.4 ml";NA;1;NA
+"3600";"capsule, biphase delayed release";NA;1;NA
+"3601";"intramuscular injection, injection";NA;1;NA
+"3602";"quadriscable tablets";NA;1;NA
+"3603";"necessaryspray, suspension";NA;1;NA
+"3604";"over the counter tablet";NA;1;NA
+"3605";"powder and solvent for solution for injection in m";NA;1;NA
+"3606";"capsule, delayed released particle";NA;1;NA
+"3607";"tablet, disintegrating";NA;1;NA
+"3608";"not speified";NA;1;NA
+"3609";"powder form";NA;1;NA
+"3610";"solution for cardioplegia/organ preservation";NA;1;NA
+"3611";"starter pack";NA;1;NA
+"3612";"liquid; solution fo injection";NA;1;NA
+"3613";"albumin free injection";NA;1;NA
+"3614";"syrup in sachet";NA;1;NA
+"3615";"in 250 ml salsol infusion";NA;1;NA
+"3616";"concentrate and solvent for solution of infusion";NA;1;NA
+"3617";"meltabs";NA;1;NA
+"3618";"dental cement";NA;1;NA
+"3619";"face wash";NA;1;NA
+"3620";"breakable talet";NA;1;NA
+"3621";"sustained-release microgranules in capsule form";NA;1;NA
+"3622";"skin solution";NA;1;NA
+"3623";"injection solution in prefilled pen";NA;1;NA
+"3624";"intralenticular implant";NA;1;NA
+"3625";"therapy pack";NA;1;NA
+"3626";"inhalation metered dose aerosol";NA;1;NA
+"3627";"powder for oral solution in  sachet-dose";NA;1;NA
+"3628";"compressible tablet";NA;1;NA
+"3629";"extended release (er)";NA;1;NA
+"3630";"little white pill";NA;1;NA
+"3631";"external beams";NA;1;NA
+"3632";"solution for injection in pre-filled pen,soluti...";NA;1;NA
+"3633";"liquidweane";NA;1;NA
+"3634";"peroal agent";NA;1;NA
+"3635";"lock flush";NA;1;NA
+"3636";"melt away tablet";NA;1;NA
+"3637";"nutropin aq nuspin 20 pen";NA;1;NA
+"3638";"nutropin aq nuspin 10 pen";NA;1;NA
+"3639";"nuspin (5mg/2ml) 5 pen";NA;1;NA
+"3640";"nebilizer";NA;1;NA
+"3641";"tablet, gel coated";NA;1;NA
+"3642";"liqu";NA;1;NA
+"3643";"advair combo therapy";NA;1;NA
+"3644";"cf pen";NA;1;NA
+"3645";"intravenous solution via nebulizer";NA;1;NA
+"3646";"50mg";NA;1;NA
+"3647";"comprimido dispers?vel";NA;1;NA
+"3648";"delay release tablet";NA;1;NA
+"3649";"gel patches";NA;1;NA
+"3650";"mouthwash solution";NA;1;NA
+"3651";"174 (2.1)";NA;1;NA
+"3652";"unknow";NA;1;NA
+"3653";"bdf-0069: pill";NA;1;NA
+"3654";"nebulizer(solution)";NA;1;NA
+"3655";"gastro-resistant tablet,";NA;1;NA
+"3656";"single-dose solution injection";NA;1;NA
+"3657";"powder for inhalation (hard capsule)";NA;1;NA
+"3658";"point";NA;1;NA
+"3659";"209 (2.1)";NA;1;NA
+"3660";"micropump infusion; injection";NA;1;NA
+"3661";"powd. and solv for susp for inj in pre-filled syr.";NA;1;NA
+"3662";"sublingual use";NA;1;NA
+"3663";"tablet secable";NA;1;NA
+"3664";"solution for injection/infusion/rectal admin";NA;1;NA
+"3665";"powder and solvent in pre-filled syringe for solut";NA;1;NA
+"3666";"eye/eardrops, suspension";NA;1;NA
+"3667";"30mg";NA;1;NA
+"3668";"capsules - extended / sustained release";NA;1;NA
+"3669";"dose dispenser";NA;1;NA
+"3670";"solution for injection in pen prerempli";NA;1;NA
+"3671";"liquidcoul";NA;1;NA
+"3672";"enteric-coated sustained-release tablets";NA;1;NA
+"3673";"ee gel";NA;1;NA
+"3674";"alectinib";NA;1;NA
+"3675";"fertigspritze";NA;1;NA
+"3676";"syrup (nos)";NA;1;NA
+"3677";"endocervical use";NA;1;NA
+"3678";"dry tablets";NA;1;NA
+"3679";"liquid shot";NA;1;NA
+"3680";"extended relaese/sustained release";NA;1;NA
+"3681";"nasogastric feeding, tablet";NA;1;NA
+"3682";"injectionable solution for subcutaneous use";NA;1;NA
+"3683";"prefilled syringe - solution subcutaneous";NA;1;NA
+"3684";"solution inhalation/ single use ampoules";NA;1;NA
+"3685";"stomach gel";NA;1;NA
+"3686";"150mg/ml sdv inj";NA;1;NA
+"3687";"hemlibra sdv 600 mg/0.4 ml";NA;1;NA
+"3688";"capsule-delayed release";NA;1;NA
+"3689";"2.5mg/3ml";NA;1;NA
+"3690";"flower";NA;1;NA
+"3691";"solution topical (hospital/hc facilities";NA;1;NA
+"3692";"suspension recon";NA;1;NA
+"3693";"tablet  ds pk";NA;1;NA
+"3694";"inhalation,powder";NA;1;NA
+"3695";"solution, gel forming / drops";NA;1;NA
+"3696";"modified-releasetablet";NA;1;NA
+"3697";"endocervical";NA;1;NA
+"3698";"ophthalmic  ointment";NA;1;NA
+"3699";"70mg/ml";NA;1;NA
+"3700";"nasal soultion";NA;1;NA
+"3701";"capsule;";NA;1;NA
+"3702";"oral collapse tablets";NA;1;NA
+"3703";"inhaller";NA;1;NA
+"3704";"trancapsule";NA;1;NA
+"3705";"shot in the eye";NA;1;NA
+"3706";"very small tablet";NA;1;NA
+"3707";"gastro-resistant film coated tablet,gastro-resi...";NA;1;NA
+"3708";"injcetion";NA;1;NA
+"3709";"5; capsule";NA;1;NA
+"3710";"targeted release";NA;1;NA
+"3711";"metered aerosol";NA;1;NA
+"3712";"medicated powder";NA;1;NA
+"3713";"1 pf";NA;1;NA
+"3714";"small green pills";NA;1;NA
+"3715";"solution for injectionunk";NA;1;NA
+"3716";"powder injeciont";NA;1;NA
+"3717";"compressed tablet";NA;1;NA
+"3718";"gel with oil";NA;1;NA
+"3719";"prolong-release tablet";NA;1;NA
+"3720";"flim-coated tablet";NA;1;NA
+"3721";"prolong release tablet";NA;1;NA
+"3722";"pillules, single-dose container";NA;1;NA
+"3723";"solu??o para perfus?o";NA;1;NA
+"3724";"p? para solu??o injet?vel";NA;1;NA
+"3725";"effervescent powder and susp. for oral susp.";NA;1;NA
+"3726";"capsules - soft gelatin";NA;1;NA
+"3727";"injection solution reconstitu";NA;1;NA
+"3728";"capsule extended re";NA;1;NA
+"3729";"nasal aerosol solution";NA;1;NA
+"3730";"solution auto-";NA;1;NA
+"3731";"er-chewable tablets";NA;1;NA
+"3732";"powder injection, pump injection";NA;1;NA
+"3733";"dissolvable foam";NA;1;NA
+"3734";"ivpb";NA;1;NA
+"3735";"lacquer";NA;1;NA
+"3736";"oral administration";NA;1;NA
+"3737";"cdf-13062000";NA;1;NA
+"3738";"smoking det";NA;1;NA
+"3739";"capsule, micronized";NA;1;NA
+"3740";"vials (400 mg/20 ml)";NA;1;NA
+"3741";"20 ml vial";NA;1;NA
+"3742";"sustained-release depot";NA;1;NA
+"3743";"nebulizer platinum";NA;1;NA
+"3744";"ready tab";NA;1;NA
+"3745";"drip with bolus";NA;1;NA
+"3746";"elongated hard tablet";NA;1;NA
+"3747";"raw material";NA;1;NA
+"3748";"injection, intravenous infusion, 10 mg(10 ml)/vial";NA;1;NA
+"3749";"liquid vial";NA;1;NA
+"3750";"1200 mg/20 ml";NA;1;NA
+"3751";"pre-loaded pen injection";NA;1;NA
+"3752";"30 mg vial";NA;1;NA
+"3753";"reconstituted solution";NA;1;NA
+"3754";"actuation suspension";NA;1;NA
+"3755";"eardrops";NA;1;NA
+"3756";"regular release";NA;1;NA
+"3757";"long-acting extended-release";NA;1;NA
+"3758";"inhalation - aerosol";NA;1;NA
+"3759";"prolonged-release tablet\";NA;1;NA
+"3760";"triamcinolone acetonid";NA;1;NA
+"3761";"sustained release film-coated tablet";NA;1;NA
+"3762";"coated extended release tablet";NA;1;NA
+"3763";"pomade";NA;1;NA
+"3764";"intavenous";NA;1;NA
+"3765";"slft gel";NA;1;NA
+"3766";"solution for injection and infusion";NA;1;NA
+"3767";"capsules, modlfied release";NA;1;NA
+"3768";"oral tablet film coated";NA;1;NA
+"3769";"intravenous infusion, injection, 10mg(10ml)/vial";NA;1;NA
+"3770";"powder injection, intravenous infusion";NA;1;NA
+"3771";"tabletter och ?vrigt";NA;1;NA
+"3772";"solid dosage form";NA;1;NA
+"3773";"powder for solution for intravenous";NA;1;NA
+"3774";"enteric coated (ec)";NA;1;NA
+"3775";"drops inhalation";NA;1;NA
+"3776";"gtt";NA;1;NA
+"3777";"1df";NA;1;NA
+"3778";"tablet(extended- release)";NA;1;NA
+"3779";"powder for concentrate for haemodialysis solution";NA;1;NA
+"3780";"powder and solvent for multidose solution for inje";NA;1;NA
+"3781";"scored tablet,unknownunknownunknownunknownunkno...";NA;1;NA
+"3782";"scored tablet,unknownunknownunknownunknowntable...";NA;1;NA
+"3783";"powder and solvent forsolution for injection";NA;1;NA
+"3784";"solution for injection in pre-filled pens";NA;1;NA
+"3785";"concentrate injection";NA;1;NA
+"3786";"packet powder, tastes awful";NA;1;NA
+"3787";"sustained-release scored tablet";NA;1;NA
+"3788";"1 mg";NA;1;NA
+"3789";"1 other";NA;1;NA
+"3790";"liqiuid";NA;1;NA
+"3791";"tea granules";NA;1;NA
+"3792";"syrup, 60mg/80ml";NA;1;NA
+"3793";"lyophilizate";NA;1;NA
+"3794";"granules for rectal suspension";NA;1;NA
+"3795";"pill/tablet";NA;1;NA
+"3796";"sd pfs 150mg/ml";NA;1;NA
+"3797";"tablet, immediately release, uncoated";NA;1;NA
+"3798";"tablets covered with a shell";NA;1;NA
+"3799";"film-coated prolonged release tablet";NA;1;NA
+"3800";"bdf-0065";NA;1;NA
+"3801";"infusion, tiny little bag";NA;1;NA
+"3802";"injection vials";NA;1;NA
+"3803";"large tablet";NA;1;NA
+"3804";"6mg/0.05ml";NA;1;NA
+"3805";"shot in eye";NA;1;NA
+"3806";"enteric-soluble capsule";NA;1;NA
+"3807";"filgrastim";NA;1;NA
+"3808";"hard-shell capsule, powder";NA;1;NA
+"3809";"liquid, solution";NA;1;NA
+"3810";"solid";NA;1;NA
+"3811";"solr";NA;1;NA
+"3812";"powder to mix up with purified water";NA;1;NA
+"3813";"244 ()";NA;1;NA
+"3814";"powder for inhalation in capsule";NA;1;NA
+"3815";"tablets to solve for prepare cutaneous solution";NA;1;NA
+"3816";"capsule, sustained- release";NA;1;NA
+"3817";"1% cream";NA;1;NA
+"3818";"0.2%";NA;1;NA
+"3819";"injection powder";NA;1;NA
+"3820";"injectable solution in pre-filled pen";NA;1;NA
+"3821";"0.3 mg/0.3 ml injection, auto-injector,";NA;1;NA
+"3822";"1,250 mcg (50,000 unit) capsule,";NA;1;NA
+"3823";"232 mcg-14 mcg/actuation breath act,powder sensor,";NA;1;NA
+"3824";"250 mg tablet";NA;1;NA
+"3825";"90 mcg/actuation aerosol inhaler,";NA;1;NA
+"3826";"50 mcg/actuation nasal spray,suspension";NA;1;NA
+"3827";"tablet mg 5";NA;1;NA
+"3828";"137 mcg (0.1 %) nasal spray aerosol";NA;1;NA
+"3829";"eye lotion, solvent for reconstitution";NA;1;NA
+"3830";"vaginal sponge";NA;1;NA
+"3831";"konsentrat til infusjonsv?ske, oppl?sning";NA;1;NA
+"3832";"injection (pft)";NA;1;NA
+"3833";"extended capsule";NA;1;NA
+"3834";"spray solution";NA;1;NA
+"3835";"powderfor solution for injection";NA;1;NA
+"3836";"prefilled";NA;1;NA
+"3837";"cannula via concentrator";NA;1;NA
+"3838";"tablet 9extended-release)";NA;1;NA
+"3839";"p  para solucao para perfusao";NA;1;NA
+"3840";"100 mg vial";NA;1;NA
+"3841";"face wash gel";NA;1;NA
+"3842";"prolonged release injectable suspension,prolong...";NA;1;NA
+"3843";"200mg vials";NA;1;NA
+"3844";"gingival";NA;1;NA
+"3845";"gastro-resistant film-coated tablet,gastro-resi...";NA;1;NA
+"3846";"p? para concentrado para solu??o injet?vel ou para";NA;1;NA
+"3847";"autoinjector pen";NA;1;NA
+"3848";"80 mg/4 ml vial (ndc 50242-135-01)";NA;1;NA
+"3849";"tiny little blue tablet";NA;1;NA
+"3850";"[asku]";NA;1;NA
+"3851";"solu??o injet?vel";NA;1;NA
+"3852";"enteric-soluble, coated tablets";NA;1;NA
+"3853";"vaginal and rectal suppositories";NA;1;NA
+"3854";"solution for infusion following dilution";NA;1;NA
+"3855";"semi glutide injection";NA;1;NA
+"3856";"not povided";NA;1;NA
+"3857";"modified-release";NA;1;NA
+"3858";"ear+#x2f;eye drops, solution";NA;1;NA
+"3859";"pillets";NA;1;NA
+"3860";"gelule";NA;1;NA
+"3861";"powder injection (lyophilized)";NA;1;NA
+"3862";"eye drops, powder for suspension";NA;1;NA
+"3863";"injection not otherwise specified";NA;1;NA
+"3864";"capsule modified granulated";NA;1;NA
+"3865";"powder for drink/sachet";NA;1;NA
+"3866";"tablet modified sustained release";NA;1;NA
+"3867";"0170";NA;1;NA
+"3868";"40mg/ml";NA;1;NA
+"3869";"capsuls";NA;1;NA
+"3870";"dry syrup 3%";NA;1;NA
+"3871";"implant rod";NA;1;NA
+"3872";"inhalation device";NA;1;NA
+"3873";"tablet scored";NA;1;NA
+"3874";"diluted in sodium chloride 0.9%";NA;1;NA
+"3875";"sodium chloride 0.9%,";NA;1;NA
+"3876";"2.5 thc and 2.5 cbd per green pill";NA;1;NA
+"3877";"4.3 mg thc / 0.70 cbd per yellow pill";NA;1;NA
+"3878";"contrast medium";NA;1;NA
+"3879";"eye ointment in single-dose container";NA;1;NA
+"3880";"syringe kit";NA;1;NA
+"3881";"300 mg ora";NA;1;NA
+"3882";"400 mg";NA;1;NA
+"3883";"dripping pills";NA;1;NA
+"3884";"turbuhaler";NA;1;NA
+"3885";"q";NA;1;NA
+"3886";"drip, infusion solution";NA;1;NA
+"3887";"solution  for infudion";NA;1;NA
+"3888";"peoral agent";NA;1;NA
+"3889";"0153";NA;1;NA
+"3890";"granulado para solu??o oral";NA;1;NA
+"3891";"comprimido de liberta??o modificada";NA;1;NA
+"3892";"granulado";NA;1;NA
+"3893";"enteric- coated capsules";NA;1;NA
+"3894";"lyophilised powder for solution";NA;1;NA
+"3895";"pen injectable";NA;1;NA
+"3896";"207 ()";NA;1;NA
+"3897";"388 ()";NA;1;NA
+"3898";"sustained released tablet";NA;1;NA
+"3899";"250 ml";NA;1;NA
+"3900";"4 mg injection  iv push";NA;1;NA
+"3901";"ivpb 25 mg iv piggyback once";NA;1;NA
+"3902";"pump, injection";NA;1;NA
+"3903";"peroal";NA;1;NA
+"3904";"1000mg(40ml)/ vial";NA;1;NA
+"3905";"sealant powder";NA;1;NA
+"3906";"pre-filled auto-injector";NA;1;NA
+"3907";"hemlibra sdv 105 mg/0.7ml";NA;1;NA
+"3908";"liqued";NA;1;NA
+"3909";"105mg/0,7ml";NA;1;NA
+"3910";"30 mg";NA;1;NA
+"3911";"hemlibra sdv 150mg/ml";NA;1;NA
+"3912";"50mg/2 ml vial";NA;1;NA
+"3913";"25 mg/ ml injectable solution , 10 ml vial";NA;1;NA
+"3914";"62.5 mcg-25mch actuation powder";NA;1;NA
+"3915";"1000 mg tablet";NA;1;NA
+"3916";"25 mcg (1000 ut) tablet";NA;1;NA
+"3917";"68 mg implant";NA;1;NA
+"3918";"800 mg";NA;1;NA
+"3919";"108 (90) mcg/act inhalation aerosol solution";NA;1;NA
+"3920";"50 mcg/act nasal suspension";NA;1;NA
+"3921";"2 tab";NA;1;NA
+"3922";"2000 unit tab";NA;1;NA
+"3923";"1%-0.05% cream";NA;1;NA
+"3924";"200 mg tab";NA;1;NA
+"3925";"50 mcg/actuation nasal spray";NA;1;NA
+"3926";"vial, 300mg/10ml";NA;1;NA
+"3927";"via g tube";NA;1;NA
+"3928";"108 (90 base) mcg/act aero soln inhaler";NA;1;NA
+"3929";"315-6.25 mg-mcg tablet";NA;1;NA
+"3930";"25 mcg (1000 unit) tablet";NA;1;NA
+"3931";"100 mcg tab";NA;1;NA
+"3932";"1 % suspension ophthalmic suspension";NA;1;NA
+"3933";"800-160 mg per tablet";NA;1;NA
+"3934";"extended release/osmotic release tablet";NA;1;NA
+"3935";"double strength tablet";NA;1;NA
+"3936";"solutin 5 mg / 5 ml";NA;1;NA
+"3937";"continuous micropump injection";NA;1;NA
+"3938";"2 flasks";NA;1;NA
+"3939";"25-50 mg";NA;1;NA
+"3940";"aerosol actuation inhaler.";NA;1;NA
+"3941";"solution for nebulisation";NA;1;NA
+"3942";"137 mcg nasal spray aerosol";NA;1;NA
+"3943";"2-pak 0.3 mg/ 0.3 ml injection auto-injector";NA;1;NA
+"3944";"220 mcg/ actuation aerosol inhaler";NA;1;NA
+"3945";"actuation breath activated powder";NA;1;NA
+"3946";"50 mcg/ actuation nasal spray, suspension";NA;1;NA
+"3947";"125 mcg (5000 unit) tablet";NA;1;NA
+"3948";"neb solution";NA;1;NA
+"3949";"topical emulsion";NA;1;NA
+"3950";"inhalation nebulization";NA;1;NA
+"3951";"nasal suspetion";NA;1;NA
+"3952";"inhaliation";NA;1;NA
+"3953";"0.1% (137 mcg) spray (0.1%)";NA;1;NA
+"3954";"0.3 mg auto-inject mg/0.3ml";NA;1;NA
+"3955";"50 mcg spray mcg/ actuation";NA;1;NA
+"3956";"0.3mg/0.3ml injection";NA;1;NA
+"3957";"200-25 mcg/inh in aepb";NA;1;NA
+"3958";"injector auto-injector";NA;1;NA
+"3959";"actuation nasal spray suspension";NA;1;NA
+"3960";"70 mg tablet";NA;1;NA
+"3961";"108 (90 base) mcg/act aerosol solution";NA;1;NA
+"3962";"50 mcg (2000 ut) capsule";NA;1;NA
+"3963";"auto injector, injection";NA;1;NA
+"3964";"fill";NA;1;NA
+"3965";"solution autoinjector";NA;1;NA
+"3966";"hfa inhaler";NA;1;NA
+"3967";"puffs inhalational";NA;1;NA
+"3968";"gel pil";NA;1;NA
+"3969";"kwik pen insulin";NA;1;NA
+"3970";"solution^";NA;1;NA
+"3971";"2.5 ml inhalation solution";NA;1;NA
+"3972";"150mg/50m";NA;1;NA
+"3973";"soution non oral";NA;1;NA
+"3974";"solution for nebulization (inhalation)";NA;1;NA
+"3975";"tablet extended release 12 hr";NA;1;NA
+"3976";"sustained release scored tablet";NA;1;NA
+"3977";"liquid/ solution";NA;1;NA
+"3978";"extended- release oral suspension";NA;1;NA
+"3979";"chest port infusion";NA;1;NA
+"3980";"intramuscular oil";NA;1;NA
+"3981";"nutropin aq nuspin 10mg/2ml";NA;1;NA
+"3982";"20 mg auto pen";NA;1;NA
+"3983";"5 mg auto pen";NA;1;NA
+"3984";"nutropin aq nuspin 20mg/2ml";NA;1;NA
+"3985";"24 hour capsule";NA;1;NA
+"3986";"inhalation via a diskett";NA;1;NA
+"3987";"gastro - resistant capsules";NA;1;NA
+"3988";"inhaler; unknown";NA;1;NA
+"3989";"pen injections";NA;1;NA
+"3990";"prefilled syringe 150 mg x 2";NA;1;NA
+"3991";"teriparatide pen";NA;1;NA
+"3992";"injection, pen";NA;1;NA
+"3993";"syringe/injection";NA;1;NA
+"3994";"pen for injection";NA;1;NA
+"3995";"injection per day";NA;1;NA
+"3996";"powders";NA;1;NA
+"3997";"creams";NA;1;NA
+"3998";"iv bag";NA;1;NA
+"3999";"drawn up";NA;1;NA
+"4000";"solution subctaneous";NA;1;NA
+"4001";"capsule, soft modified-release";NA;1;NA
+"4002";"respiratory solution";NA;1;NA
+"4003";"0109";NA;1;NA
+"4004";"pre-filled syringe/pfs";NA;1;NA
+"4005";"disolvable tablet";NA;1;NA
+"4006";"300 mg single use vial";NA;1;NA
+"4007";"pdf-13049000";NA;1;NA
+"4008";"pre-loaded syringe";NA;1;NA
+"4009";"transdermal system/patch";NA;1;NA
+"4010";"solition";NA;1;NA
+"4011";"ointmen";NA;1;NA
+"4012";"o";NA;1;NA
+"4013";"mini soft gel";NA;1;NA
+"4014";"concentrate for solution for intravesical use";NA;1;NA
+"4015";"a";NA;1;NA
+"4016";"0244";NA;1;NA
+"4017";"huge tablet";NA;1;NA
+"4018";"sol. for injection";NA;1;NA
+"4019";"mouth";NA;1;NA
+"4020";"iinjection";NA;1;NA
+"4021";"17 mcg/puff inhaler";NA;1;NA
+"4022";"2.5-0.5 mg/3 ml";NA;1;NA
+"4023";"dermal spray";NA;1;NA
+"4024";"suspension nebulizer";NA;1;NA
+"4025";"tablet, extended-release";NA;1;NA
+"4026";"auto injection pen";NA;1;NA
+"4027";"capsule delayed";NA;1;NA
+"4028";"pill form";NA;1;NA
+"4029";"sr (slow-release) tablet";NA;1;NA
+"4030";"vial solution";NA;1;NA
+"4031";"solution for local and topical application";NA;1;NA
+"4032";"suspension intrarticular";NA;1;NA
+"4033";"stomach injection";NA;1;NA
+"4034";"slow iv drip";NA;1;NA
+"4035";"push in a syringe";NA;1;NA
+"4036";"20mg gastro-resistant capsules";NA;1;NA
+"4037";"infusjon";NA;1;NA
+"4038";"gel extended-release microbeads";NA;1;NA
+"4039";"0.3mg/30 mcg (ocp)";NA;1;NA
+"4040";"comprimido de libertacao prolongada";NA;1;NA
+"4041";"100mg capsules";NA;1;NA
+"4042";"foaming cream cleanser";NA;1;NA
+"4043";"150 mg prefilled syringe";NA;1;NA
+"4044";"modified release granules";NA;1;NA
+"4045";"single dose pre-filled syringe";NA;1;NA
+"4046";"medicinal gas, cryogenic";NA;1;NA
+"4047";"granules for suspension for injection";NA;1;NA
+"4048";"solution for intramuscular use";NA;1;NA
+"4049";"inhalation via cpap";NA;1;NA
+"4050";"orodispersible films";NA;1;NA
+"4051";"oral extended release";NA;1;NA
+"4052";"solution injectable/pour perfusion";NA;1;NA
+"4053";"tablets - extended / sustained release";NA;1;NA
+"4054";"skin patch";NA;1;NA
+"4055";"powder for solution to be diluted for infusion";NA;1;NA
+"4056";"lyophilized dosage form/30mg/vial";NA;1;NA
+"4057";"solution intravesnous";NA;1;NA
+"4058";"immediate-release capsules";NA;1;NA
+"4059";"hfa metered dose inhaler";NA;1;NA
+"4060";"extended release tableto";NA;1;NA
+"4061";"vial, infusion";NA;1;NA
+"4062";"solution block/infiltra block/infiltration";NA;1;NA
+"4063";"oral cream";NA;1;NA
+"4064";"solution for injectable";NA;1;NA
+"4065";"long acting injection";NA;1;NA
+"4066";"powder for drinkable solution in a sachet";NA;1;NA
+"4067";"sustained-release implant";NA;1;NA
+"4068";"fc tablets";NA;1;NA
+"4069";"(gas for inhalation)";NA;1;NA
+"4070";"self-injectable";NA;1;NA
+"4071";"0146";NA;1;NA
+"4072";"gastrostomy tube";NA;1;NA
+"4073";"quick dissolve tablet";NA;1;NA
+"4074";"capsule delayed release,capsule delayed release";NA;1;NA
+"4075";"concentrate and solvent for suspension for injection";NA;1;NA
+"4076";"cream or gel";NA;1;NA
+"4077";"tablet contr rel";NA;1;NA
+"4078";"soft gel caps";NA;1;NA
+"4079";"solution.";NA;1;NA
+"4080";"500 mg";NA;1;NA
+"4081";"convenience kit";NA;1;NA
+"4082";"ivp";NA;1;NA
+"4083";"solution of injection in pre-filled pen";NA;1;NA
+"4084";"er (extended release)";NA;1;NA
+"4085";"oral syrup";NA;1;NA
+"4086";"dispersible tablets sugar free";NA;1;NA
+"4087";"release tablet";NA;1;NA
+"4088";"solution to be diluted for infusion";NA;1;NA
+"4089";"extended release (er) tablet";NA;1;NA
+"4090";"single vial dose";NA;1;NA
+"4091";"scored modified release tablet";NA;1;NA
+"4092";"opthalmic emulsion";NA;1;NA
+"4093";"solution soaked pad";NA;1;NA
+"4094";"0356";NA;1;NA
+"4095";"solutuon";NA;1;NA
+"4096";"prefixed injection";NA;1;NA
+"4097";"epipen";NA;1;NA
+"4098";"omni pod wearable insulin pump";NA;1;NA
+"4099";"vial and syringe";NA;1;NA
+"4100";"multi dose pen";NA;1;NA
+"4101";"auto injection";NA;1;NA
+"4102";"suspension buvable en sachet";NA;1;NA
+"4103";"eye drops, solution, single-dose container";NA;1;NA
+"4104";"gel cleanser";NA;1;NA
+"4105";"pdf-10217000 ()";NA;1;NA
+"4106";"920 mg single-use vial";NA;1;NA
+"4107";"liquid capsule";NA;1;NA
+"4108";"injection in pre-filled syringe";NA;1;NA
+"4109";"24 hr tablet";NA;1;NA
+"4110";"inhaler device";NA;1;NA
+"4111";"capsule enteric coated";NA;1;NA
+"4112";"intrauterine capsule";NA;1;NA
+"4113";"solution; solution";NA;1;NA
+"4114";"buccal film strip";NA;1;NA
+"4115";"fluidized powder";NA;1;NA
+"4116";"pdf-13168000";NA;1;NA
+"4117";"solutrion";NA;1;NA
+"4118";"singe dose vial";NA;1;NA
+"4119";"autoinjector for injection";NA;1;NA
+"4120";"024 ()";NA;1;NA
+"4121";"four-scored tablet";NA;1;NA
+"4122";"odt tablet";NA;1;NA
+"4123";"fast infusion";NA;1;NA
+"4124";"extended release capsule sustained action (sa)";NA;1;NA
+"4125";"granule packet delayed relase";NA;1;NA
+"4126";"gel (gram)";NA;1;NA
+"4127";"capsule er (extended release)";NA;1;NA
+"4128";"pills half full";NA;1;NA
+"4129";"inejction";NA;1;NA
+"4130";"not";NA;1;NA
+"4131";"solution for injection in pre- filled injector";NA;1;NA
+"4132";"0007";NA;1;NA
+"4133";"roll on";NA;1;NA
+"4134";"gastro enteral suspension";NA;1;NA
+"4135";"liqui-gel";NA;1;NA
+"4136";"single-dose prefilled cartridge";NA;1;NA
+"4137";"pds implant";NA;1;NA
+"4138";"solution for injection for intramuscular use";NA;1;NA
+"4139";"metered-dose aerosol";NA;1;NA
+"4140";"modified- release tablet";NA;1;NA
+"4141";"extended release 24 hour tablet";NA;1;NA
+"4142";"formulation solution";NA;1;NA
+"4143";"sustain released tablet";NA;1;NA
+"4144";"soft chews";NA;1;NA
+"4145";"pdf-10546500";NA;1;NA
+"4146";"pod continuous infusion pump";NA;1;NA
+"4147";"174 ()";NA;1;NA
+"4148";"tablet, dispersible";NA;1;NA
+"4149";"en perfusion";NA;1;NA
+"4150";"solution for injection in pre-filled syringe with";NA;1;NA
+"4151";"powder for solution intravenous drip";NA;1;NA
+"4152";"solu??o injet?vel ou para perfus?o";NA;1;NA
+"4153";"bd pen";NA;1;NA
+"4154";"tablet enteric coated (ec)";NA;1;NA
+"4155";"inhaler, dry powder";NA;1;NA
+"4156";"100 mg tab";NA;1;NA
+"4157";"81 mg tab";NA;1;NA
+"4158";"tabs";NA;1;NA
+"4159";"25 mg tab";NA;1;NA
+"4160";"500 mg tab";NA;1;NA
+"4161";"500/200 d-3 tab";NA;1;NA
+"4162";"1 mg caps";NA;1;NA
+"4163";"perll";NA;1;NA
+"4164";"aerosol inhalation";NA;1;NA
+"4165";"liquid for nebulizer";NA;1;NA
+"4166";"solution for dilution for perfusion";NA;1;NA
+"4167";"capsulee";NA;1;NA
+"4168";"liquigel";NA;1;NA
+"4169";"injectable suspension in prefilled syringe";NA;1;NA
+"4170";"injection, suspension, extended release";NA;1;NA
+"4171";"jnj 78436735";NA;1;NA
+"4172";"small pill";NA;1;NA
+"4173";"pill or liquid";NA;1;NA
+"4174";"powder for suspension buvable";NA;1;NA
+"4175";"intraspinal";NA;1;NA
+"4176";"comprim? pellicul?";NA;1;NA
+"4177";"g?lule";NA;1;NA
+"4178";"prefilled syringed";NA;1;NA
+"4179";"powder for oral solution in single-dose sachet";NA;1;NA
+"4180";"infusion injection";NA;1;NA
+"4181";"lyophilized powder for suspension for injection";NA;1;NA
+"4182";"tablet rapdis";NA;1;NA
+"4183";"nasal renise";NA;1;NA
+"4184";"solution for reconstituation";NA;1;NA
+"4185";"extended release gastric";NA;1;NA
+"4186";"adhesive patch";NA;1;NA
+"4187";"drops gel";NA;1;NA
+"4188";"pellet (ea)";NA;1;NA
+"4189";"vaginal liquid";NA;1;NA
+"4190";"prefilled syringe (pfs)";NA;1;NA
+"4191";"neoral tablet";NA;1;NA
+"4192";"concentrate for injection and infusion solution";NA;1;NA
+"4193";"eye drops, solution (solution ophthalmic)";NA;1;NA
+"4194";"capusle";NA;1;NA
+"4195";"suspension and gel for gel";NA;1;NA
+"4196";"powder for dispersion for perfusion 1 vial";NA;1;NA
+"4197";"intestinal infusion";NA;1;NA
+"4198";"?ointment";NA;1;NA
+"4199";"solution for injection/pre-filled pen";NA;1;NA
+"4200";"vail";NA;1;NA
+"4201";"infusion/pump";NA;1;NA
+"4202";"suspension/drops";NA;1;NA
+"4203";"tablet (immediate release)";NA;1;NA
+"4204";"pre-filled autoinjector";NA;1;NA
+"4205";"solution for injection/infusion in pre-filled syringe";NA;1;NA
+"4206";"preparation for oral use (nos)";NA;1;NA
+"4207";"suspension and effervescent granules for oral suspension";NA;1;NA
+"4208";"solution block/infiltration";NA;1;NA
+"4209";"nasal injection";NA;1;NA
+"4210";"coated-tablet";NA;1;NA
+"4211";"concentrate for solution for haemodialysis";NA;1;NA
+"4212";"intra-articular";NA;1;NA
+"4213";"compounded capsule";NA;1;NA
+"4214";"282 ()";NA;1;NA
+"4215";"controlled release (cr)";NA;1;NA
+"4216";"delayed release enteric coated capsule";NA;1;NA
+"4217";"liquid/solution";NA;1;NA
+"4218";"tablet-delayed release";NA;1;NA
+"4219";"effervescent?tablet";NA;1;NA
+"4220";"chewable?tablet";NA;1;NA
+"4221";"extended release, pill";NA;1;NA
+"4222";"high flow double nasal catheter";NA;1;NA
+"4223";"fluid infusion";NA;1;NA
+"4224";"en-gastro-resistant tablet";NA;1;NA
+"4225";"oral powder sachet";NA;1;NA
+"4226";"capsules or tablets";NA;1;NA
+"4227";"tablet extended- release";NA;1;NA
+"4228";"injection pen nu-spin";NA;1;NA
+"4229";"aerosol solution inhaler";NA;1;NA
+"4230";"mucilage";NA;1;NA
+"4231";"ring (slow-release)";NA;1;NA
+"4232";"enteric- coated tablet";NA;1;NA
+"4233";"liquid syringe";NA;1;NA
+"4234";"liquid capsules";NA;1;NA
+"4235";"dose pump sublingual spray";NA;1;NA
+"4236";"eye drops, single-dose";NA;1;NA
+"4237";"inhaled solution";NA;1;NA
+"4238";"bdf-0055";NA;1;NA
+"4239";"(faricimab)";NA;1;NA
+"4240";"haler";NA;1;NA
+"4241";"powder for aerosol";NA;1;NA
+"4242";"intravenous push";NA;1;NA
+"4243";"freeze-dried powder";NA;1;NA
+"4244";"rapid";NA;1;NA
+"4245";"extended-release pill";NA;1;NA
+"4246";"injection site";NA;1;NA
+"4247";"120mg prefilled syringe";NA;1;NA
+"4248";"ophthalmic solution/ drops";NA;1;NA
+"4249";"auto-injection";NA;1;NA
+"4251";"intraduodenal";NA;1;NA
+"4252";"gels and sols, emulsion gels";NA;1;NA
+"4253";"solution for dental cement";NA;1;NA
+"4254";"ultra tablets";NA;1;NA
+"4255";"powder and tablet for oral solution";NA;1;NA
+"4256";"pdf-11206000";NA;1;NA
+"4257";"external shampoo";NA;1;NA
+"4258";"bdf-0086";NA;1;NA
+"4259";"135 ()";NA;1;NA
+"4260";"dissolvable tab";NA;1;NA
+"4261";"pressurized inhalation suspension";NA;1;NA
+"4262";"powder and solvent for prolonged-release suspension for injection";NA;1;NA
+"4263";"prfld syr 2^s";NA;1;NA
+"4264";"pen injctr";NA;1;NA
+"4265";"eyelid cleansing wipes";NA;1;NA
+"4266";"8009";NA;1;NA
+"4267";"8005";NA;1;NA
+"4268";"0.2% ophthalmic solution";NA;1;NA
+"4269";"0.005% ophthalmic solution";NA;1;NA
+"4270";"8.8 mg/5 ml syrup";NA;1;NA
+"4271";"10-50-100mg tablet starter pack";NA;1;NA
+"4272";"lyophilized formulation injection injection";NA;1;NA
+"4273";"plug the anus";NA;1;NA
+"4274";"immediate-release; unknown";NA;1;NA
+"4275";"eye drops, 1 milligram per millilitre";NA;1;NA
+"4276";"applicator cream";NA;1;NA
+"4277";"concentrate and solvent for concentrate for oral spray, susp";NA;1;NA
+"4278";"wax";NA;1;NA
+"4279";"powder and solvent for suspension for injection in pre-fille";"suspension for injection";71;"new"
+"4280";"powder and solvent for solution for injection/infusion";"solution for infusion";14;"new"
+"4281";"endotracheopulmonary instillation, powder and solvent for so";"solution";13;"new"
+"4282";"bimekizumab solution for injection in pre-filled pen";"solution for injection";10;"new"
+"4283";"certolizumab pegol solution for injection in pre-filled pen";"solution for injection";9;"new"
+"4284";"58";NA;6;"new"
+"4285";"biologic intravitreal implant";"ophthalmic insert";5;"new"
+"4286";"powder for concentrate for solution for perfusion";"solution for infusion";4;"new"
+"4287";"endotracheopulmonary instillation, powder for solution";"solution";4;"new"
+"4288";"vial (drug product - liquid)";"vial";4;"new"
+"4289";"5105";NA;4;"new"
+"4290";"certolizumab pegol solution for injection in pre-filled syri";"solution for injection";3;"new"
+"4291";"zilucoplan solution for injection in pre-filled syringe";"solution for injection";3;"new"
+"4292";"injection (single-dose autoinjector system)";"solution for injection";3;"new"
+"4293";"col?rio, solu??o";"eye drops";3;"new"
+"4294";"inhalant powder, metered dose";"inhalation powder";3;"new"
+"4295";"delayed realase tablet";"tablet-DR";3;"new"
+"4296";"prefilled syringe inj";"solution for injection";2;"new"
+"4297";"soluiton for injection";"solution for injection";2;"new"
+"4298";"prefilled syringe and pouch-single dose injection";"solution for injection";2;"new"
+"4299";"solution and suspension for suspension for injection in pre-";"suspension for injection";2;"new"
+"4300";"extended-release injectable suspension";"suspension for injection";2;"new"
+"4301";"powder for prolonged-release suspension for injection";"suspension for injection";2;"new"
+"4302";"powder and solvent for solution for injection or infusion";"solution for infusion";2;"new"
+"4303";"injectable solution or solution for infusion";"solution for infusion";2;"new"
+"4304";"powder for concentrate solution of infusion";"solution for infusion";2;"new"
+"4305";"injectable infusion";"solution for infusion";2;"new"
+"4306";"2 mg vial";"vial";2;"new"
+"4307";"eye drops, 0.1 %";"eye drops";2;"new"
+"4308";"liquid drops";"drops";2;"new"
+"4309";"pressurised inhalation solution";"inhalation solution";2;"new"
+"4310";"aerosole";"aerosol";2;"new"
+"4311";"lm coated tablets";"coated tablet";2;"new"
+"4312";"wipes";"impregnated pad";2;"new"
+"4313";"shampoo/conditioner";"shampoo";2;"new"
+"4314";"016 ()";NA;2;"new"
+"4315";"134";NA;2;"new"
+"4316";"unknown (nos)";NA;2;"new"
+"4317";"pump/infusion";NA;2;"new"
+"4318";"pre-filled syringe injection";"solution for injection";1;"new"
+"4319";"prefilled syrenge";"solution for injection";1;"new"
+"4320";"liquid for injection";"solution for injection";1;"new"
+"4321";"solution for injectioni";"solution for injection";1;"new"
+"4322";"injection (prefilled syringe)";"solution for injection";1;"new"
+"4323";"solution for njection";"solution for injection";1;"new"
+"4324";"4mg/5ml injection";"solution for injection";1;"new"
+"4325";"solution for injection in pre-filled syringe in pre-filled p";"solution for injection";1;"new"
+"4326";"suspensionitra articular";"suspension for injection";1;"new"
+"4327";"injection, powder, lyophilized, for suspension";"suspension for injection";1;"new"
+"4328";"infusion ampoules, vials/bottles";"solution for infusion";1;"new"
+"4329";"iv piggy back";"solution for infusion";1;"new"
+"4330";"infusion vial";"solution for infusion";1;"new"
+"4331";"infusion solution in a cartridge";"solution for infusion";1;"new"
+"4332";"iv drip";"solution for infusion";1;"new"
+"4333";"solution for infusion in vial";"solution for infusion";1;"new"
+"4334";"concentrate for solution for infusion^";"solution for infusion";1;"new"
+"4335";"infusion powder";"powder for infusion";1;"new"
+"4336";"powder for infusion intravenous";"powder for infusion";1;"new"
+"4337";"cell infusion";"suspension for infusion";1;"new"
+"4338";"single use vials";"vial";1;"new"
+"4339";"500mg x 2 vials";"vial";1;"new"
+"4340";"powder and solvent for instillation solution for intraocular";"ophtalmic";1;"new"
+"4341";"eye drops (pft)";"eye drops";1;"new"
+"4342";"eye?drops";"eye drops";1;"new"
+"4343";"drop solution";"drops";1;"new"
+"4344";"atomizing solution";"inhalation solution";1;"new"
+"4345";"inhal solution";"inhalation solution";1;"new"
+"4346";"pressurised aerosol";"aerosol";1;"new"
+"4347";"actuation spray";"spray";1;"new"
+"4348";"ir tablet";"tablet";1;"new"
+"4349";"tablet blister pack";"tablet";1;"new"
+"4350";"rapid release tablets";"tablet";1;"new"
+"4351";"filmcoated tablet";"coated tablet";1;"new"
+"4352";"sugar-coated tablets";"coated tablet";1;"new"
+"4353";"delayed-release";"DR";1;"new"
+"4354";"film-coated prolonged-release tablet";"tablet-XR";1;"new"
+"4355";"prolonged-released tablet";"tablet-XR";1;"new"
+"4356";"controlled release and modified release tablet";"tablet-MR";1;"new"
+"4357";"gastro-resistant, prolonged-release tablet";"tablet-MR";1;"new"
+"4358";"c?psula de liberta??o prolongada";"capsule-XR";1;"new"
+"4359";"soft gastro-resistant capsule";"capsule-gastroresistant";1;"new"
+"4360";"hard gelatin capsules";"gel capsule";1;"new"
+"4361";"tablet/capsules";"per os";1;"new"
+"4362";"big, round and colored white";"pills";1;"new"
+"4363";"powder for prolonged-release oral suspension";"oral suspension";1;"new"
+"4364";"effervescent oral solution/suspension";"oral solution";1;"new"
+"4365";"soluble pellicles";"film";1;"new"
+"4366";"sl film";"film";1;"new"
+"4367";"transdermal patches";"transdermal patch";1;"new"
+"4368";"medicated patch";"patch";1;"new"
+"4369";"cutaneous lotion";"lotion";1;"new"
+"4370";"solution for skin application";"cutaneous solution";1;"new"
+"4371";"topically";"topical";1;"new"
+"4372";"liquid dental";"dental liquid";1;"new"
+"4373";"intra uterine device";"intrauterine device";1;"new"
+"4374";"concentrate for intravesical solution";"solution for intravesical use";1;"new"
+"4375";"40";NA;1;"new"
+"4376";"300mg/2ml";NA;1;"new"
+"4377";"not specifid";NA;1;"new"
+"4378";"total: 2 cycles";NA;1;"new"
+"4379";"various otc";NA;1;"new"
+"4380";"applicatorful";NA;1;"new"
+"4381";"b-vec";NA;1;"new"
+"4382";"quick release";NA;1;"new"
+"4383";"modified release (m/r)";NA;1;"new"
+"4384";"long-acting repeatable";NA;1;"new"
+"4385";"shot version";NA;1;"new"
+"4386";"pen-injector";NA;1;"new"
+"4387";"utoinjector";NA;1;"new"
+"4388";"auotinjector";NA;1;"new"
+"4389";"pre-filled auto injector";NA;1;"new"
+"4390";"7.5 mg/0.5ml auto-injector";NA;1;"new"
+"4391";"proclick";NA;1;"new"
+"4392";"proclick injection";NA;1;"new"
+"4393";"syringe and vial";NA;1;"new"
+"4394";"lubricant";NA;1;"new"
+"4395";"gel pack";NA;1;"new"
+"4396";"film-coated tablet and gastro-resistant granules in sachet";NA;1;"new"
