@@ -231,7 +231,24 @@ if (nrow(bad_quarters) > 0L) {
   )
 }
 
+# Staged files must have their raw files: later steps process every staged quarter
+staged <- list_quarter_files(STAGE_ROOT, allow_empty = TRUE)
+no_raw <- staged[!recognized, on = c("table_name", "quarter")]
+if (nrow(no_raw)) {
+  fail(paste("data_stage has quarter(s) without raw files in %s: %s. Put the raw files",
+             "back, delete these staged files, or skip 02 with --from 03."),
+       ASCII_ROOT, paste(sort(unique(no_raw$quarter)), collapse = ", "))
+}
+
 manifest <- load_manifest(MANIFEST_CSV, INGEST_MANIFEST_SPEC)
+
+# Forget quarters that were removed on purpose, both raw and staged
+removed <- manifest[!recognized, on = c("table_name", "quarter")]
+if (nrow(removed)) {
+  message("No longer in the data folder, removed from the manifest: ",
+          paste(sort(unique(removed$quarter)), collapse = ", "))
+  manifest <- manifest[!removed, on = c("table_name", "quarter")]
+}
 
 tables_to_build <- intersect(names(TABLE_SPECS), unique(recognized$table_name))
 tables_to_build <- sort(tables_to_build)
