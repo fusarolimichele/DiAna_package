@@ -314,8 +314,22 @@ finalize_demo_global <- function(demo_dt, deleted_caseids, apply_mfr_dedup = TRU
 
 # ------------------------------- membership scans ---------------------------- #
 
-# Report keys with at least one valid drug, and report keys with a trial drug.
-# Uses script settings: INVALID_DRUG_SUBSTANCES.
+# Fill in the missing substances of a DRUG table (by reference): UNTRANSLATED_DRUG
+# when the drug has a name, "unspecified" when it has none. These drugs are kept, so
+# that their reports count in the totals of the analyses.
+label_missing_substances <- function(dt) {
+  dt[, substance := normalize_term(substance)]
+  named <- rep(FALSE, nrow(dt))
+  for (col in intersect(c("drugname", "prod_ai"), names(dt))) {
+    named <- named | !is.na(normalize_text(dt[[col]]))
+  }
+  dt[is.na(substance), substance := fifelse(named[is.na(dt$substance)], UNTRANSLATED_DRUG, "unspecified")]
+  invisible(dt)
+}
+
+# Report keys with at least one valid drug, and report keys with a trial drug. A
+# drug without a substance is valid (see label_missing_substances).
+# Uses script settings: INVALID_DRUGS.
 collect_valid_drug_membership <- function(clean_index, keep_keys) {
   files <- get_table_files(clean_index, "DRUG")
   if (nrow(files) == 0L) {
@@ -344,12 +358,6 @@ collect_valid_drug_membership <- function(clean_index, keep_keys) {
     dt <- dt[, ..needed]
     
     dt[, primaryid := normalize_text(primaryid)]
-    if ("substance" %in% names(dt)) {
-      dt[, substance := normalize_term(substance)]
-    } else {
-      dt[, substance := NA_character_]
-    }
-    
     if ("trial" %in% names(dt)) {
       dt[, trial := coerce_logical_flag(trial)]
     } else {
@@ -360,7 +368,7 @@ collect_valid_drug_membership <- function(clean_index, keep_keys) {
     
     valid_keys[[i]] <- unique(
       dt[
-        !is.na(substance) & !substance %chin% INVALID_DRUG_SUBSTANCES,
+        !normalize_term(substance) %chin% INVALID_DRUGS,
         .(primaryid, quarter = qtr_id)
       ]
     )
@@ -428,9 +436,8 @@ collect_valid_reac_membership <- function(clean_index, keep_keys) {
 # ------------------------------- table streaming ----------------------------- #
 
 # Filter a table quarter by quarter to the kept report keys (dropping invalid
-# drugs/reactions) and write it to data_master.
-# Uses script settings: INVALID_DRUG_SUBSTANCES, INVALID_REACTIONS,
-# overwrite_results.
+# drugs/reactions, and labelling untranslated drugs) and write it to data_master.
+# Uses script settings: INVALID_DRUGS, INVALID_REACTIONS, overwrite_results.
 stream_filter_write_primaryid_table <- function(clean_index, tbl_name, keep_keys) {
   files <- get_table_files(clean_index, tbl_name)
   if (nrow(files) == 0L) return(data.table())
@@ -458,8 +465,8 @@ stream_filter_write_primaryid_table <- function(clean_index, tbl_name, keep_keys
     }
     
     if (tbl_name == "DRUG" && "substance" %in% names(dt)) {
-      dt[, substance := normalize_term(substance)]
-      dt <- dt[!is.na(substance) & !substance %chin% INVALID_DRUG_SUBSTANCES]
+      label_missing_substances(dt)
+      dt <- dt[!substance %chin% INVALID_DRUGS]
     }
     
     if (tbl_name == "REAC" && "pt" %in% names(dt)) {

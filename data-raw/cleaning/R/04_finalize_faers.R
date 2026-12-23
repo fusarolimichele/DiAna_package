@@ -20,7 +20,10 @@
 #        - latest caseversion per caseid
 #        - latest row per (mfr_num, mfr_sndr) when both are present
 #   4. Identifies canonical surviving report keys: (primaryid, quarter)
-#   5. Filters out reports with no valid drug or no valid reaction
+#   5. Filters out reports with no valid drug or no valid reaction, i.e. nothing
+#      other than "no medication" or "no adverse event". Untranslated and
+#      "unspecified" drugs are valid; a missing substance is replaced by
+#      "drug translation not found" (or "unspecified" if there is no name)
 #   6. Adds report-level flags:
 #        - premarketing
 #        - literature
@@ -57,8 +60,8 @@ COUNTS_CSV   <- file.path(MASTER_ROOT, "finalize_counts.csv")
 apply_mfr_dedup <- TRUE
 
 # canonical filters carried over from earlier logic
-INVALID_DRUG_SUBSTANCES <- c("no medication", "unspecified")
-INVALID_REACTIONS       <- c("no adverse event")
+INVALID_DRUGS     <- c("no medication")
+INVALID_REACTIONS <- c("no adverse event")
 
 PRIMARYID_TABLES <- c("DRUG", "DRUG_INFO", "REAC", "INDI", "OUTC", "THER", "RPSR")
 
