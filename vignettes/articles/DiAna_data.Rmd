@@ -21,10 +21,12 @@ quarterly update and shared on the Open Science Framework (OSF), where
 `setup_DiAna()` downloads it from. This article summarizes how that data is
 built and what to keep in mind when analyzing it.
 
-The full description of the cleaning, with the code of every step, is in the
-[DiAna documentation](https://github.com/fusarolimichele/DiAna_cleaning/blob/main/DiAna_Documentation.pdf)
-of the [DiAna_cleaning](https://github.com/fusarolimichele/DiAna_cleaning)
-repository. To cite the cleaned data: Fusaroli M, Giunchi V. DiAna:
+The code of every step is in the
+[`data-raw/cleaning`](https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning)
+folder of the DiAna repository. The reasoning behind each choice is described in
+more detail in the
+[documentation](https://github.com/fusarolimichele/DiAna_cleaning/blob/main/DiAna_Documentation.pdf)
+of the earlier version of the cleaning, now archived. To cite the cleaned data: Fusaroli M, Giunchi V. DiAna:
 Repository for FAERS cleaning and analysis. 2023.
 [doi:10.17605/OSF.IO/ZQU89](https://doi.org/10.17605/OSF.IO/ZQU89).
 

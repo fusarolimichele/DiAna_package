@@ -44,7 +44,7 @@ nested \verb{data/<quarter>/<quarter>/} folder.
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{download.file("https://osf.io/download/b2p7k/",
   destfile = here::here("external_sources", "ATC_DiAna.csv"), mode = "wb")
-download.file("https://osf.io/download/n2dgz/",
+download.file("https://osf.io/download/svmdn/",
   destfile = here::here("external_sources", "DiAna_dictionary.csv"), mode = "wb")
 download.file("https://osf.io/download/2tkf3/",
   destfile = here::here("external_sources", "Countries.csv"), mode = "wb")

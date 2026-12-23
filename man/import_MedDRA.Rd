@@ -31,5 +31,5 @@ if (file.exists(file.path(here::here(), "external_sources", "meddra_primary.csv"
 
 }
 \seealso{
-You can find more information and instructions for obtaining MedDRA data at https://github.com/fusarolimichele/DiAna_cleaning.
+The article "Where the DiAna data comes from" explains how to prepare this file from your MedDRA release: \url{https://pvverse.github.io/DiAna/articles/DiAna_data.html#meddra}.
 }
