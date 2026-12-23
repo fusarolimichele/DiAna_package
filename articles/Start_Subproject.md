@@ -215,9 +215,9 @@ use.
 DiAna does not make available the Medical Dictionary for Regulatory
 Activities (MedDRA, a hierarchical dictionary used to code the events),
 which is only upon subscription, but makes available an import_MedDRA
-function. If you have access to MedDRA, you can follow the instructions
-on the DiAna GitHub repository to create the MedDRA file for the
-import_MedDRA function.
+function. If you have access to MedDRA, you can follow [these
+instructions](https://pvverse.github.io/DiAna/articles/DiAna_data.html#meddra)
+to create the MedDRA file for the import_MedDRA function.
 
 ``` r
 

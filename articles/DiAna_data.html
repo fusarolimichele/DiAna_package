@@ -85,11 +85,12 @@ every quarterly update and shared on the Open Science Framework (OSF),
 where <code><a href="../reference/setup_DiAna.html">setup_DiAna()</a></code> downloads it from. This article
 summarizes how that data is built and what to keep in mind when
 analyzing it.</p>
-<p>The full description of the cleaning, with the code of every step, is
-in the <a href="https://github.com/fusarolimichele/DiAna_cleaning/blob/main/DiAna_Documentation.pdf" class="external-link">DiAna
-documentation</a> of the <a href="https://github.com/fusarolimichele/DiAna_cleaning" class="external-link">DiAna_cleaning</a>
-repository. To cite the cleaned data: Fusaroli M, Giunchi V. DiAna:
-Repository for FAERS cleaning and analysis. 2023. <a href="https://doi.org/10.17605/OSF.IO/ZQU89" class="external-link">doi:10.17605/OSF.IO/ZQU89</a>.</p>
+<p>The code of every step is in the <a href="https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning" class="external-link"><code>data-raw/cleaning</code></a>
+folder of the DiAna repository. The reasoning behind each choice is
+described in more detail in the <a href="https://github.com/fusarolimichele/DiAna_cleaning/blob/main/DiAna_Documentation.pdf" class="external-link">documentation</a>
+of the earlier version of the cleaning, now archived. To cite the
+cleaned data: Fusaroli M, Giunchi V. DiAna: Repository for FAERS
+cleaning and analysis. 2023. <a href="https://doi.org/10.17605/OSF.IO/ZQU89" class="external-link">doi:10.17605/OSF.IO/ZQU89</a>.</p>
 <div class="section level2">
 <h2 id="the-cleaning-in-brief">The cleaning in brief<a class="anchor" aria-label="anchor" href="#the-cleaning-in-brief"></a>
 </h2>
@@ -373,24 +374,42 @@ the MedDRA hierarchy (HLT, HLGT, SOC) cannot be distributed with DiAna:
 it requires a subscription, free for academics, from <a href="https://www.meddra.org/" class="external-link">MedDRA</a>. To analyze at levels above
 the PT:</p>
 <ol style="list-style-type: decimal">
-<li>Download the English MedDRA release and unzip it with the password
-from the MedDRA self-service application.</li>
-<li>Build <code>meddra_primary.csv</code>: one row per PT with its
-primary SOC, and the columns <code>def</code>, <code>soc</code>,
-<code>hlgt</code>, <code>hlt</code> and <code>pt</code>, in lowercase
-and separated by <code>;</code>. The code is in the section
-“Standardization &gt; MedDRA” of the <a href="https://github.com/fusarolimichele/DiAna_cleaning/blob/main/DiAna_Documentation.pdf" class="external-link">DiAna
-documentation</a>.</li>
-<li>Save it in the <code>external_sources</code> folder of your DiAna
-project, and load it with <code><a href="../reference/import_MedDRA.html">import_MedDRA()</a></code>.</li>
-</ol>
+<li><p>Download the English MedDRA release and unzip it with the
+password from the MedDRA self-service application.</p></li>
+<li>
+<p>Build <code>meddra.csv</code> with the script used for the DiAna
+cleaning. From your DiAna project, run the following, with the path of
+the <code>MedAscii</code> folder of your release:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">script</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"meddra_from_msso.R"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span><span class="st">"https://raw.githubusercontent.com/PVverse/DiAna/main/data-raw/cleaning/MedDRA_setup/meddra_from_msso.R"</span>, <span class="va">script</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/system2.html" class="external-link">system2</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html" class="external-link">R.home</a></span><span class="op">(</span><span class="st">"bin"</span><span class="op">)</span>, <span class="st">"Rscript"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/shQuote.html" class="external-link">shQuote</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">script</span>, <span class="st">"path/to/MedAscii"</span>, <span class="st">"external_sources/meddra.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</li>
+<li><p>Load it with <code><a href="../reference/import_MedDRA.html">import_MedDRA()</a></code>. MedDRA is licensed: do
+not share this file.</p></li>
+</ol>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">MedDRA</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_MedDRA.html">import_MedDRA</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/disproportionality_analysis.html">disproportionality_analysis</a></span><span class="op">(</span></span>
 <span>  drug_selected <span class="op">=</span> <span class="st">"paracetamol"</span>,</span>
 <span>  reac_selected <span class="op">=</span> <span class="st">"hepatobiliary disorders"</span>,</span>
 <span>  meddra_level <span class="op">=</span> <span class="st">"soc"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p>A PT can belong to several SOCs, one of which is its primary SOC. By
+default, <code><a href="../reference/import_MedDRA.html">import_MedDRA()</a></code> keeps only the primary one, so
+that each event counts once. To find every PT related to a SOC,
+including those for which it is secondary, use all of them:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">all_paths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/environment.html" class="external-link">new.env</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/import_MedDRA.html">import_MedDRA</a></span><span class="op">(</span>primary <span class="op">=</span> <span class="cn">FALSE</span>, env <span class="op">=</span> <span class="va">all_paths</span><span class="op">)</span></span>
+<span><span class="va">pregnancy_pts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">all_paths</span><span class="op">$</span><span class="va">MedDRA</span><span class="op">[</span><span class="va">soc</span> <span class="op">==</span> <span class="st">"pregnancy, puerperium and perinatal conditions"</span><span class="op">]</span><span class="op">$</span><span class="va">pt</span><span class="op">)</span></span></code></pre></div>
+<p>Here it is loaded in a separate environment, so that it does not
+replace the <code>MedDRA</code> used by the analyses. If you already
+have a <code>meddra_primary.csv</code> made for an earlier version of
+DiAna, <code><a href="../reference/import_MedDRA.html">import_MedDRA()</a></code> still reads it.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

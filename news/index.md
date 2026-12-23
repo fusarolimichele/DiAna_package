@@ -55,6 +55,12 @@ First release on CRAN.
   From the console or a script nothing changes. Inside your own
   functions, the table is now created in the function: pass it on
   explicitly (e.g. `temp_drug = Drug`).
+- [`import_MedDRA()`](https://pvverse.github.io/DiAna/reference/import_MedDRA.md)
+  now reads `external_sources/meddra.csv`, which has every SOC of each
+  PT and marks the primary one. By default it keeps only the primary
+  SOCs, as before; the new `primary = FALSE` returns all of them. The
+  column `def` (short SOC name) is no longer returned from this file. An
+  existing `meddra_primary.csv` still works.
 - ggplot2 is no longer attached by
   [`library(DiAna)`](https://pvverse.github.io/DiAna/). Call
   [`library(ggplot2)`](https://ggplot2.tidyverse.org) to customize

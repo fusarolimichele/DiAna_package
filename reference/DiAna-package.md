@@ -25,8 +25,6 @@ Useful links:
 
 - <https://github.com/PVverse/DiAna>
 
-- <https://github.com/fusarolimichele/DiAna_cleaning>
-
 - <https://osf.io/zqu89/>
 
 - Report bugs at <https://github.com/PVverse/DiAna/issues>
