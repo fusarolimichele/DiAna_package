@@ -184,12 +184,20 @@ requires a subscription, free for academics, from
 
 1. Download the English MedDRA release and unzip it with the password from
    the MedDRA self-service application.
-2. Build `meddra_primary.csv`: one row per PT with its primary SOC, and the
-   columns `def`, `soc`, `hlgt`, `hlt` and `pt`, in lowercase and separated
-   by `;`. The code is in the section "Standardization > MedDRA" of the
-   [DiAna documentation](https://github.com/fusarolimichele/DiAna_cleaning/blob/main/DiAna_Documentation.pdf).
-3. Save it in the `external_sources` folder of your DiAna project, and load
-   it with `import_MedDRA()`.
+2. Build `meddra.csv` with the script used for the DiAna cleaning. From your
+   DiAna project, run the following, with the path of the `MedAscii` folder of
+   your release:
+
+   ```{r meddra-build}
+   script <- file.path(tempdir(), "meddra_from_msso.R")
+   download.file("https://raw.githubusercontent.com/PVverse/DiAna/main/data-raw/cleaning/MedDRA_setup/meddra_from_msso.R", script)
+   system2(
+     file.path(R.home("bin"), "Rscript"),
+     shQuote(c(script, "path/to/MedAscii", "external_sources/meddra.csv"))
+   )
+   ```
+
+3. Load it with `import_MedDRA()`. MedDRA is licensed: do not share this file.
 
 ```{r meddra}
 MedDRA <- import_MedDRA()
@@ -199,3 +207,18 @@ disproportionality_analysis(
   meddra_level = "soc"
 )
 ```
+
+A PT can belong to several SOCs, one of which is its primary SOC. By default,
+`import_MedDRA()` keeps only the primary one, so that each event counts once. To
+find every PT related to a SOC, including those for which it is secondary, use
+all of them:
+
+```{r meddra-all}
+all_paths <- new.env()
+import_MedDRA(primary = FALSE, env = all_paths)
+pregnancy_pts <- unique(all_paths$MedDRA[soc == "pregnancy, puerperium and perinatal conditions"]$pt)
+```
+
+Here it is loaded in a separate environment, so that it does not replace the
+`MedDRA` used by the analyses. If you already have a `meddra_primary.csv` made
+for an earlier version of DiAna, `import_MedDRA()` still reads it.

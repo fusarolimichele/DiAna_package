@@ -5,7 +5,7 @@
 # DIANA_CLEANING_DATA in ~/.Renviron (see README.md).
 
 # Last quarter to download, e.g. 25Q4; null for the latest one published.
-last_quarter: null
+last_quarter: 25Q4
 
 # The FDA does not change published quarters, so 01 and 02 keep those they
 # already have. To download and ingest some again, list them, e.g. [19Q3, 20Q1];

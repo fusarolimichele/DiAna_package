@@ -43,7 +43,11 @@ The cleaned data and the drug dictionaries are published on
    Keep only one release there, or add the path of the `MedAscii` to use at the
    end of the command. If you access MedDRA through OHDSI Athena instead,
    `MedDRA_setup/meddra_from_athena.sql` extracts the same hierarchy; save the
-   result as `external/MedDRA/meddra.csv`.
+   result as `external/MedDRA/meddra.csv`. This file does not mark the primary
+   SOCs, so it works for the cleaning but not for `import_MedDRA()`.
+
+   The same `meddra.csv` serves the DiAna package: copy it to the
+   `external_sources/` folder of your DiAna project for `import_MedDRA()`.
 
 The data folder now looks like this. The scripts create everything else:
 
