@@ -20,6 +20,7 @@
 #
 # Notes:
 #   - This is a flagging step, not a filtering step.
+#   - Untranslated and "unspecified" drugs are not compared.
 #   - This stage is global and memory-heavy by design.
 # ------------------------------------------------------------------------------
 
@@ -84,6 +85,9 @@ Drug[, primaryid := normalize_text(primaryid)]
 Drug[, role_cod := as.character(role_cod)]
 Drug[, substance := as.character(substance)]
 Drug <- Drug[!is.na(primaryid)]
+# Drugs that do not say what was taken are not compared: reports are matched on
+# their other drugs and fields.
+Drug <- Drug[!is.na(substance) & !substance %chin% UNINFORMATIVE_DRUGS]
 
 counts_list[[length(counts_list) + 1L]] <- data.table(
   step = c("demo_loaded", "reac_loaded", "drug_loaded"),

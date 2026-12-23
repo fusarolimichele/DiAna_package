@@ -224,6 +224,13 @@ normalize_dict_term <- function(x) {
   x
 }
 
+# Substance given by 04 to drugs whose name the dictionary does not translate.
+UNTRANSLATED_DRUG <- "drug translation not found"
+
+# Substances that do not say which drug was taken. They are kept in the data, but
+# 05 does not compare them when it looks for duplicates.
+UNINFORMATIVE_DRUGS <- c(UNTRANSLATED_DRUG, "unspecified")
+
 # Unique non-missing values as normalized character.
 safe_unique_char <- function(x) {
   unique(normalize_text(x[!is.na(x)]))
