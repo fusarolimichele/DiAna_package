@@ -47,8 +47,9 @@ suppressPackageStartupMessages({
   library(data.table)
 })
 
-# Run from the root of the DiAna package; all paths are defined in config.R.
-source(file.path("data-raw", "cleaning", "config.R"))
+# Run from the root of the DiAna package. Settings are in config.yaml, paths in
+# R/helpers/config.R.
+source(file.path("data-raw", "cleaning", "R", "helpers", "config.R"))
 source(file.path(HELPERS_DIR, "utils.R"))
 
 args <- commandArgs(trailingOnly = TRUE)
