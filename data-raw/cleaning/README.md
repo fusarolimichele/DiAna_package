@@ -160,6 +160,14 @@ name:
 Rscript data-raw/cleaning/R/07_compare_productions.R 25Q4 26Q1
 ```
 
+To compare two versions of the same quarter, rename the folder of the older one
+before building the new one (e.g. `data_legacy/25Q4_old/`), and name both, the
+older version first:
+
+```
+Rscript data-raw/cleaning/R/07_compare_productions.R 25Q4_old 25Q4
+```
+
 Start from `report.txt` in `comparison_productions/25Q4_vs_26Q1/`:
 
 - **PROBLEM:** fix it before releasing. Examples: a missing quarter, table or

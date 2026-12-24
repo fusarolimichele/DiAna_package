@@ -7,22 +7,30 @@
 
 # -------------------------------- productions -------------------------------- #
 
+# The quarter of a production: 25Q4 for both 25Q4 and 25Q4_old.
+production_quarter <- function(label) substr(label, 1L, 4L)
+
 # The two productions to compare, oldest first. NULLs are filled with the two
-# latest folders of LEGACY_ROOT.
+# latest folders of LEGACY_ROOT, ignoring those with a suffix (e.g. 25Q4_old),
+# which are compared only when named.
 choose_productions <- function(previous, current) {
-  found <- sort(grep("^[0-9]{2}Q[1-4]$", list.dirs(LEGACY_ROOT, full.names = FALSE,
-                                                 recursive = FALSE), value = TRUE))
+  available <- sort(grep("^[0-9]{2}Q[1-4](_.+)?$", list.dirs(LEGACY_ROOT, full.names = FALSE,
+                                                             recursive = FALSE), value = TRUE))
+  found <- available[available == production_quarter(available)]
   if (is.null(current)) current <- if (length(found)) max(found) else NA_character_
   if (is.null(previous)) {
     older <- found[found < current]
     previous <- if (length(older)) max(older) else NA_character_
   }
-  missing <- setdiff(c(previous, current), found)
+  missing <- setdiff(c(previous, current), available)
   if (length(missing)) {
-    fail("Two productions are needed in %s, as folders named like 25Q4. Found: %s.",
-         LEGACY_ROOT, if (length(found)) paste(found, collapse = ", ") else "none")
+    fail("Two productions are needed in %s, as folders named like 25Q4 or 25Q4_old. Found: %s.",
+         LEGACY_ROOT, if (length(available)) paste(available, collapse = ", ") else "none")
   }
-  if (previous >= current) fail("%s is not older than %s.", previous, current)
+  if (previous == current) fail("%s cannot be compared with itself.", previous)
+  if (production_quarter(previous) > production_quarter(current)) {
+    fail("%s is not older than %s.", previous, current)
+  }
   c(previous, current)
 }
 
@@ -180,19 +188,21 @@ compare_quarters <- function(prev, curr, previous, current) {
   for (side in c("previous", "current")) {
     label <- if (side == "previous") previous else current
     have <- q[get(paste0("reports_", side)) > 0L, quarter]
-    gaps <- setdiff(quarter_sequence(min(have), label), have)
+    last <- production_quarter(label)
+    gaps <- setdiff(quarter_sequence(min(have), last), have)
     if (length(gaps)) {
       add_check("PROBLEM", "quarters", sprintf("missing in %s", label), some(gaps, 20L))
     } else {
-      add_check("OK", "quarters", sprintf("%s has every quarter from %s to %s", label, min(have), label))
+      add_check("OK", "quarters", sprintf("%s has every quarter from %s to %s", label, min(have), last))
     }
-    later <- have[have > label]
+    later <- have[have > last]
     if (length(later)) add_check("PROBLEM", "quarters", sprintf("%s contains later quarters", label), some(later))
   }
 
+  previous_quarter <- production_quarter(previous)
   lost <- q[reports_previous > 0L & reports_current == 0L, quarter]
   if (length(lost)) add_check("PROBLEM", "quarters", "in the previous production but not in the current one", some(lost, 20L))
-  late <- q[reports_previous == 0L & quarter <= previous, quarter]
+  late <- q[reports_previous == 0L & quarter <= previous_quarter, quarter]
   if (length(late)) {
     add_check("CHECK", "quarters", "older quarters added", paste0(some(late, 20L), ": the previous production was incomplete"))
   }
@@ -210,8 +220,8 @@ compare_quarters <- function(prev, curr, previous, current) {
   }
   if (!nrow(shrunk) && !nrow(grown)) add_check("OK", "quarters", "older quarters changed as expected")
 
-  added <- q[quarter > previous & reports_current > 0L]
-  reference <- median(tail(q[quarter <= previous & reports_previous > 0L, reports_previous], 4L))
+  added <- q[quarter > previous_quarter & reports_current > 0L]
+  reference <- median(tail(q[quarter <= previous_quarter & reports_previous > 0L, reports_previous], 4L))
   for (i in seq_len(nrow(added))) {
     diff <- 100 * (added$reports_current[i] - reference) / reference
     add_check(if (abs(diff) > max_new_quarter_diff) "CHECK" else "OK", "quarters",
