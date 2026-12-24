@@ -9,6 +9,9 @@
 # Usage:
 #   source() it to compare the two latest productions in data_legacy/, or name
 #   them: Rscript data-raw/cleaning/R/07_compare_productions.R 25Q4 26Q1
+#   Two versions of one quarter can be compared too: add a suffix to the folder
+#   of one of them (e.g. 25Q4_old) and name both, the older version first:
+#   Rscript data-raw/cleaning/R/07_compare_productions.R 25Q4_old 25Q4
 #
 # Inputs:
 #   - data_legacy/<YYQ#>/<TABLE>.parquet or .rds   (both productions, from 06b)
@@ -85,7 +88,7 @@ reports <- load_report_keys(PREV_DIR, CURR_DIR)
 for (side in c("prev", "curr")) {
   label  <- if (side == "prev") previous else current
   latest <- max(reports[[side]]$quarter)
-  if (latest != label) {
+  if (latest != production_quarter(label)) {
     fail("The latest quarter in %s is %s: the folder has the wrong name or the wrong files.",
          file.path(LEGACY_ROOT, label), latest)
   }
