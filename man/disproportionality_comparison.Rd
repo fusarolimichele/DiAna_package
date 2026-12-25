@@ -60,8 +60,7 @@ ratio from Fisher's exact test (\code{\link[stats:fisher.test]{stats::fisher.tes
 confidence interval; the p-value used for the Bonferroni correction comes
 from the same test. Estimates and limits are returned, and
 compared with the thresholds, in full precision; only the labels are rounded,
-to two decimals. A lower limit of 1.004 is thus above the threshold of 1,
-even if its label shows 1.
+to two decimals.
 
 This is not the classic ROR, \code{(a * d) / (b * c)}, with Woolf's
 log-normal confidence interval, used by many studies and tools. The point

@@ -39,16 +39,16 @@ normalize_drugname <- function(x) {
 # column names.
 read_delim_auto <- function(path) {
   if (!file.exists(path)) stop("Missing file: ", path)
-  
+
   dt <- tryCatch(
     fread(path, sep = ";", encoding = "UTF-8", na.strings = "", header = TRUE),
     error = function(e) NULL
   )
-  
+
   if (is.null(dt) || ncol(dt) == 1L) {
     dt <- fread(path, sep = ",", encoding = "UTF-8", na.strings = "", header = TRUE)
   }
-  
+
   setDT(dt)
   setnames(dt, normalize_names(names(dt)))
   dt
@@ -62,14 +62,18 @@ get_quarters <- function(file_index, tbl_name) {
 # Path of the parquet file for a table-quarter in the file index, or NA.
 get_parquet_file <- function(file_index, tbl_name, qtr_id) {
   x <- file_index[table_name == toupper(tbl_name) & quarter == toupper(qtr_id)]$path
-  if (!length(x)) return(NA_character_)
+  if (!length(x)) {
+    return(NA_character_)
+  }
   x[1L]
 }
 
 # Read one table-quarter listed in the file index; NULL if missing.
 read_parquet_table <- function(file_index, tbl_name, qtr_id) {
   path <- get_parquet_file(file_index, tbl_name, qtr_id)
-  if (is.na(path) || !file.exists(path)) return(NULL)
+  if (is.na(path) || !file.exists(path)) {
+    return(NULL)
+  }
   dt <- as.data.table(read_parquet(path))
   setDT(dt)
   dt
@@ -138,18 +142,18 @@ standardize_table <- function(tbl_name, standardize, depends_on = list(),
                               outputs = tbl_name, other_input = NULL) {
   dir_create_safe(STATUS_ROOT)
   manifest <- load_manifest(MANIFEST_CSV, STANDARDIZE_MANIFEST_SPEC)
-  method   <- c(code_hash(standardize), vapply(depends_on, content_hash, ""))
+  method <- c(code_hash(standardize), vapply(depends_on, content_hash, ""))
   quarters <- get_quarters(stage_index, tbl_name)
-  reports  <- list()
-  skipped  <- failed <- character()
+  reports <- list()
+  skipped <- failed <- character()
 
   for (qtr in quarters) {
     inputs <- get_parquet_file(stage_index, tbl_name, qtr)
     if (!is.null(other_input)) inputs <- c(inputs, other_input(qtr))
     if (!all(file.exists(inputs))) next
 
-    made_from   <- c(method, file_sha256(inputs))
-    out_files   <- vapply(outputs, clean_file, "", qtr_id = qtr)
+    made_from <- c(method, file_sha256(inputs))
+    out_files <- vapply(outputs, clean_file, "", qtr_id = qtr)
     status_file <- file.path(STATUS_ROOT, sprintf("%s_%s.rds", tbl_name, qtr))
     status <- if (file.exists(status_file)) tryCatch(readRDS(status_file), error = function(e) NULL)
 
@@ -159,16 +163,17 @@ standardize_table <- function(tbl_name, standardize, depends_on = list(),
 
     if (up_to_date) {
       skipped <- c(skipped, qtr)
-      note    <- NA_character_
+      note <- NA_character_
     } else {
       # Removed first, so that an interrupted quarter is redone
       unlink(status_file)
       res <- tryCatch(standardize(read_parquet_table(stage_index, tbl_name, qtr), qtr),
-                      error = function(e) e)
+        error = function(e) e
+      )
       if (inherits(res, "error")) {
         failed <- c(failed, qtr)
         status <- list(n_rows = NA_integer_)
-        note   <- conditionMessage(res)
+        note <- conditionMessage(res)
       } else {
         for (out in outputs) write_clean_table(res$tables[[out]], out, qtr)
         status <- list(
@@ -197,11 +202,15 @@ standardize_table <- function(tbl_name, standardize, depends_on = list(),
     save_manifest(manifest, MANIFEST_CSV)
   }
 
-  message(sprintf("%s: %d quarter(s) standardized, %d unchanged and skipped", tbl_name,
-                  length(quarters) - length(skipped) - length(failed), length(skipped)))
+  message(sprintf(
+    "%s: %d quarter(s) standardized, %d unchanged and skipped", tbl_name,
+    length(quarters) - length(skipped) - length(failed), length(skipped)
+  ))
   if (length(failed)) {
-    warning(sprintf("%s failed for: %s. See notes in %s.", tbl_name,
-                    paste(failed, collapse = ", "), MANIFEST_CSV), call. = FALSE)
+    warning(sprintf(
+      "%s failed for: %s. See notes in %s.", tbl_name,
+      paste(failed, collapse = ", "), MANIFEST_CSV
+    ), call. = FALSE)
   }
   reports
 }
@@ -209,9 +218,15 @@ standardize_table <- function(tbl_name, standardize, depends_on = list(),
 # Last day of a 'YYQn' quarter as integer YYYYMMDD (e.g. 18Q1 -> 20180331).
 yyq_to_quarter_end <- function(yyq) {
   yy <- substr(yyq, 1, 2)
-  q  <- substr(yyq, 3, 4)
+  q <- substr(yyq, 3, 4)
   yyyy <- paste0("20", yy)
-  mmdd <- switch(q, Q1 = "0331", Q2 = "0630", Q3 = "0930", Q4 = "1231", "1231")
+  mmdd <- switch(q,
+    Q1 = "0331",
+    Q2 = "0630",
+    Q3 = "0930",
+    Q4 = "1231",
+    "1231"
+  )
   as.integer(paste0(yyyy, mmdd))
 }
 
@@ -219,7 +234,9 @@ yyq_to_quarter_end <- function(yyq) {
 infer_global_max_date <- function(file_index) {
   qtrs <- unique(file_index$quarter)
   qtrs <- qtrs[grepl("^[0-9]{2}Q[1-4]$", qtrs)]
-  if (!length(qtrs)) return(20501231L)
+  if (!length(qtrs)) {
+    return(20501231L)
+  }
   yyq_to_quarter_end(sort(qtrs)[length(qtrs)])
 }
 
@@ -228,16 +245,16 @@ infer_global_max_date <- function(file_index) {
 validate_faers_date <- function(x, max_date) {
   x <- normalize_text(x)
   x[!grepl("^[0-9]{4}([0-9]{2}([0-9]{2})?)?$", x) & !is.na(x)] <- NA_character_
-  
+
   n <- nchar(x)
   y4 <- as.integer(substr(x, 1, 4))
-  
+
   bad <- rep(FALSE, length(x))
   bad <- bad | (n == 4 & (y4 < 1985L | y4 > as.integer(substr(as.character(max_date), 1, 4))))
   bad <- bad | (n == 6 & (as.integer(x) < 198500L | as.integer(x) > as.integer(substr(as.character(max_date), 1, 6))))
   bad <- bad | (n == 8 & (as.integer(x) < 19850000L | as.integer(x) > max_date))
   bad <- bad | (!n %in% c(4L, 6L, 8L) & !is.na(x))
-  
+
   x[bad] <- NA_character_
   x
 }
@@ -256,7 +273,9 @@ faers8_to_date <- function(x) {
 # rbind the non-empty report tables; empty data.table if there are none.
 safe_rbind_reports <- function(lst) {
   lst <- Filter(function(x) !is.null(x) && nrow(x) > 0L, lst)
-  if (!length(lst)) return(data.table())
+  if (!length(lst)) {
+    return(data.table())
+  }
   rbindlist(lst, fill = TRUE, use.names = TRUE)
 }
 
@@ -271,14 +290,14 @@ summarize_unresolved_report <- function(dt, report_name, value_col = NULL) {
       total_count = 0L
     ))
   }
-  
+
   total_count <- if ("N" %in% names(dt)) sum(dt$N, na.rm = TRUE) else as.integer(nrow(dt))
-  
+
   n_distinct_values <- 0L
   if (!is.null(value_col) && value_col %in% names(dt)) {
     n_distinct_values <- uniqueN(dt[[value_col]][!is.na(dt[[value_col]])])
   }
-  
+
   data.table(
     report_name = report_name,
     n_rows = as.integer(nrow(dt)),
@@ -292,7 +311,7 @@ print_unresolved_summary <- function(summary_dt) {
   message("")
   message("Unresolved summary")
   message("------------------")
-  
+
   for (i in seq_len(nrow(summary_dt))) {
     message(sprintf(
       "%-22s rows=%d | distinct=%d | total_count=%d",
@@ -311,9 +330,9 @@ print_unresolved_summary <- function(summary_dt) {
 # (current before non-current), then the other pt_fixed.csv rows as a fallback.
 build_pt_dictionary <- function(meddra_path, pt_fix_path) {
   meddra <- read_delim_auto(meddra_path)
-  if (!("pt" %in% names(meddra)))  stop("meddra.csv must contain a 'pt' column.")
+  if (!("pt" %in% names(meddra))) stop("meddra.csv must contain a 'pt' column.")
   if (!("llt" %in% names(meddra))) stop("meddra.csv must contain a 'llt' column.")
-  
+
   for (j in names(meddra)) {
     if (is.character(meddra[[j]]) || is.factor(meddra[[j]])) {
       set(meddra, j = j, value = normalize_term(meddra[[j]]))
@@ -330,14 +349,15 @@ build_pt_dictionary <- function(meddra_path, pt_fix_path) {
   # MedDRA_setup/meddra_from_msso.R; values normalized to "y"/"n" above), so a name
   # shared by both maps through the current LLT.
   llt_current <- if ("llt_current" %in% names(meddra)) meddra$llt_current else rep("y", nrow(meddra))
-  llt_map  <- unique(meddra[order(llt_current != "y")][
-    !is.na(llt) & !is.na(pt), .(raw_term = llt, standard_pt = pt)])
-  
+  llt_map <- unique(meddra[order(llt_current != "y")][
+    !is.na(llt) & !is.na(pt), .(raw_term = llt, standard_pt = pt)
+  ])
+
   pt_fix <- read_delim_auto(pt_fix_path)
   if (!all(c("pt", "standard_pt") %in% names(pt_fix))) {
     stop("pt_fixed.csv must contain columns 'pt' and 'standard_pt'.")
   }
-  
+
   # Optional 'override' column (TRUE/FALSE, empty = FALSE): TRUE puts the fix
   # before MedDRA, for terms whose MedDRA link is wrong for FAERS (e.g.
   # "aplasia", a non-current LLT of "congenital aplasia", reported mostly for
@@ -346,14 +366,16 @@ build_pt_dictionary <- function(meddra_path, pt_fix_path) {
   bad_override <- setdiff(unique(override_raw[!is.na(override_raw) & override_raw != ""]), c("TRUE", "FALSE"))
   if (length(bad_override)) {
     stop("pt_fixed.csv: 'override' must be TRUE, FALSE or empty; found: ",
-         paste(bad_override, collapse = ", "), call. = FALSE)
+      paste(bad_override, collapse = ", "),
+      call. = FALSE
+    )
   }
   pt_fix <- unique(pt_fix[, .(
     raw_term = normalize_term(pt),
     standard_pt = normalize_dict_term(standard_pt),
     override = override_raw %chin% "TRUE"
   )][!is.na(raw_term)])
-  
+
   meddra_dict <- rbindlist(list(pt_exact, llt_map))[!is.na(raw_term)][!duplicated(raw_term)]
   pt_override <- pt_fix[override == TRUE, .(raw_term, standard_pt)]
   if (nrow(pt_override)) {
@@ -365,14 +387,15 @@ build_pt_dictionary <- function(meddra_path, pt_fix_path) {
       ))
     }
   }
-  
+
   # A newer MedDRA version replaces the non-override manual fixes.
   dict <- rbindlist(list(pt_override, meddra_dict, pt_fix[override == FALSE, .(raw_term, standard_pt)]),
-                    use.names = TRUE, fill = TRUE)
+    use.names = TRUE, fill = TRUE
+  )
   dict <- dict[!is.na(raw_term)]
   dict <- dict[!duplicated(raw_term)]
   setkey(dict, raw_term)
-  
+
   list(
     dict = dict,
     pt_levels = sort(unique(dict$standard_pt[!is.na(dict$standard_pt)]))
@@ -382,19 +405,19 @@ build_pt_dictionary <- function(meddra_path, pt_fix_path) {
 # Build the drugname -> substance lookup from the DiAna dictionary.
 build_drug_dictionary <- function(diana_path) {
   diana <- read_delim_auto(diana_path)
-  
+
   if (!("drugname" %in% names(diana))) {
     stop("Drug dictionary must contain a 'drugname' column.")
   }
   if (!("substance" %in% names(diana))) {
     stop("Drug dictionary must contain a 'substance' column.")
   }
-  
+
   dict <- unique(diana[, .(
     drugname = normalize_drugname(drugname),
     substance = normalize_dict_term(substance)
   )])
-  
+
   dict <- dict[!is.na(drugname)]
   # Keys that normalize to the same name: keep the one with a substance.
   dict <- dict[order(is.na(substance))][!duplicated(drugname)]
@@ -413,7 +436,9 @@ map_combination_drugnames <- function(x, drug_dict) {
   sep_re <- "\\s*[\\\\+;]\\s*"
   out <- rep(NA_character_, length(x))
   has_sep <- !is.na(x) & grepl(sep_re, x)
-  if (!any(has_sep)) return(out)
+  if (!any(has_sep)) {
+    return(out)
+  }
 
   ux <- unique(x[has_sep])
   parts <- strsplit(ux, sep_re)
@@ -423,16 +448,19 @@ map_combination_drugnames <- function(x, drug_dict) {
   )[!is.na(part)]
   flat[, substance := drug_dict$substance[match(part, drug_dict$drugname)]]
 
-  res <- flat[, {
-    if (.N < 2L || anyNA(substance)) {
-      list(substance = NA_character_)
-    } else {
-      is_trial <- grepl(", trial$", substance)
-      subs <- sub(", trial$", "", substance)
-      subs <- sort(unique(trimws(unlist(strsplit(subs, ";", fixed = TRUE)))))
-      list(substance = paste0(paste(subs, collapse = ";"), if (any(is_trial)) ", trial" else ""))
-    }
-  }, by = id]
+  res <- flat[,
+    {
+      if (.N < 2L || anyNA(substance)) {
+        list(substance = NA_character_)
+      } else {
+        is_trial <- grepl(", trial$", substance)
+        subs <- sub(", trial$", "", substance)
+        subs <- sort(unique(trimws(unlist(strsplit(subs, ";", fixed = TRUE)))))
+        list(substance = paste0(paste(subs, collapse = ";"), if (any(is_trial)) ", trial" else ""))
+      }
+    },
+    by = id
+  ]
 
   out[has_sep] <- res$substance[match(match(x[has_sep], ux), res$id)]
   out
@@ -448,7 +476,9 @@ map_question_mark_drugnames <- function(x, drug_dict,
                                         replacements = c("-", " ", "'", "")) {
   out <- rep(NA_character_, length(x))
   has_q <- !is.na(x) & grepl("?", x, fixed = TRUE)
-  if (!any(has_q)) return(out)
+  if (!any(has_q)) {
+    return(out)
+  }
 
   ux <- unique(x[has_q])
   sub_ux <- rep(NA_character_, length(ux))
@@ -469,11 +499,11 @@ map_question_mark_drugnames <- function(x, drug_dict,
 # Build the raw country -> standard country-name lookup.
 load_country_map <- function(path) {
   dt <- read_delim_auto(path)
-  
+
   if (!("country" %in% names(dt))) {
     stop("countries.csv must contain column 'country'.")
   }
-  
+
   target_col <- if ("country_name" %in% names(dt)) {
     "country_name"
   } else if ("countryname" %in% names(dt)) {
@@ -481,12 +511,12 @@ load_country_map <- function(path) {
   } else {
     stop("countries.csv must contain 'country_name' or 'countryname'.")
   }
-  
+
   out <- unique(dt[, .(
     country = normalize_term(country),
     country_std = normalize_dict_term(get(target_col))
   )])
-  
+
   setkey(out, country)
   out
 }
@@ -497,12 +527,12 @@ load_simple_map <- function(path, source_col, target_col) {
   if (!all(c(source_col, target_col) %in% names(dt))) {
     stop("Missing expected columns in ", path, ": ", source_col, ", ", target_col)
   }
-  
+
   out <- unique(dt[, .(
     source = normalize_dict_term(get(source_col)),
     target = normalize_dict_term(get(target_col))
   )])
-  
+
   setkey(out, source)
   out
 }
@@ -514,14 +544,14 @@ load_route_form_map <- function(path) {
   if (!all(c("dose_form_st", "route_st", "route_plus") %in% names(dt))) {
     stop("route_form_st.csv must contain 'dose_form_st', 'route_st' and 'route_plus'.")
   }
-  
+
   out <- unique(dt[, .(
     dose_form_st = normalize_dict_term(dose_form_st),
     route_st = normalize_dict_term(route_st),
     route_plus = normalize_dict_term(route_plus)
   )])
   out <- out[!duplicated(out[, .(dose_form_st, route_st)])]
-  
+
   setkey(out, dose_form_st, route_st)
   out
 }
@@ -544,7 +574,9 @@ standardize_pt_column <- function(dt, col_name, pt_dict, qtr_id, tbl_name) {
     reason = fifelse(is.na(idx), "not_in_dict", "mapped_to_na"),
     resolved = !is.na(mapped)
   )[!is.na(raw_term) & !resolved,
-    .N, by = .(quarter, table_name, variable, raw_term, reason)][order(-N)]
+    .N,
+    by = .(quarter, table_name, variable, raw_term, reason)
+  ][order(-N)]
 
   set(dt, j = col_name, value = fifelse(!is.na(idx), mapped, raw))
   list(data = dt, unresolved = unresolved)
@@ -555,42 +587,42 @@ standardize_pt_column <- function(dt, col_name, pt_dict, qtr_id, tbl_name) {
 standardize_demo <- function(dt, country_map, max_date, qtr_id) {
   setDT(dt)
   dt <- unique(dt)
-  
+
   for (j in names(dt)) {
     set(dt, j = j, value = normalize_text(dt[[j]]))
   }
-  
+
   if ("sex" %in% names(dt)) {
     dt[, sex := toupper(sex)]
     dt[!sex %chin% c("F", "M"), sex := NA_character_]
   }
-  
+
   age_factor_days <- c(
     DEC = 3650,
     YR  = 365,
     MON = 30.4375,
     WK  = 7,
     DY  = 1,
-    HR  = 1/24,
-    MIN = 1/(24 * 60),
-    SEC = 1/(24 * 60 * 60)
+    HR  = 1 / 24,
+    MIN = 1 / (24 * 60),
+    SEC = 1 / (24 * 60 * 60)
   )
-  
+
   dt[, age_num := suppressWarnings(as.numeric(age))]
   dt[, age_unit := toupper(fifelse(is.na(age_cod), "YR", age_cod))]
   dt[, age_in_days := round(abs(age_num) * unname(age_factor_days[age_unit]))]
   dt[is.na(age_unit) | !(age_unit %chin% names(age_factor_days)), age_in_days := NA_real_]
   dt[age_in_days > 122 * 365, age_in_days := NA_real_]
   dt[, age_in_years := round(age_in_days / 365)]
-  
+
   dt[, age_grp_std := NA_character_]
   dt[!is.na(age_in_years), age_grp_std := "E"]
   dt[!is.na(age_in_years) & age_in_years < 65, age_grp_std := "A"]
   dt[!is.na(age_in_years) & age_in_years < 18, age_grp_std := "T"]
   dt[!is.na(age_in_years) & age_in_years < 12, age_grp_std := "C"]
-  dt[!is.na(age_in_years) & age_in_years < 2,  age_grp_std := "I"]
-  dt[!is.na(age_in_days)  & age_in_days  < 28, age_grp_std := "N"]
-  
+  dt[!is.na(age_in_years) & age_in_years < 2, age_grp_std := "I"]
+  dt[!is.na(age_in_days) & age_in_days < 28, age_grp_std := "N"]
+
   dt[, wt_num := suppressWarnings(as.numeric(wt))]
   dt[, wt_unit := toupper(wt_cod)]
   dt[, wt_corrector := NA_real_]
@@ -601,15 +633,15 @@ standardize_demo <- function(dt, country_map, max_date, qtr_id) {
   dt[is.na(wt_unit) & !is.na(wt_num), wt_corrector := 1]
   dt[, wt_in_kgs := round(abs(wt_num) * wt_corrector)]
   dt[wt_in_kgs > 635, wt_in_kgs := NA_real_]
-  
+
   country_reports <- list()
-  
+
   for (cc in c("occr_country", "reporter_country")) {
     if (cc %in% names(dt)) {
       raw_vals <- normalize_term(dt[[cc]])
       idx <- match(raw_vals, country_map$country)
       mapped_vals <- country_map$country_std[idx]
-      
+
       rep_dt <- data.table(
         quarter = qtr_id,
         table_name = "DEMO",
@@ -617,36 +649,40 @@ standardize_demo <- function(dt, country_map, max_date, qtr_id) {
         raw_value = raw_vals,
         in_dict = !is.na(idx)
       )[!is.na(raw_value) & !in_dict,
-        .N, by = .(quarter, table_name, variable, raw_value)][order(-N)]
-      
+        .N,
+        by = .(quarter, table_name, variable, raw_value)
+      ][order(-N)]
+
       country_reports[[length(country_reports) + 1L]] <- rep_dt
       set(dt, j = cc, value = fifelse(!is.na(idx), mapped_vals, raw_vals))
     }
   }
-  
+
   if ("occp_cod" %in% names(dt)) {
     dt[, occp_cod := toupper(occp_cod)]
-    dt[!occp_cod %chin% c("MD","CN","OT","PH","HP","LW","RN"), occp_cod := NA_character_]
+    dt[!occp_cod %chin% c("MD", "CN", "OT", "PH", "HP", "LW", "RN"), occp_cod := NA_character_]
   }
-  
+
   if ("rept_cod" %in% names(dt)) {
     dt[, rept_cod := toupper(rept_cod)]
     dt[rept_cod %chin% c("30DAY", "5DAY"), rept_cod := "EXP"]
   }
-  
+
   for (col_name in intersect(c("fda_dt", "rept_dt", "mfr_dt", "init_fda_dt", "event_dt"), names(dt))) {
     set(dt, j = col_name, value = validate_faers_date(dt[[col_name]], max_date))
   }
-  
+
   drop_cols <- intersect(
-    c("age", "age_cod", "age_grp", "age_num", "age_unit",
-      "wt", "wt_cod", "wt_num", "wt_unit", "wt_corrector"),
+    c(
+      "age", "age_cod", "age_grp", "age_num", "age_unit",
+      "wt", "wt_cod", "wt_num", "wt_unit", "wt_corrector"
+    ),
     names(dt)
   )
   if (length(drop_cols)) dt[, (drop_cols) := NULL]
-  
+
   if ("age_grp_std" %in% names(dt)) setnames(dt, "age_grp_std", "age_grp")
-  
+
   list(
     data = unique(dt),
     country_unresolved = safe_rbind_reports(country_reports)
@@ -657,18 +693,18 @@ standardize_demo <- function(dt, country_map, max_date, qtr_id) {
 standardize_reac <- function(dt, pt_dict, qtr_id) {
   setDT(dt)
   dt <- unique(dt)
-  
+
   out1 <- standardize_pt_column(dt, "pt", pt_dict, qtr_id, "REAC")
   dt <- out1$data
-  
+
   pt_reports <- list(out1$unresolved)
-  
+
   if ("drug_rec_act" %in% names(dt)) {
     out2 <- standardize_pt_column(dt, "drug_rec_act", pt_dict, qtr_id, "REAC")
     dt <- out2$data
     pt_reports[[length(pt_reports) + 1L]] <- out2$unresolved
   }
-  
+
   dt <- dt[!is.na(pt)]
   list(data = unique(dt), pt_unresolved = safe_rbind_reports(pt_reports))
 }
@@ -677,10 +713,10 @@ standardize_reac <- function(dt, pt_dict, qtr_id) {
 standardize_indi <- function(dt, pt_dict, qtr_id) {
   setDT(dt)
   dt <- unique(dt)
-  
+
   out <- standardize_pt_column(dt, "indi_pt", pt_dict, qtr_id, "INDI")
   dt <- out$data[!is.na(indi_pt)]
-  
+
   list(data = unique(dt), pt_unresolved = out$unresolved)
 }
 
@@ -688,11 +724,11 @@ standardize_indi <- function(dt, pt_dict, qtr_id) {
 standardize_outc <- function(dt) {
   setDT(dt)
   dt <- unique(dt)
-  
+
   if ("outc_cod" %in% names(dt)) {
     dt[, outc_cod := toupper(normalize_text(outc_cod))]
   }
-  
+
   unique(dt[!is.na(outc_cod)])
 }
 
@@ -700,11 +736,11 @@ standardize_outc <- function(dt) {
 standardize_rpsr <- function(dt) {
   setDT(dt)
   dt <- unique(dt)
-  
+
   if ("rpsr_cod" %in% names(dt)) {
     dt[, rpsr_cod := toupper(normalize_text(rpsr_cod))]
   }
-  
+
   unique(dt)
 }
 
@@ -722,11 +758,11 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
                                       route_form_map, max_exp_date, qtr_id) {
   setDT(dt)
   dt <- unique(dt)
-  
+
   expected_cols <- c(
-    "primaryid","drug_seq","role_cod","drugname","prod_ai","val_vbm","route",
-    "dose_vbm","dechal","rechal","lot_num","nda_num","exp_dt","dose_form",
-    "dose_freq","cum_dose_unit","cum_dose_chr","dose_amt","dose_unit","quarter"
+    "primaryid", "drug_seq", "role_cod", "drugname", "prod_ai", "val_vbm", "route",
+    "dose_vbm", "dechal", "rechal", "lot_num", "nda_num", "exp_dt", "dose_form",
+    "dose_freq", "cum_dose_unit", "cum_dose_chr", "dose_amt", "dose_unit", "quarter"
   )
   missing_cols <- setdiff(expected_cols, names(dt))
   if (length(missing_cols)) {
@@ -738,18 +774,20 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
     for (j in missing_cols) dt[, (j) := NA_character_]
   }
   ensure_columns(dt, expected_cols, fill = NA_character_)
-  
+
   dt[, quarter := fifelse(is.na(quarter) | quarter == "", qtr_id, quarter)]
-  
+
   for (j in intersect(
-    c("primaryid","drug_seq","role_cod","drugname","prod_ai","val_vbm","route",
-      "dose_vbm","dechal","rechal","lot_num","nda_num","exp_dt","dose_form",
-      "dose_freq","cum_dose_unit","cum_dose_chr","dose_amt","dose_unit","quarter"),
+    c(
+      "primaryid", "drug_seq", "role_cod", "drugname", "prod_ai", "val_vbm", "route",
+      "dose_vbm", "dechal", "rechal", "lot_num", "nda_num", "exp_dt", "dose_form",
+      "dose_freq", "cum_dose_unit", "cum_dose_chr", "dose_amt", "dose_unit", "quarter"
+    ),
     names(dt)
   )) {
     set(dt, j = j, value = normalize_text(dt[[j]]))
   }
-  
+
   dt[, drugname := normalize_drugname(drugname)]
   idx_drug <- match(dt$drugname, drug_dict$drugname)
   dt[, substance_raw := drug_dict$substance[idx_drug]]
@@ -778,26 +816,27 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
     resolved = !is.na(dt$substance_raw)
   )[
     !is.na(raw_drugname) & !resolved,
-    .N, by = .(quarter, table_name, raw_drugname, reason)
+    .N,
+    by = .(quarter, table_name, raw_drugname, reason)
   ][order(-N)]
-  
+
   drugname_counts <- dt[!is.na(drugname), .N, by = drugname][, quarter := qtr_id]
 
   dt[, trial := grepl(", trial$", substance_raw)]
   dt[, substance_raw := sub(", trial$", "", substance_raw)]
   dt[, substance_raw := normalize_term(substance_raw)]
-  
+
   if ("role_cod" %in% names(dt)) {
     dt[, role_cod := toupper(role_cod)]
     dt[!role_cod %chin% c("PS", "SS", "C", "I"), role_cod := NA_character_]
   }
-  
+
   route_unresolved <- data.table()
   if ("route" %in% names(dt)) {
     raw_route <- normalize_term(dt$route)
     idx_route <- match(raw_route, route_map$source)
     dt[, route_st := route_map$target[idx_route]]
-    
+
     route_unresolved <- data.table(
       quarter = qtr_id,
       table_name = "DRUG_INFO",
@@ -806,18 +845,19 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
       in_dict = !is.na(idx_route)
     )[
       !is.na(raw_value) & !in_dict,
-      .N, by = .(quarter, table_name, variable, raw_value)
+      .N,
+      by = .(quarter, table_name, variable, raw_value)
     ][order(-N)]
   } else {
     dt[, route_st := NA_character_]
   }
-  
+
   dose_form_unresolved <- data.table()
   if ("dose_form" %in% names(dt)) {
     raw_df <- normalize_term(dt$dose_form)
     idx_df <- match(raw_df, dose_form_map$source)
     dt[, dose_form_st := dose_form_map$target[idx_df]]
-    
+
     dose_form_unresolved <- data.table(
       quarter = qtr_id,
       table_name = "DRUG_INFO",
@@ -826,18 +866,19 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
       in_dict = !is.na(idx_df)
     )[
       !is.na(raw_value) & !in_dict,
-      .N, by = .(quarter, table_name, variable, raw_value)
+      .N,
+      by = .(quarter, table_name, variable, raw_value)
     ][order(-N)]
   } else {
     dt[, dose_form_st := NA_character_]
   }
-  
+
   dose_freq_unresolved <- data.table()
   if ("dose_freq" %in% names(dt)) {
     raw_dq <- normalize_term(dt$dose_freq)
     idx_dq <- match(raw_dq, dose_freq_map$source)
     dt[, dose_freq_st := dose_freq_map$target[idx_dq]]
-    
+
     dose_freq_unresolved <- data.table(
       quarter = qtr_id,
       table_name = "DRUG_INFO",
@@ -846,19 +887,20 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
       in_dict = !is.na(idx_dq)
     )[
       !is.na(raw_value) & !in_dict,
-      .N, by = .(quarter, table_name, variable, raw_value)
+      .N,
+      by = .(quarter, table_name, variable, raw_value)
     ][order(-N)]
   } else {
     dt[, dose_freq_st := NA_character_]
   }
-  
+
   # Final route: route_plus for a known (dose form, route) combination;
   # otherwise route_st, or the dose form's route when route_st is missing.
   route_key <- fifelse(dt$route_st %chin% "unknown", NA_character_, dt$route_st)
   if (nrow(route_form_map) > 0L) {
     rf_key <- paste(route_form_map$dose_form_st, route_form_map$route_st, sep = "\r")
     idx_combo <- match(paste(dt$dose_form_st, route_key, sep = "\r"), rf_key)
-    idx_form  <- match(paste(dt$dose_form_st, NA_character_, sep = "\r"), rf_key)
+    idx_form <- match(paste(dt$dose_form_st, NA_character_, sep = "\r"), rf_key)
     route_form_only <- route_form_map$route_plus[idx_form]
     dt[, route_clean := fifelse(
       !is.na(idx_combo),
@@ -868,32 +910,33 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
   } else {
     dt[, route_clean := route_key]
   }
-  
+
   for (cc in intersect(c("dechal", "rechal"), names(dt))) {
     dt[, (cc) := toupper(get(cc))]
     dt[!get(cc) %chin% c("Y", "N", "D"), (cc) := NA_character_]
   }
-  
+
   if ("exp_dt" %in% names(dt)) {
     dt[, exp_dt := validate_faers_date(exp_dt, max_exp_date)]
   }
-  
+
   drug_info <- dt[, .(
-    primaryid, drug_seq, val_vbm, route = route_clean,
+    primaryid, drug_seq, val_vbm,
+    route = route_clean,
     dose_vbm, cum_dose_unit, cum_dose_chr, dose_amt, dose_unit,
     dose_form = dose_form_st, dose_freq = dose_freq_st,
     dechal, rechal, lot_num, nda_num, exp_dt, quarter
   )]
   drug_info <- unique(drug_info)
-  
+
   drug_core <- dt[, .(
     primaryid, drug_seq, role_cod, drugname, prod_ai,
     substance_raw, trial, quarter
   )]
-  
+
   multi <- drug_core[!is.na(substance_raw) & grepl(";", substance_raw, fixed = TRUE)]
-  one   <- drug_core[is.na(substance_raw) | !grepl(";", substance_raw, fixed = TRUE)]
-  
+  one <- drug_core[is.na(substance_raw) | !grepl(";", substance_raw, fixed = TRUE)]
+
   if (nrow(multi) > 0L) {
     multi <- multi[, .(
       substance = trimws(unlist(strsplit(substance_raw, ";", fixed = TRUE)))
@@ -905,7 +948,7 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
       quarter = character(), substance = character()
     )
   }
-  
+
   if (nrow(one) > 0L) {
     one <- one[, .(
       primaryid, drug_seq, role_cod, drugname, prod_ai, trial, quarter,
@@ -918,11 +961,11 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
       quarter = character(), substance = character()
     )
   }
-  
+
   drug_clean <- rbindlist(list(multi, one), fill = TRUE, use.names = TRUE)
   drug_clean[, substance := normalize_term(substance)]
   drug_clean <- unique(drug_clean)
-  
+
   list(
     drug = drug_clean,
     drug_info = drug_info,
@@ -939,46 +982,46 @@ standardize_drug_and_info <- function(dt, drug_dict, route_map, dose_form_map, d
 standardize_ther <- function(dt, demo_dt, max_date) {
   setDT(dt)
   dt <- unique(dt)
-  
-  for (j in intersect(c("primaryid","drug_seq","start_dt","end_dt","dur","dur_cod","quarter"), names(dt))) {
+
+  for (j in intersect(c("primaryid", "drug_seq", "start_dt", "end_dt", "dur", "dur_cod", "quarter"), names(dt))) {
     set(dt, j = j, value = normalize_text(dt[[j]]))
   }
-  
+
   dt[, start_dt := validate_faers_date(start_dt, max_date)]
-  dt[, end_dt   := validate_faers_date(end_dt,   max_date)]
-  
+  dt[, end_dt := validate_faers_date(end_dt, max_date)]
+
   dt[, dur_num := suppressWarnings(as.numeric(dur))]
   dt[, dur_code := toupper(dur_cod)]
-  
+
   dur_factor <- c(
     YR = 365,
     MON = 30.41667,
     WK = 7,
     DAY = 1,
-    HR = 1/24,
-    MIN = 1/(24 * 60),
-    SEC = 1/(24 * 60 * 60)
+    HR = 1 / 24,
+    MIN = 1 / (24 * 60),
+    SEC = 1 / (24 * 60 * 60)
   )
-  
+
   dt[, dur_in_days_from_unit := abs(dur_num) * unname(dur_factor[dur_code])]
   dt[!(dur_code %chin% names(dur_factor)), dur_in_days_from_unit := NA_real_]
   dt[dur_in_days_from_unit > 50 * 365, dur_in_days_from_unit := NA_real_]
-  
+
   start_d <- faers8_to_date(dt$start_dt)
-  end_d   <- faers8_to_date(dt$end_dt)
-  
+  end_d <- faers8_to_date(dt$end_dt)
+
   dur_from_dates <- as.numeric(end_d - start_d) + 1
   dur_from_dates[dur_from_dates < 0] <- NA_real_
-  
+
   dt[, dur_in_days := fifelse(!is.na(dur_from_dates), dur_from_dates, dur_in_days_from_unit)]
-  
+
   fill_start_idx <- is.na(dt$start_dt) & !is.na(dt$end_dt) & nchar(dt$end_dt) == 8L & !is.na(dt$dur_in_days)
   if (any(fill_start_idx)) {
     dur_fill <- as.integer(round(dt$dur_in_days[fill_start_idx]))
     new_start <- as.character(format(end_d[fill_start_idx] - (dur_fill - 1L), "%Y%m%d"))
     dt[fill_start_idx, start_dt := new_start]
   }
-  
+
   fill_end_idx <- is.na(dt$end_dt) & !is.na(dt$start_dt) & nchar(dt$start_dt) == 8L & !is.na(dt$dur_in_days)
   if (any(fill_end_idx)) {
     dur_fill <- as.integer(round(dt$dur_in_days[fill_end_idx]))
@@ -986,22 +1029,22 @@ standardize_ther <- function(dt, demo_dt, max_date) {
     new_end <- as.character(format(start_d2 + (dur_fill - 1L), "%Y%m%d"))
     dt[fill_end_idx, end_dt := new_end]
   }
-  
+
   event_map <- unique(demo_dt[, .(primaryid, event_dt)])
   setkey(event_map, primaryid)
   setkey(dt, primaryid)
   dt <- event_map[dt]
-  
+
   event_d <- faers8_to_date(dt$event_dt)
   start_d3 <- faers8_to_date(dt$start_dt)
-  
+
   dt[, time_to_onset := as.numeric(event_d - start_d3) + 1]
   dt[is.na(time_to_onset), time_to_onset := NA_real_]
   dt[time_to_onset <= 0 & !is.na(event_dt) & as.integer(event_dt) <= 20121231L, time_to_onset := NA_real_]
-  
+
   drop_cols <- intersect(c("dur", "dur_cod", "dur_num", "dur_code", "dur_in_days_from_unit"), names(dt))
   if (length(drop_cols)) dt[, (drop_cols) := NULL]
-  
+
   unique(dt)
 }
 
@@ -1022,7 +1065,9 @@ write_report <- function(dt, path) {
 # over all quarters, with the number of quarters and the first/last quarter in
 # which each term appears.
 cumulate_report <- function(dt) {
-  if (is.null(dt) || nrow(dt) == 0L) return(data.table())
+  if (is.null(dt) || nrow(dt) == 0L) {
+    return(data.table())
+  }
   by_cols <- setdiff(names(dt), c("quarter", "N"))
   dt[, .(
     N = sum(N),

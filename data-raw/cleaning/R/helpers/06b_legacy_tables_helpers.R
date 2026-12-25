@@ -11,7 +11,7 @@
 # Uses script settings: compress_legacy, LEGACY_DIR, legacy_format,
 # overwrite_results, parquet_compression.
 save_legacy <- function(dt, tbl_name) {
-  formats   <- if (legacy_format == "both") c("rds", "parquet") else legacy_format
+  formats <- if (legacy_format == "both") c("rds", "parquet") else legacy_format
   out_files <- file.path(LEGACY_DIR, sprintf("%s.%s", toupper(tbl_name), formats))
 
   for (i in seq_along(formats)) {

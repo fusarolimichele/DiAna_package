@@ -3,9 +3,9 @@
 
 # DiAna
 
-The goal of DiAna is to enhance the transparency,
-flexibility, replicability, and tool exchange capabilities within the
-domain of pharmacovigilance studies. This specialized R package has been
+The goal of DiAna is to enhance the transparency, flexibility,
+replicability, and tool exchange capabilities within the domain of
+pharmacovigilance studies. This specialized R package has been
 meticulously crafted to facilitate the intricate process of
 disproportionality analysis on the FDA Adverse Event Reporting System
 (FAERS) data. DiAna empowers researchers and pharmacovigilance
@@ -45,9 +45,9 @@ these simple steps:
 2.  Installing R Studio R Studio is an integrated development
     environment (IDE) for R that makes your R programming easier and
     more efficient. Once R is installed, go to the R Studio website
-    (<https://posit.co/downloads>) and download the free
-    version of R Studio Desktop. Install R Studio by following the
-    installation instructions for your operating system.
+    (<https://posit.co/downloads>) and download the free version of R
+    Studio Desktop. Install R Studio by following the installation
+    instructions for your operating system.
 
 With R and R Studio installed, you have a comprehensive and
 user-friendly environment ready for conducting pharmacovigilance
@@ -97,16 +97,16 @@ setup_DiAna(quarter = "24Q1")
 
 With library DiAna we have imported the DiAna package (i.e., the toolbox
 with all the functions that we will use in our analyses). With
-setup_DiAna(quarter=“24Q1”) we are automatically setting up the
-project: it will create a folder to store cleaned FAERS data, that will
-be downloaded from an OSF repository (in particular we are downloading
-the entire FAERS database, including all the quarters up to the 24Q1).
-The entire cleaning process is made transparent on the github
-(<https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning>). It will also
-create a folder for external sources and a folder to store projects. In
-the external sources, it will also download the DiAna dictionary used to
-translate free text drug names into active ingredients, a linkage to the
-ATC code, and other useful data sources.
+setup_DiAna(quarter=“24Q1”) we are automatically setting up the project:
+it will create a folder to store cleaned FAERS data, that will be
+downloaded from an OSF repository (in particular we are downloading the
+entire FAERS database, including all the quarters up to the 24Q1). The
+entire cleaning process is made transparent on the github
+(<https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning>). It
+will also create a folder for external sources and a folder to store
+projects. In the external sources, it will also download the DiAna
+dictionary used to translate free text drug names into active
+ingredients, a linkage to the ATC code, and other useful data sources.
 
 Some external sources are not available for download because they
 require subscription (e.g., MedDRA).

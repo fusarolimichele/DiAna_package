@@ -8,7 +8,9 @@
 
 # Table folder names (upper case) found under a directory.
 list_detected_table_dirs <- function(root_dir) {
-  if (!dir.exists(root_dir)) return(character())
+  if (!dir.exists(root_dir)) {
+    return(character())
+  }
   dirs <- list.dirs(root_dir, recursive = FALSE, full.names = FALSE)
   dirs <- toupper(dirs)
   dirs[nzchar(dirs)]
@@ -37,7 +39,7 @@ restore_table_types <- function(dt, tbl_name, meddra_levels = NULL) {
   # ---- ordered factors (gated by restore_ordered_factors) ----
   if (restore_ordered_factors) {
     if (tbl_name == "REAC" && !is.null(meddra_levels)) {
-      if ("pt"           %in% names(dt)) dt[, pt           := pt_factor(pt,           meddra_levels, "REAC pt")]
+      if ("pt" %in% names(dt)) dt[, pt := pt_factor(pt, meddra_levels, "REAC pt")]
       if ("drug_rec_act" %in% names(dt)) dt[, drug_rec_act := pt_factor(drug_rec_act, meddra_levels, "REAC drug_rec_act")]
     }
     if (tbl_name == "INDI" && !is.null(meddra_levels)) {
@@ -53,9 +55,12 @@ restore_table_types <- function(dt, tbl_name, meddra_levels = NULL) {
 
   # ---- unordered factors ----
   if (tbl_name == "DEMO") {
-    for (col in c("sex", "age_grp", "occp_cod", "rept_cod", "occr_country",
-                  "reporter_country", "i_f_cod", "e_sub", "quarter", "caseversion"))
+    for (col in c(
+      "sex", "age_grp", "occp_cod", "rept_cod", "occr_country",
+      "reporter_country", "i_f_cod", "e_sub", "quarter", "caseversion"
+    )) {
       convert_col_to_factor(dt, col)
+    }
   }
   if (tbl_name == "DRUG") {
     for (col in c("substance", "drugname", "prod_ai")) convert_col_to_factor(dt, col)
@@ -86,7 +91,9 @@ restore_table_types <- function(dt, tbl_name, meddra_levels = NULL) {
 # TRUE.
 # Uses script settings: sort_tables_before_save.
 sort_table_for_save <- function(dt, tbl_name) {
-  if (!sort_tables_before_save || nrow(dt) == 0L) return(dt)
+  if (!sort_tables_before_save || nrow(dt) == 0L) {
+    return(dt)
+  }
 
   preferred <- c(
     "primaryid", "caseid", "drug_seq", "indi_drug_seq",
@@ -106,17 +113,18 @@ sort_table_for_save <- function(dt, tbl_name) {
 # Uses script settings: MASTER_ROOT.
 read_partitioned_table <- function(tbl_name, meddra_levels = NULL) {
   files <- list_quarter_files(file.path(MASTER_ROOT, toupper(tbl_name)), tbl_name,
-                              recursive = FALSE, allow_empty = TRUE)
+    recursive = FALSE, allow_empty = TRUE
+  )
   if (nrow(files) == 0L) {
     return(list(data = NULL, source_files = 0L, source_rows = 0L))
   }
 
   arrow_tables <- vector("list", nrow(files))
-  src_rows     <- integer(nrow(files))
+  src_rows <- integer(nrow(files))
 
   for (i in seq_len(nrow(files))) {
-    tbl             <- read_parquet(files$path[i], as_data_frame = FALSE)
-    src_rows[i]     <- tbl$num_rows
+    tbl <- read_parquet(files$path[i], as_data_frame = FALSE)
+    src_rows[i] <- tbl$num_rows
     arrow_tables[[i]] <- tbl
   }
 
@@ -139,17 +147,18 @@ read_partitioned_table <- function(tbl_name, meddra_levels = NULL) {
 # Uses script settings: MASTER_ROOT.
 read_partitioned_arrow <- function(tbl_name) {
   files <- list_quarter_files(file.path(MASTER_ROOT, toupper(tbl_name)), tbl_name,
-                              recursive = FALSE, allow_empty = TRUE)
+    recursive = FALSE, allow_empty = TRUE
+  )
   if (nrow(files) == 0L) {
     return(list(data = NULL, source_files = 0L, source_rows = 0L))
   }
 
   arrow_tbls <- vector("list", nrow(files))
-  src_rows   <- integer(nrow(files))
+  src_rows <- integer(nrow(files))
 
   for (i in seq_len(nrow(files))) {
-    tbl             <- read_parquet(files$path[i], as_data_frame = FALSE)
-    src_rows[i]     <- tbl$num_rows
+    tbl <- read_parquet(files$path[i], as_data_frame = FALSE)
+    src_rows[i] <- tbl$num_rows
     arrow_tbls[[i]] <- tbl
   }
 

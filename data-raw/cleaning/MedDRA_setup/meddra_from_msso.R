@@ -52,7 +52,7 @@ suppressPackageStartupMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-standalone <- length(args) == 2L    # both input and output given
+standalone <- length(args) == 2L # both input and output given
 
 if (standalone) {
   fail <- function(...) stop(sprintf(...), call. = FALSE)
@@ -69,8 +69,10 @@ if (length(args)) {
   found <- dirname(list.files(MSSO_ROOT, pattern = "^soc\\.asc$", recursive = TRUE, full.names = TRUE))
   if (!length(found)) fail("No MedAscii folder (with soc.asc) found in %s.", MSSO_ROOT)
   if (length(found) > 1L) {
-    fail("Several MedDRA releases found:\n  %s\nKeep only one there, or give the path of the one to use to MedDRA_setup/meddra_from_msso.R.",
-         paste(found, collapse = "\n  "))
+    fail(
+      "Several MedDRA releases found:\n  %s\nKeep only one there, or give the path of the one to use to MedDRA_setup/meddra_from_msso.R.",
+      paste(found, collapse = "\n  ")
+    )
   }
   MSSO_DIR <- found
 }
@@ -86,11 +88,15 @@ read_asc <- function(name, cols, required = TRUE) {
     if (required) fail("MSSO file not found: %s", path)
     return(NULL)
   }
-  dt <- fread(path, sep = "$", header = FALSE, quote = "", colClasses = "character",
-              na.strings = "", strip.white = TRUE, fill = TRUE, encoding = "UTF-8")
+  dt <- fread(path,
+    sep = "$", header = FALSE, quote = "", colClasses = "character",
+    na.strings = "", strip.white = TRUE, fill = TRUE, encoding = "UTF-8"
+  )
   if (ncol(dt) < length(cols)) {
-    fail("%s has %d field(s), expected at least %d (%s).",
-         path, ncol(dt), length(cols), paste(cols, collapse = ", "))
+    fail(
+      "%s has %d field(s), expected at least %d (%s).",
+      path, ncol(dt), length(cols), paste(cols, collapse = ", ")
+    )
   }
   dt <- dt[, seq_along(cols), with = FALSE]
   setnames(dt, cols)
@@ -107,8 +113,10 @@ assert_codes <- function(dt, cols, file) {
   for (j in cols) {
     bad <- dt[is.na(get(j)) | !grepl("^[0-9]{8}$", get(j))]
     if (nrow(bad)) {
-      fail("%s: %d row(s) with a %s that is not an 8-digit MedDRA code, e.g. '%s'. Is this the MedAscii folder?",
-           file, nrow(bad), j, bad[[j]][1])
+      fail(
+        "%s: %d row(s) with a %s that is not an 8-digit MedDRA code, e.g. '%s'. Is this the MedAscii folder?",
+        file, nrow(bad), j, bad[[j]][1]
+      )
     }
   }
 }
@@ -117,18 +125,20 @@ assert_codes <- function(dt, cols, file) {
 
 message("Reading MSSO MedAscii files from: ", MSSO_DIR)
 
-soc      <- read_asc("soc.asc",      c("soc_code", "soc"))
+soc <- read_asc("soc.asc", c("soc_code", "soc"))
 soc_hlgt <- read_asc("soc_hlgt.asc", c("soc_code", "hlgt_code"))
-hlgt     <- read_asc("hlgt.asc",     c("hlgt_code", "hlgt"))
+hlgt <- read_asc("hlgt.asc", c("hlgt_code", "hlgt"))
 hlgt_hlt <- read_asc("hlgt_hlt.asc", c("hlgt_code", "hlt_code"))
-hlt      <- read_asc("hlt.asc",      c("hlt_code", "hlt"))
-hlt_pt   <- read_asc("hlt_pt.asc",   c("hlt_code", "pt_code"))
-pt       <- read_asc("pt.asc",       c("pt_code", "pt", "null_field", "pt_soc_code"))
-llt      <- read_asc("llt.asc",      c("llt_code", "llt", "pt_code",
-                                       "llt_whoart_code", "llt_harts_code", "llt_costart_sym",
-                                       "llt_icd9_code", "llt_icd9cm_code", "llt_icd10_code",
-                                       "llt_currency"))
-release  <- read_asc("meddra_release.asc", c("version", "language"), required = FALSE)
+hlt <- read_asc("hlt.asc", c("hlt_code", "hlt"))
+hlt_pt <- read_asc("hlt_pt.asc", c("hlt_code", "pt_code"))
+pt <- read_asc("pt.asc", c("pt_code", "pt", "null_field", "pt_soc_code"))
+llt <- read_asc("llt.asc", c(
+  "llt_code", "llt", "pt_code",
+  "llt_whoart_code", "llt_harts_code", "llt_costart_sym",
+  "llt_icd9_code", "llt_icd9cm_code", "llt_icd10_code",
+  "llt_currency"
+))
+release <- read_asc("meddra_release.asc", c("version", "language"), required = FALSE)
 
 assert_codes(soc, "soc_code", "soc.asc")
 assert_codes(hlgt, "hlgt_code", "hlgt.asc")
@@ -137,8 +147,10 @@ assert_codes(pt, c("pt_code", "pt_soc_code"), "pt.asc")
 assert_codes(llt, c("llt_code", "pt_code"), "llt.asc")
 
 if (!all(llt$llt_currency %chin% c("Y", "N"))) {
-  fail("llt.asc: llt_currency (10th field) should be Y or N; found: %s",
-       paste(head(setdiff(unique(llt$llt_currency), c("Y", "N")), 5), collapse = ", "))
+  fail(
+    "llt.asc: llt_currency (10th field) should be Y or N; found: %s",
+    paste(head(setdiff(unique(llt$llt_currency), c("Y", "N")), 5), collapse = ", ")
+  )
 }
 
 # ------------------------------- join ---------------------------------------- #
@@ -163,33 +175,44 @@ if (!is.null(mdhier)) {
   n_only_ours <- nrow(fsetdiff(ours, theirs))
   n_only_theirs <- nrow(fsetdiff(theirs, ours))
   if (n_only_ours || n_only_theirs) {
-    fail("Hierarchy differs from mdhier.asc: %d path(s) only in the joined files, %d only in mdhier.asc.",
-         n_only_ours, n_only_theirs)
+    fail(
+      "Hierarchy differs from mdhier.asc: %d path(s) only in the joined files, %d only in mdhier.asc.",
+      n_only_ours, n_only_theirs
+    )
   }
   message(sprintf("  Hierarchy matches mdhier.asc (%d SOC-HLGT-HLT-PT paths).", nrow(ours)))
 }
 
 missing_pts <- setdiff(pt$pt_code, hier$pt_code)
 if (length(missing_pts)) {
-  fail("%d PT(s) in pt.asc are not reached through soc_hlgt/hlgt_hlt/hlt_pt, e.g. %s.",
-       length(missing_pts), paste(head(missing_pts, 3), collapse = ", "))
+  fail(
+    "%d PT(s) in pt.asc are not reached through soc_hlgt/hlgt_hlt/hlt_pt, e.g. %s.",
+    length(missing_pts), paste(head(missing_pts, 3), collapse = ", ")
+  )
 }
 no_primary <- hier[, .(ok = any(primary_soc)), by = pt_code][ok == FALSE]
 if (nrow(no_primary)) {
   warning(sprintf("%d PT(s) have no path through their primary SOC.", nrow(no_primary)),
-          call. = FALSE)
+    call. = FALSE
+  )
 }
 
 orphan_llts <- llt[!pt_code %chin% pt$pt_code]
 if (nrow(orphan_llts)) {
-  fail("%d LLT(s) in llt.asc point to a PT code missing from pt.asc, e.g. %s.",
-       nrow(orphan_llts), orphan_llts$llt_code[1])
+  fail(
+    "%d LLT(s) in llt.asc point to a PT code missing from pt.asc, e.g. %s.",
+    nrow(orphan_llts), orphan_llts$llt_code[1]
+  )
 }
 
-out <- llt[, .(llt_code, llt, pt_code, llt_current = llt_currency)][hier, on = "pt_code",
-                                                                     allow.cartesian = TRUE]
-setcolorder(out, c("soc_code", "soc", "hlgt_code", "hlgt", "hlt_code", "hlt",
-                   "pt_code", "pt", "primary_soc", "llt_code", "llt", "llt_current"))
+out <- llt[, .(llt_code, llt, pt_code, llt_current = llt_currency)][hier,
+  on = "pt_code",
+  allow.cartesian = TRUE
+]
+setcolorder(out, c(
+  "soc_code", "soc", "hlgt_code", "hlgt", "hlt_code", "hlt",
+  "pt_code", "pt", "primary_soc", "llt_code", "llt", "llt_current"
+))
 out <- unique(out[, !"pt_soc_code"])
 setorder(out, soc, hlgt, hlt, pt, llt)
 
@@ -203,10 +226,12 @@ if (file.exists(OUT_CSV)) {
 fwrite(out, OUT_CSV, sep = ";")
 
 message("")
-message(sprintf("Written %s: %d rows | %d SOC | %d HLGT | %d HLT | %d PT | %d LLT (%d non-current)",
-                OUT_CSV, nrow(out), uniqueN(out$soc_code), uniqueN(out$hlgt_code),
-                uniqueN(out$hlt_code), uniqueN(out$pt_code), uniqueN(out$llt_code),
-                uniqueN(out[llt_current == "N", llt_code])))
+message(sprintf(
+  "Written %s: %d rows | %d SOC | %d HLGT | %d HLT | %d PT | %d LLT (%d non-current)",
+  OUT_CSV, nrow(out), uniqueN(out$soc_code), uniqueN(out$hlgt_code),
+  uniqueN(out$hlt_code), uniqueN(out$pt_code), uniqueN(out$llt_code),
+  uniqueN(out[llt_current == "N", llt_code])
+))
 
 if (standalone) {
   message("Next: load it with import_MedDRA(). MedDRA is licensed: do not share this file.")
@@ -220,8 +245,10 @@ if (!is.na(release_version) && grepl("^[0-9]+\\.[0-9]+$", release_version)) {
   versions <- fread(DICT_VERSIONS_CSV, sep = ";", colClasses = "character", na.strings = "")
   row <- which(dict_rel_path(versions$file) == dict_rel_path(OUT_CSV))
   if (length(row) == 1L) {
-    versions[row, `:=`(version = release_version,
-                       source = paste("MedDRA MSSO, MedAscii", release$language[1]))]
+    versions[row, `:=`(
+      version = release_version,
+      source = paste("MedDRA MSSO, MedAscii", release$language[1])
+    )]
     fwrite(versions, DICT_VERSIONS_CSV, sep = ";", na = "")
     message(sprintf("MedDRA version %s written to %s.", release_version, DICT_VERSIONS_CSV))
   }

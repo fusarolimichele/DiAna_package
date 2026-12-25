@@ -29,10 +29,12 @@ source(file.path(HELPERS_DIR, "utils.R"))
 
 steps <- data.table(
   step = c("meddra", "01", "02", "03", "03", "03b", "04", "05", "06", "06b", "07"),
-  script = c("MedDRA_setup/meddra_from_msso.R", "R/01_download_faers.R", "R/02_ingest_faers.R",
-             "R/03b_sync_drug_dictionary.R", "R/03_standardize_faers.R",
-             "R/03b_sync_drug_dictionary.R", "R/04_finalize_faers.R", "R/05_deduplication.R",
-             "R/06_merge_quarters.R", "R/06b_legacy_tables.R", "R/07_compare_productions.R"),
+  script = c(
+    "MedDRA_setup/meddra_from_msso.R", "R/01_download_faers.R", "R/02_ingest_faers.R",
+    "R/03b_sync_drug_dictionary.R", "R/03_standardize_faers.R",
+    "R/03b_sync_drug_dictionary.R", "R/04_finalize_faers.R", "R/05_deduplication.R",
+    "R/06_merge_quarters.R", "R/06b_legacy_tables.R", "R/07_compare_productions.R"
+  ),
   log = c("meddra", "01", "02", "03_before", "03", "03b", "04", "05", "06", "06b", "07")
 )
 
@@ -40,7 +42,7 @@ steps <- data.table(
 
 args <- commandArgs(trailingOnly = TRUE)
 from <- "01"
-to   <- "07"
+to <- "07"
 with_meddra <- plan_only <- FALSE
 while (length(args)) {
   if (args[1] %in% c("--from", "--to")) {
@@ -57,7 +59,7 @@ while (length(args)) {
   }
 }
 first <- match(from, steps$step)
-last  <- max(which(steps$step == to))
+last <- max(which(steps$step == to))
 if (first > last) fail("--from %s comes after --to %s.", from, to)
 todo <- steps[unique(c(if (with_meddra) 1L, first:last))]
 
@@ -73,9 +75,13 @@ if (!is.null(last_quarter)) {
   )
   later <- sort(unique(found[quarter_rank(found) > quarter_rank(last_quarter)]))
   if (length(later)) {
-    fail(paste("last_quarter is %s, but data_raw/faers_ascii, data_stage or data_clean",
-               "also contain %s. Move those files away, or change last_quarter in %s."),
-         last_quarter, paste(later, collapse = ", "), CONFIG_PATH)
+    fail(
+      paste(
+        "last_quarter is %s, but data_raw/faers_ascii, data_stage or data_clean",
+        "also contain %s. Move those files away, or change last_quarter in %s."
+      ),
+      last_quarter, paste(later, collapse = ", "), CONFIG_PATH
+    )
   }
 }
 
@@ -95,13 +101,18 @@ n_productions <- function() {
 # "ok", "ok, with warnings (see log)" or "failed".
 run_script <- function(script, log_file) {
   code <- system2(file.path(R.home("bin"), "Rscript"), shQuote(file.path(CODE_DIR, script)),
-                  stdout = log_file, stderr = log_file)
-  if (code != 0L) return("failed")
+    stdout = log_file, stderr = log_file
+  )
+  if (code != 0L) {
+    return("failed")
+  }
   text <- readLines(log_file, warn = FALSE)
   # Below "Warning message(s):", one warning per line, numbered if several
   warned <- unlist(lapply(grep("^Warning messages?:", text), function(i) {
     below <- text[seq_along(text) > i]
-    if (startsWith(text[i], "Warning message:")) return(below[1])
+    if (startsWith(text[i], "Warning message:")) {
+      return(below[1])
+    }
     numbered <- grepl("^[0-9]+: |^ ", below)
     grep("^[0-9]+: ", below[cumsum(!numbered) == 0L], value = TRUE)
   }))
@@ -122,7 +133,7 @@ if (!plan_only) {
   done <- list()
   for (i in seq_len(nrow(todo))) {
     log_file <- file.path(log_dir, paste0(todo$log[i], ".log"))
-    started  <- Sys.time()
+    started <- Sys.time()
     message(sprintf("%s  %s", format(started, "%H:%M"), todo$script[i]))
 
     result <- if (todo$step[i] == "07" && n_productions() < 2L) {
@@ -133,15 +144,19 @@ if (!plan_only) {
 
     minutes <- round(as.numeric(difftime(Sys.time(), started, units = "mins")), 1)
     message(sprintf("       %s (%s min)", result, minutes))
-    done[[i]] <- data.table(script = todo$script[i], started = format(started, "%Y-%m-%d %H:%M:%S"),
-                            minutes = minutes, result = result, log = basename(log_file))
+    done[[i]] <- data.table(
+      script = todo$script[i], started = format(started, "%Y-%m-%d %H:%M:%S"),
+      minutes = minutes, result = result, log = basename(log_file)
+    )
     fwrite(rbindlist(done), file.path(log_dir, "steps.csv"))
 
     if (result == "failed") {
       message("\nLast messages of ", todo$script[i], ":")
       message(paste0("  ", tail(readLines(log_file, warn = FALSE), 15L), collapse = "\n"))
-      fail("Stopped at %s. Full log: %s\nOnce fixed, resume with --from %s.",
-           todo$script[i], log_file, todo$step[i])
+      fail(
+        "Stopped at %s. Full log: %s\nOnce fixed, resume with --from %s.",
+        todo$script[i], log_file, todo$step[i]
+      )
     }
   }
 

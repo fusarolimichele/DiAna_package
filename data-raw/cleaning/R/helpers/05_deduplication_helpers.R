@@ -12,19 +12,19 @@
 load_master_table <- function(tbl_name, cols = NULL, ensure_quarter = FALSE) {
   tbl_dir <- file.path(MASTER_ROOT, toupper(tbl_name))
   files <- list_quarter_files(tbl_dir, tbl_name, recursive = FALSE)
-  
+
   parts <- vector("list", nrow(files))
-  
+
   for (i in seq_len(nrow(files))) {
     dt <- read_parquet_dt(files$path[i], cols = cols)
-    
+
     if (ensure_quarter && !("quarter" %in% names(dt))) {
       dt[, quarter := files$quarter[i]]
     }
-    
+
     parts[[i]] <- dt
   }
-  
+
   out <- rbindlist(parts, use.names = TRUE, fill = TRUE)
   setDT(out)
   out
@@ -35,16 +35,16 @@ load_master_table <- function(tbl_name, cols = NULL, ensure_quarter = FALSE) {
 # Uses script settings: MEDDRA_CSV, restore_pt_order_from_meddra.
 restore_pt_order <- function(reac_dt) {
   assert_has_cols(reac_dt, c("primaryid", "pt"), "REAC")
-  
+
   if (is.ordered(reac_dt$pt)) {
     return(reac_dt)
   }
-  
+
   if (!restore_pt_order_from_meddra) {
     reac_dt[, pt := as.character(pt)]
     return(reac_dt)
   }
-  
+
   if (!file.exists(MEDDRA_CSV)) {
     stop(
       "REAC$pt is not an ordered factor and MedDRA dictionary was not found at: ",
@@ -53,9 +53,9 @@ restore_pt_order <- function(reac_dt) {
       call. = FALSE
     )
   }
-  
+
   pt_levels <- load_meddra_pt_levels(MEDDRA_CSV)
-  
+
   reac_dt[, pt := pt_factor(pt, pt_levels, "REAC pt")]
   reac_dt
 }
@@ -71,7 +71,7 @@ build_temp_table <- function(demo_view, reac_dt, drug_dt) {
       by = "primaryid"
     ]
   )
-  
+
   temp_drug_PS <- unique(
     drug_dt[order(substance)][
       role_cod == "PS",
@@ -79,7 +79,7 @@ build_temp_table <- function(demo_view, reac_dt, drug_dt) {
       by = "primaryid"
     ]
   )
-  
+
   temp_drug_SS <- unique(
     drug_dt[order(substance)][
       role_cod == "SS",
@@ -87,7 +87,7 @@ build_temp_table <- function(demo_view, reac_dt, drug_dt) {
       by = "primaryid"
     ]
   )
-  
+
   temp_drug_IC <- unique(
     drug_dt[order(substance)][
       role_cod %in% c("I", "C"),
@@ -95,7 +95,7 @@ build_temp_table <- function(demo_view, reac_dt, drug_dt) {
       by = "primaryid"
     ]
   )
-  
+
   temp_drug_suspected <- unique(
     drug_dt[order(substance)][
       role_cod %in% c("PS", "SS"),
@@ -103,14 +103,14 @@ build_temp_table <- function(demo_view, reac_dt, drug_dt) {
       by = "primaryid"
     ]
   )
-  
+
   setkey(demo_view, primaryid)
   setkey(temp_reac, primaryid)
   setkey(temp_drug_PS, primaryid)
   setkey(temp_drug_SS, primaryid)
   setkey(temp_drug_IC, primaryid)
   setkey(temp_drug_suspected, primaryid)
-  
+
   temp <- temp_reac[
     temp_drug_suspected[
       temp_drug_IC[
@@ -124,7 +124,7 @@ build_temp_table <- function(demo_view, reac_dt, drug_dt) {
     ],
     on = "primaryid"
   ]
-  
+
   list(
     temp = temp[],
     counts = data.table(
@@ -152,33 +152,33 @@ build_temp_table <- function(demo_view, reac_dt, drug_dt) {
 # report (by fda_dt) is kept (flag FALSE).
 flag_duplicates <- function(temp, key_cols, flag_name) {
   assert_has_cols(temp, c("primaryid", "fda_dt", key_cols), paste0("temp for ", flag_name))
-  
+
   # Preserve old behavior exactly:
   #   temp <- temp[order(fda_dt)]
   # This keeps base/data.table NA-last ordering semantics.
   temp <- copy(temp)
   temp <- temp[order(fda_dt)]
-  
+
   # Preserve .GRP semantics, including grouping on NA values.
   temp_grouped <- temp[, DUP_ID := .GRP, by = key_cols]
-  
+
   dup_sizes <- temp_grouped[, .N, by = "DUP_ID"]
   singlet_dup_ids <- dup_sizes[N == 1L, DUP_ID]
-  
+
   singlets_pids <- temp_grouped[DUP_ID %in% singlet_dup_ids, primaryid]
-  
+
   duplicates <- temp_grouped[!primaryid %chin% singlets_pids]
-  
+
   duplicates_pids <- duplicates[
     duplicates[, .I[primaryid == last(primaryid)], by = "DUP_ID"]$V1,
     primaryid
   ]
-  
+
   kept_pids <- c(singlets_pids, duplicates_pids)
-  
+
   flags <- temp[, .(primaryid)]
   flags[, (flag_name) := !primaryid %chin% kept_pids]
-  
+
   list(
     flags = flags[],
     counts = data.table(

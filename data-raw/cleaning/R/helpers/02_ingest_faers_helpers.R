@@ -10,7 +10,7 @@
 truncate_text <- function(x, max_chars = 80L) {
   x <- as.character(x)
   x[is.na(x)] <- NA_character_
-  
+
   too_long <- !is.na(x) & nchar(x) > max_chars
   x[too_long] <- paste0(substr(x[too_long], 1L, max_chars - 3L), "...")
   x
@@ -35,24 +35,24 @@ profile_columns <- function(dt, file_path, table_name, quarter, column_names,
       example_values = character()
     ))
   }
-  
+
   out <- rbindlist(
     lapply(column_names, function(col) {
       vals <- dt[[col]]
       vals_chr <- trimws(as.character(vals))
       vals_chr[vals_chr == ""] <- NA_character_
-      
+
       non_missing <- vals_chr[!is.na(vals_chr)]
       uniq_vals <- unique(non_missing)
       uniq_vals <- truncate_text(uniq_vals, max_chars = max_chars)
-      
+
       examples <- head(uniq_vals, max_examples)
       example_text <- if (length(examples)) {
         paste(examples, collapse = " | ")
       } else {
         NA_character_
       }
-      
+
       data.table(
         timestamp = format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
         file_path = file_path,
@@ -68,21 +68,27 @@ profile_columns <- function(dt, file_path, table_name, quarter, column_names,
     fill = TRUE,
     use.names = TRUE
   )
-  
+
   out
 }
 
 # Append new rows to the column-profile log.
 append_column_profiles <- function(profiles_dt, new_rows) {
-  if (nrow(new_rows) == 0L) return(profiles_dt)
-  if (nrow(profiles_dt) == 0L) return(copy(new_rows))
+  if (nrow(new_rows) == 0L) {
+    return(profiles_dt)
+  }
+  if (nrow(profiles_dt) == 0L) {
+    return(copy(new_rows))
+  }
   rbindlist(list(profiles_dt, new_rows), fill = TRUE, use.names = TRUE)
 }
 
 # Print one message per profiled unexpected column.
 message_column_profiles <- function(profile_dt) {
-  if (nrow(profile_dt) == 0L) return(invisible(NULL))
-  
+  if (nrow(profile_dt) == 0L) {
+    return(invisible(NULL))
+  }
+
   for (i in seq_len(nrow(profile_dt))) {
     message(sprintf(
       paste0(
@@ -98,7 +104,7 @@ message_column_profiles <- function(profile_dt) {
       ifelse(is.na(profile_dt$example_values[i]), "<all missing>", profile_dt$example_values[i])
     ))
   }
-  
+
   invisible(NULL)
 }
 
@@ -112,22 +118,26 @@ is_blank_or_na <- function(x) {
 find_all_missing_v_columns <- function(dt) {
   nms <- names(dt)
   v_cols <- nms[grepl("^v[0-9]+$", nms, perl = TRUE)]
-  
-  if (!length(v_cols)) return(character())
-  
+
+  if (!length(v_cols)) {
+    return(character())
+  }
+
   keep_artifacts <- vapply(
     v_cols,
     function(nm) all(is_blank_or_na(dt[[nm]])),
     logical(1)
   )
-  
+
   v_cols[keep_artifacts]
 }
 
 # Drop the given columns (by reference) if they exist.
 drop_columns_if_present <- function(dt, cols) {
   cols <- intersect(cols, names(dt))
-  if (!length(cols)) return(dt)
+  if (!length(cols)) {
+    return(dt)
+  }
   dt[, (cols) := NULL]
   dt
 }
@@ -136,8 +146,10 @@ drop_columns_if_present <- function(dt, cols) {
 message_ignored_artifact_columns <- function(path, table_name, quarter, column_names,
                                              stage,
                                              notes = "All-missing placeholder columns from fread fill behavior.") {
-  if (!length(column_names)) return(invisible(NULL))
-  
+  if (!length(column_names)) {
+    return(invisible(NULL))
+  }
+
   message(sprintf(
     paste0(
       "Ignoring artifact column(s) | table=%s | quarter=%s | stage=%s | ",
@@ -149,11 +161,11 @@ message_ignored_artifact_columns <- function(path, table_name, quarter, column_n
     path,
     paste(column_names, collapse = ", ")
   ))
-  
+
   if (!is.na(notes) && nzchar(notes)) {
     message("  reason: ", notes)
   }
-  
+
   invisible(NULL)
 }
 
@@ -161,7 +173,7 @@ message_ignored_artifact_columns <- function(path, table_name, quarter, column_n
 # '18Q1'.
 extract_quarter_yyq <- function(x) {
   s <- toupper(paste(x, collapse = " "))
-  
+
   m1 <- regexpr("((19|20)[0-9]{2})Q[1-4]", s, perl = TRUE)
   if (m1[1] != -1L) {
     hit <- regmatches(s, m1)
@@ -169,12 +181,12 @@ extract_quarter_yyq <- function(x) {
     qtr <- sub("^.*(Q[1-4])$", "\\1", hit)
     return(paste0(substr(yr4, 3, 4), qtr))
   }
-  
+
   m2 <- regexpr("[0-9]{2}Q[1-4]", s, perl = TRUE)
   if (m2[1] != -1L) {
     return(regmatches(s, m2))
   }
-  
+
   NA_character_
 }
 
@@ -182,16 +194,32 @@ extract_quarter_yyq <- function(x) {
 # unrecognized.
 table_from_path <- function(path) {
   b <- basename(path)
-  
-  if (grepl("(?i)^demo", b, perl = TRUE))    return("DEMO")
-  if (grepl("(?i)^drug", b, perl = TRUE))    return("DRUG")
-  if (grepl("(?i)^indi", b, perl = TRUE))    return("INDI")
-  if (grepl("(?i)^outc", b, perl = TRUE))    return("OUTC")
-  if (grepl("(?i)^reac", b, perl = TRUE))    return("REAC")
-  if (grepl("(?i)^rpsr", b, perl = TRUE))    return("RPSR")
-  if (grepl("(?i)^ther", b, perl = TRUE))    return("THER")
-  if (grepl("(?i)^delete", b, perl = TRUE))  return("DELETED")
-  
+
+  if (grepl("(?i)^demo", b, perl = TRUE)) {
+    return("DEMO")
+  }
+  if (grepl("(?i)^drug", b, perl = TRUE)) {
+    return("DRUG")
+  }
+  if (grepl("(?i)^indi", b, perl = TRUE)) {
+    return("INDI")
+  }
+  if (grepl("(?i)^outc", b, perl = TRUE)) {
+    return("OUTC")
+  }
+  if (grepl("(?i)^reac", b, perl = TRUE)) {
+    return("REAC")
+  }
+  if (grepl("(?i)^rpsr", b, perl = TRUE)) {
+    return("RPSR")
+  }
+  if (grepl("(?i)^ther", b, perl = TRUE)) {
+    return("THER")
+  }
+  if (grepl("(?i)^delete", b, perl = TRUE)) {
+    return("DELETED")
+  }
+
   NA_character_
 }
 
@@ -241,29 +269,31 @@ convert_all_to_character <- function(dt) {
 coalesce_duplicate_names <- function(dt) {
   nms <- names(dt)
   dup_targets <- unique(nms[duplicated(nms)])
-  
-  if (!length(dup_targets)) return(dt)
-  
+
+  if (!length(dup_targets)) {
+    return(dt)
+  }
+
   for (nm in dup_targets) {
     idx <- which(names(dt) == nm)
     target_idx <- idx[1L]
-    
+
     if (length(idx) > 1L) {
       for (j in idx[-1L]) {
         target_vals <- dt[[target_idx]]
         repl_vals <- dt[[j]]
-        
+
         miss <- is.na(target_vals) | target_vals == ""
         if (any(miss)) {
           set(dt, i = which(miss), j = target_idx, value = repl_vals[miss])
         }
       }
-      
+
       keep_idx <- setdiff(seq_along(dt), idx[-1L])
       dt <- dt[, ..keep_idx]
     }
   }
-  
+
   dt
 }
 
@@ -271,12 +301,12 @@ coalesce_duplicate_names <- function(dt) {
 validate_table_specs <- function(specs) {
   for (tbl in names(specs)) {
     spec <- specs[[tbl]]
-    
+
     if (is.null(spec$exclude)) {
       spec$exclude <- character()
       specs[[tbl]] <- spec
     }
-    
+
     overlap <- intersect(spec$keep, spec$exclude)
     if (length(overlap)) {
       stop(
@@ -288,7 +318,7 @@ validate_table_specs <- function(specs) {
       )
     }
   }
-  
+
   invisible(TRUE)
 }
 
@@ -296,9 +326,9 @@ validate_table_specs <- function(specs) {
 read_deleted_ascii <- function(path) {
   first_line <- readLines(path, n = 1L, warn = FALSE, encoding = "UTF-8")
   first_line_norm <- trimws(tolower(first_line))
-  
+
   has_header <- identical(first_line_norm, "caseid")
-  
+
   dt <- tryCatch(
     {
       data.table::fread(
@@ -317,9 +347,9 @@ read_deleted_ascii <- function(path) {
       try(closeAllConnections(), silent = TRUE)
     }
   )
-  
+
   setDT(dt)
-  
+
   if (has_header) {
     setnames(dt, normalize_names(names(dt)))
   } else {
@@ -334,21 +364,25 @@ read_deleted_ascii <- function(path) {
     }
     setnames(dt, "caseid")
   }
-  
+
   dt
 }
 
 # Append new rows to the schema-warnings log.
 append_schema_warnings <- function(warnings_dt, new_rows) {
-  if (nrow(warnings_dt) == 0L) return(copy(new_rows))
+  if (nrow(warnings_dt) == 0L) {
+    return(copy(new_rows))
+  }
   rbindlist(list(warnings_dt, new_rows), fill = TRUE, use.names = TRUE)
 }
 
 # Add one schema-warning row per column to the log; returns the updated log.
 log_schema_warning <- function(warnings_dt, file_path, table_name, quarter,
                                warning_type, column_names, notes = NA_character_) {
-  if (!length(column_names)) return(warnings_dt)
-  
+  if (!length(column_names)) {
+    return(warnings_dt)
+  }
+
   new_rows <- data.table(
     timestamp = format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
     file_path = file_path,
@@ -358,7 +392,7 @@ log_schema_warning <- function(warnings_dt, file_path, table_name, quarter,
     column_name = column_names,
     notes = notes
   )
-  
+
   append_schema_warnings(warnings_dt, new_rows)
 }
 
@@ -366,8 +400,10 @@ log_schema_warning <- function(warnings_dt, file_path, table_name, quarter,
 report_discarded_columns <- function(path, table_name, quarter, column_names,
                                      discard_stage,
                                      notes = NA_character_) {
-  if (!length(column_names)) return(invisible(NULL))
-  
+  if (!length(column_names)) {
+    return(invisible(NULL))
+  }
+
   msg <- sprintf(
     paste0(
       "Discarded column(s) detected | ",
@@ -379,13 +415,13 @@ report_discarded_columns <- function(path, table_name, quarter, column_names,
     path,
     paste(column_names, collapse = ", ")
   )
-  
+
   message(msg)
-  
+
   if (!is.na(notes) && nzchar(notes)) {
     message("  reason: ", notes)
   }
-  
+
   warning(msg, call. = FALSE)
   invisible(msg)
 }
@@ -397,7 +433,7 @@ abort_on_discarded_columns <- function(path, table_name, quarter, column_names,
   if (!isTRUE(fail_on_discarded) || !length(column_names)) {
     return(invisible(NULL))
   }
-  
+
   stop(
     sprintf(
       paste0(
@@ -443,19 +479,19 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
         try(closeAllConnections(), silent = TRUE)
       }
     )
-    
+
     setDT(dt)
     setnames(dt, normalize_names(names(dt)))
   }
-  
+
   qtr <- extract_quarter_yyq(path)
   if (is.na(qtr)) {
     stop("Could not extract quarter from path: ", path, call. = FALSE)
   }
-  
+
   # Drop all-missing fread placeholder columns like v1, v2, ...
   artifact_v_cols_raw <- find_all_missing_v_columns(dt)
-  
+
   if (length(artifact_v_cols_raw)) {
     message_ignored_artifact_columns(
       path = path,
@@ -464,14 +500,14 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       column_names = artifact_v_cols_raw,
       stage = "raw_read"
     )
-    
+
     dt <- drop_columns_if_present(dt, artifact_v_cols_raw)
   }
-  
+
   # 1) raw columns that are completely unknown before harmonization
   allowed_raw_names <- unique(c(names(spec$rename), spec$keep, spec$exclude))
   unexpected_raw <- setdiff(names(dt), allowed_raw_names)
-  
+
   if (length(unexpected_raw)) {
     report_discarded_columns(
       path = path,
@@ -481,7 +517,7 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       discard_stage = "unexpected_raw_column",
       notes = "Column present in source TXT but not in rename map, keep list, or explicit exclude list."
     )
-    
+
     schema_warnings_dt <- log_schema_warning(
       warnings_dt = schema_warnings_dt,
       file_path = path,
@@ -491,7 +527,7 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       column_names = unexpected_raw,
       notes = "Column present in source TXT but not in rename map, keep list, or explicit exclude list."
     )
-    
+
     new_profiles <- profile_columns(
       dt = dt,
       file_path = path,
@@ -502,10 +538,10 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       max_examples = max_profile_examples,
       max_chars = max_profile_chars
     )
-    
+
     message_column_profiles(new_profiles)
     column_profiles_dt <- append_column_profiles(column_profiles_dt, new_profiles)
-    
+
     abort_on_discarded_columns(
       path = path,
       table_name = table_name,
@@ -515,19 +551,19 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       fail_on_discarded = fail_on_discarded_columns
     )
   }
-  
+
   # 2) harmonize names
   src <- intersect(names(spec$rename), names(dt))
   if (length(src)) {
     setnames(dt, old = src, new = unname(spec$rename[src]))
   }
-  
+
   dt <- convert_all_to_character(dt)
   dt <- coalesce_duplicate_names(dt)
-  
+
   # Drop all-missing placeholder columns again in case any remain after harmonization
   artifact_v_cols_harmonized <- find_all_missing_v_columns(dt)
-  
+
   if (length(artifact_v_cols_harmonized)) {
     message_ignored_artifact_columns(
       path = path,
@@ -536,14 +572,14 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       column_names = artifact_v_cols_harmonized,
       stage = "post_harmonization"
     )
-    
+
     dt <- drop_columns_if_present(dt, artifact_v_cols_harmonized)
   }
-  
+
   # 3) after harmonization, every column must be either kept or explicitly excluded
   allowed_after_harmonization <- unique(c(spec$keep, spec$exclude))
   unauthorized_after_harmonization <- setdiff(names(dt), allowed_after_harmonization)
-  
+
   if (length(unauthorized_after_harmonization)) {
     report_discarded_columns(
       path = path,
@@ -553,7 +589,7 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       discard_stage = "unauthorized_after_harmonization",
       notes = "Column present after rename/coalesce but not included in keep or explicit exclude list."
     )
-    
+
     schema_warnings_dt <- log_schema_warning(
       warnings_dt = schema_warnings_dt,
       file_path = path,
@@ -563,7 +599,7 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       column_names = unauthorized_after_harmonization,
       notes = "Column present after rename/coalesce but not included in keep or explicit exclude list."
     )
-    
+
     new_profiles <- profile_columns(
       dt = dt,
       file_path = path,
@@ -574,10 +610,10 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       max_examples = max_profile_examples,
       max_chars = max_profile_chars
     )
-    
+
     message_column_profiles(new_profiles)
     column_profiles_dt <- append_column_profiles(column_profiles_dt, new_profiles)
-    
+
     abort_on_discarded_columns(
       path = path,
       table_name = table_name,
@@ -587,10 +623,10 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       fail_on_discarded = fail_on_discarded_columns
     )
   }
-  
+
   # 4) report columns intentionally excluded
   intentionally_excluded <- intersect(names(dt), spec$exclude)
-  
+
   if (length(intentionally_excluded)) {
     message(
       sprintf(
@@ -602,17 +638,17 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
       )
     )
   }
-  
+
   # 5) keep only staged columns
   keep <- intersect(spec$keep, names(dt))
   dt <- dt[, ..keep]
-  
+
   # 6) add quarter and finalize
   dt[, quarter := qtr]
   dt <- repair_invalid_utf8(dt, label = path)
   dt <- normalize_empty_strings(dt)
   dt <- unique(dt)
-  
+
   attr(dt, "schema_warnings_dt") <- schema_warnings_dt
   attr(dt, "column_profiles_dt") <- column_profiles_dt
   dt
@@ -625,9 +661,9 @@ read_faers_ascii <- function(path, table_name, spec, schema_warnings_dt, column_
 write_stage_table <- function(table_name, quarter, files, spec, schema_warnings_dt, column_profiles_dt) {
   out_dir <- file.path(STAGE_ROOT, table_name)
   dir_create_safe(out_dir)
-  
+
   out_file <- file.path(out_dir, sprintf("%s_%s.parquet", table_name, quarter))
-  
+
   if (file.exists(out_file) && !quarter %in% redo_quarters) {
     message(sprintf("Skipping existing %s %s", table_name, quarter))
     return(list(
@@ -639,15 +675,15 @@ write_stage_table <- function(table_name, quarter, files, spec, schema_warnings_
       column_profiles_dt = column_profiles_dt
     ))
   }
-  
+
   message(sprintf("Building %s %s from %d file(s)", table_name, quarter, length(files)))
-  
+
   parts <- vector("list", length(files))
-  
+
   for (k in seq_along(files)) {
     p <- files[k]
     message("  reading: ", p)
-    
+
     part <- read_faers_ascii(
       path = p,
       table_name = table_name,
@@ -655,30 +691,30 @@ write_stage_table <- function(table_name, quarter, files, spec, schema_warnings_
       schema_warnings_dt = schema_warnings_dt,
       column_profiles_dt = column_profiles_dt
     )
-    
+
     schema_warnings_dt <- attr(part, "schema_warnings_dt")
     column_profiles_dt <- attr(part, "column_profiles_dt")
-    
+
     attr(part, "schema_warnings_dt") <- NULL
     attr(part, "column_profiles_dt") <- NULL
-    
+
     parts[[k]] <- part
   }
-  
+
   dt <- rbindlist(parts, use.names = TRUE, fill = TRUE)
   dt <- unique(dt)
-  
+
   write_parquet(
     x = dt,
     sink = out_file,
     compression = parquet_compression
   )
-  
+
   n_rows <- nrow(dt)
-  
+
   rm(parts, dt)
   gc()
-  
+
   list(
     out_file = out_file,
     n_rows = n_rows,
@@ -702,7 +738,7 @@ file_exists_or_fail <- function(path, label) {
 # fread that stops on any parsing warning (used by the ingest checks).
 strict_fread <- function(file, ..., fail_on_warning = TRUE) {
   warnings_seen <- character()
-  
+
   out <- withCallingHandlers(
     {
       message("Reading: ", file)
@@ -716,7 +752,7 @@ strict_fread <- function(file, ..., fail_on_warning = TRUE) {
       invokeRestart("muffleWarning")
     }
   )
-  
+
   if (fail_on_warning && length(warnings_seen) > 0L) {
     stop(
       sprintf(
@@ -726,7 +762,7 @@ strict_fread <- function(file, ..., fail_on_warning = TRUE) {
       call. = FALSE
     )
   }
-  
+
   out
 }
 
@@ -740,9 +776,9 @@ count_file_lines <- function(path) {
 choose_representative_files <- function(inv) {
   inv2 <- copy(inv[include_for_stage == TRUE])
   setorder(inv2, quarter, table_name, file_name)
-  
+
   picks <- character()
-  
+
   add_pick <- function(x) {
     for (p in x) {
       if (!is.na(p) && nzchar(p) && !(p %in% picks)) {
@@ -750,19 +786,19 @@ choose_representative_files <- function(inv) {
       }
     }
   }
-  
+
   # earliest and latest recognized files
   if (nrow(inv2) > 0L) {
     add_pick(inv2$path[1L])
     add_pick(inv2$path[nrow(inv2)])
   }
-  
+
   # target some load-bearing tables if present
   for (tbl in c("DEMO", "DRUG", "REAC", "THER", "INDI")) {
     cand <- inv2[table_name == tbl, path]
     if (length(cand)) add_pick(cand[1L])
   }
-  
+
   # fill up to 5 if needed
   if (length(picks) < 5L) {
     for (p in inv2$path) {
@@ -770,7 +806,7 @@ choose_representative_files <- function(inv) {
       if (length(picks) >= 5L) break
     }
   }
-  
+
   unique(picks)[seq_len(min(5L, length(unique(picks))))]
 }
 
@@ -781,7 +817,7 @@ read_header_only_expected_cols <- function(path, table_name, spec) {
   if (identical(table_name, "DELETED")) {
     return(c("caseid", "quarter"))
   }
-  
+
   hdr <- strict_fread(
     file = path,
     sep = "$",
@@ -794,18 +830,18 @@ read_header_only_expected_cols <- function(path, table_name, spec) {
     showProgress = FALSE,
     data.table = TRUE
   )
-  
+
   setDT(hdr)
   setnames(hdr, normalize_names(names(hdr)))
-  
+
   src <- intersect(names(spec$rename), names(hdr))
   if (length(src)) {
     setnames(hdr, old = src, new = unname(spec$rename[src]))
   }
-  
+
   hdr <- convert_all_to_character(hdr)
   hdr <- coalesce_duplicate_names(hdr)
-  
+
   keep <- intersect(spec$keep, names(hdr))
   c(keep, "quarter")
 }
@@ -817,7 +853,7 @@ read_faers_ascii_check <- function(path, table_name, spec) {
     first_line <- readLines(path, n = 1L, warn = FALSE, encoding = "UTF-8")
     first_line_norm <- trimws(tolower(first_line))
     has_header <- identical(first_line_norm, "caseid")
-    
+
     dt <- strict_fread(
       file = path,
       sep = "$",
@@ -829,9 +865,9 @@ read_faers_ascii_check <- function(path, table_name, spec) {
       showProgress = FALSE,
       data.table = TRUE
     )
-    
+
     setDT(dt)
-    
+
     if (has_header) {
       setnames(dt, normalize_names(names(dt)))
     } else {
@@ -843,7 +879,6 @@ read_faers_ascii_check <- function(path, table_name, spec) {
       }
       setnames(dt, "caseid")
     }
-    
   } else {
     dt <- strict_fread(
       file = path,
@@ -856,35 +891,35 @@ read_faers_ascii_check <- function(path, table_name, spec) {
       showProgress = FALSE,
       data.table = TRUE
     )
-    
+
     setDT(dt)
     setnames(dt, normalize_names(names(dt)))
   }
-  
+
   src <- intersect(names(spec$rename), names(dt))
   if (length(src)) {
     setnames(dt, old = src, new = unname(spec$rename[src]))
   }
-  
+
   dt <- convert_all_to_character(dt)
   dt <- coalesce_duplicate_names(dt)
-  
+
   keep <- intersect(spec$keep, names(dt))
-  
+
   if (identical(table_name, "DELETED") && !identical(keep, "caseid")) {
     fail(
       "DELETED ingest did not resolve to caseid column for file: %s | names seen: %s",
       path, paste(names(dt), collapse = ", ")
     )
   }
-  
+
   dt <- dt[, ..keep]
-  
+
   qtr <- extract_quarter_yyq(path)
   if (is.na(qtr)) {
     fail("Could not extract quarter from path during validation: %s", path)
   }
-  
+
   dt[, quarter := qtr]
   dt <- repair_invalid_utf8(dt, label = path)
   dt <- normalize_empty_strings(dt)
@@ -897,16 +932,16 @@ assert_identical_dt <- function(x, y, msg_prefix) {
   if (!identical(names(x), names(y))) {
     fail("%s: column names differ.", msg_prefix)
   }
-  
+
   x2 <- copy(x)
   y2 <- copy(y)
-  
+
   setcolorder(x2, names(x))
   setcolorder(y2, names(y))
-  
+
   setkeyv(x2, names(x2))
   setkeyv(y2, names(y2))
-  
+
   if (!identical(x2, y2)) {
     fail("%s: data content differs.", msg_prefix)
   }

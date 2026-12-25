@@ -40,7 +40,7 @@ source(file.path(HELPERS_DIR, "utils.R"))
 source(file.path(HELPERS_DIR, "06_merge_quarters_helpers.R"))
 
 MANIFEST_CSV <- file.path(RDS_ROOT, "consolidate_manifest.csv")
-COUNTS_CSV   <- file.path(RDS_ROOT, "consolidate_counts.csv")
+COUNTS_CSV <- file.path(RDS_ROOT, "consolidate_counts.csv")
 DB_INDEX_RDS <- file.path(RDS_ROOT, "faers_master_db_index.rds")
 
 # RDS-specific: strongly recommended FALSE for very large tables
@@ -78,14 +78,14 @@ check_drug_druginfo_key_set <- FALSE
 # parquet regardless of output_format, and are never written as RDS.
 parquet_tables <- c("DRUG_INFO")
 
-wants_rds     <- output_format %in% c("rds",  "both")
+wants_rds <- output_format %in% c("rds", "both")
 wants_parquet <- output_format %in% c("parquet", "both")
 
 # ------------------------------- main ---------------------------------------- #
 
 dir_create_safe(RDS_ROOT)
 
-manifest    <- load_manifest(MANIFEST_CSV, CONSOLIDATE_MANIFEST_SPEC)
+manifest <- load_manifest(MANIFEST_CSV, CONSOLIDATE_MANIFEST_SPEC)
 counts_list <- list()
 
 tables <- resolve_tables()
@@ -95,10 +95,10 @@ if (!length(tables)) {
 
 meddra_levels <- load_meddra_pt_levels(MEDDRA_CSV)
 
-demo_primaryids  <- NULL
+demo_primaryids <- NULL
 table_primaryids <- list()
-drug_keys        <- NULL
-drug_info_keys   <- NULL
+drug_keys <- NULL
+drug_info_keys <- NULL
 
 for (tbl_name in tables) {
   message("Consolidating ", tbl_name, "...")
@@ -125,7 +125,7 @@ for (tbl_name in tables) {
     col_names <- arrow_tbl$schema$names
 
     counts_list[[length(counts_list) + 1L]] <- data.table(
-      step   = c(
+      step = c(
         paste0(tbl_name, "_source_files"), paste0(tbl_name, "_source_rows"),
         paste0(tbl_name, "_final_rows"),   paste0(tbl_name, "_final_cols")
       ),
@@ -145,7 +145,7 @@ for (tbl_name in tables) {
     }
 
     if (check_drug_druginfo_key_set &&
-        all(c("primaryid", "drug_seq") %in% col_names)) {
+      all(c("primaryid", "drug_seq") %in% col_names)) {
       drug_info_keys <- unique(data.table(
         primaryid = as.character(as.vector(arrow_tbl[["primaryid"]])),
         drug_seq  = as.character(as.vector(arrow_tbl[["drug_seq"]]))
@@ -154,7 +154,6 @@ for (tbl_name in tables) {
 
     res_list <- list(save_table_parquet(arrow_tbl, tbl_name))
     rm(arrow_tbl)
-
   } else {
     # R path: materialise into data.table for type restoration, then write
     # RDS and/or parquet from the in-memory table.
@@ -167,7 +166,7 @@ for (tbl_name in tables) {
     dt <- obj$data
 
     counts_list[[length(counts_list) + 1L]] <- data.table(
-      step   = c(
+      step = c(
         paste0(tbl_name, "_source_files"), paste0(tbl_name, "_source_rows"),
         paste0(tbl_name, "_final_rows"),   paste0(tbl_name, "_final_cols")
       ),
@@ -203,7 +202,7 @@ for (tbl_name in tables) {
     }
 
     res_list <- list()
-    if (wants_rds)     res_list <- c(res_list, list(save_table_rds(dt, tbl_name)))
+    if (wants_rds) res_list <- c(res_list, list(save_table_rds(dt, tbl_name)))
     if (wants_parquet) res_list <- c(res_list, list(save_table_parquet(dt, tbl_name)))
 
     rm(dt)
