@@ -531,7 +531,13 @@ disproportionality_trend <- function(
     }
   } else if (time_granularity == "quarter") {
     check_workspace_defaults("temp_demo_supp")
-    temp_demo <- temp_demo_supp[, period := quarter]
+    # one row per report: Demo_supp has several when a report has several
+    # sources (rpsr_cod). This also makes a copy, so the caller's table is not
+    # modified by reference
+    temp_demo <- unique(temp_demo_supp[, .(primaryid, period = quarter)])
+    if (length(restriction) > 1) {
+      temp_demo <- temp_demo[primaryid %in% restriction] %>% droplevels()
+    }
   } else if (time_granularity == "month") {
     temp_demo <- temp_demo[, period := as.numeric(substr(
       ifelse(is.na(init_fda_dt), fda_dt, init_fda_dt), 1, 6

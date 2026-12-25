@@ -16,6 +16,7 @@ First release on CRAN.
 * DiAna now requires R 4.1.0 or later (it already used the `\(x)` syntax).
 
 ## Bug fixes
+* `disproportionality_trend()` with `time_granularity = "quarter"` now applies `restriction` to the total number of reports, and counts each report once even when `Demo_supp` has several rows for it. Previously the totals were too high: **earlier quarterly trends may differ, mostly those with a `restriction`**. It also no longer adds a `period` column to the table passed as `temp_demo_supp`. Yearly and monthly trends were not affected.
 * The ROR and its 95% confidence interval are now computed precisely, so they are the same in every R version. They came from `stats::fisher.test()`, whose limits can be off by about 0.1% and differ between R versions, so after rounding a limit could change in the second decimal (e.g. 41.71 instead of 41.67). Large upper limits change most.
 * `render_forest()` with `point_size` or `xcoord_lims` failed with "could not find function" since ggplot2 is no longer attached by `library(DiAna)`; it now calls these ggplot2 functions explicitly.
 * `render_tto()` with `nested` drew every group in the same gray and failed when `nested_colors` was given; groups now get their colors and a legend.
