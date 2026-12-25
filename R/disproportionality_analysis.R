@@ -13,7 +13,7 @@
 #' @param reac_selected A list of adverse events for analysis. Can be a list of lists (to collapse terms together).
 #' @param meddra_level The desired MedDRA level for analysis (default is "pt").
 #' @param drug_level The desired drug level for analysis (default is "substance"). If set to "custom" allows a list of lists for reac_selected (collapsing multiple terms).
-#' @param restriction Primary IDs to consider for analysis (default is "none", which includes the entire population). If set to Demo\[!RB_duplicates_only_susp\]$primaryid, for example, allows to exclude duplicates according to one of the deduplication algorithms.
+#' @param restriction Primary IDs to consider for analysis (default is "none", which includes the entire population). If set to Demo\[!RB_duplicates_only_susp\]$primaryid, for example, allows to exclude duplicates according to one of the deduplication algorithms. An empty vector (e.g. from a filter that matched no reports) gives an error.
 #' @param minimum_cases Threshold of minimum cases for identifying a signal (default is 3).
 #' @param log2_threshold Threshold for defining the significance of the lower limit of the Information Component (default is 0).
 #' @param multiple_comparison Logical specifying whether to perform Bonferroni correction for multiple testing on the ROR. Default to TRUE. Particularly important when running the disproportionality on many combinations.
@@ -71,6 +71,7 @@ disproportionality_analysis <- function(
   }
 
   check_workspace_defaults(c("temp_drug", "temp_reac"))
+  restricted <- is_restricted(restriction)
 
   # reformat drug and reac input
   drug_selected <- format_input_disproportionality(drug_selected)
@@ -85,7 +86,7 @@ disproportionality_analysis <- function(
   }
 
   # restrict to specific subpopulation
-  if (length(restriction) > 1) {
+  if (restricted) {
     temp_drug <- temp_drug[primaryid %in% restriction] %>% droplevels()
     temp_reac <- temp_reac[primaryid %in% restriction] %>% droplevels()
   }
@@ -511,10 +512,11 @@ disproportionality_trend <- function(
   min_2004 = TRUE
 ) {
   check_workspace_defaults(c("temp_drug", "temp_reac", "temp_demo"))
+  restricted <- is_restricted(restriction)
   # keep only the needed columns: this also makes a copy, so adding `period`
   # below does not modify the caller's Demo by reference
   temp_demo <- temp_demo[, .(primaryid, init_fda_dt, fda_dt)]
-  if (length(restriction) > 1) {
+  if (restricted) {
     temp_drug <- temp_drug[primaryid %in% restriction] %>% droplevels()
     temp_reac <- temp_reac[primaryid %in% restriction] %>% droplevels()
     temp_demo <- temp_demo[primaryid %in% restriction] %>% droplevels()
@@ -535,7 +537,7 @@ disproportionality_trend <- function(
     # sources (rpsr_cod). This also makes a copy, so the caller's table is not
     # modified by reference
     temp_demo <- unique(temp_demo_supp[, .(primaryid, period = quarter)])
-    if (length(restriction) > 1) {
+    if (restricted) {
       temp_demo <- temp_demo[primaryid %in% restriction] %>% droplevels()
     }
   } else if (time_granularity == "month") {
