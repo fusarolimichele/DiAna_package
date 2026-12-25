@@ -69,6 +69,8 @@ disproportionality_trend(
   includes the entire population). If set to
   Demo\[!RB_duplicates_only_susp\]\$primaryid, for example, allows to
   exclude duplicates according to one of the deduplication algorithms.
+  An empty vector (e.g. from a filter that matched no reports) gives an
+  error.
 
 - time_granularity:
 

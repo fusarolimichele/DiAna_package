@@ -71,6 +71,23 @@ First release on CRAN.
 
 ### Bug fixes
 
+- [`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md),
+  [`disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/disproportionality_trend.md)
+  and
+  [`time_to_onset_analysis()`](https://pvverse.github.io/DiAna/reference/time_to_onset_analysis.md)
+  no longer ignore a `restriction` with a single report, or an empty
+  one. Both silently ran on the entire database. A single report is now
+  analyzed as requested, and an empty restriction (e.g. from a filter
+  that matched no reports) gives an error. The default,
+  `restriction = "none"`, still analyzes the entire database.
+- [`disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/disproportionality_trend.md)
+  with `time_granularity = "quarter"` now applies `restriction` to the
+  total number of reports, and counts each report once even when
+  `Demo_supp` has several rows for it. Previously the totals were too
+  high: **earlier quarterly trends may differ, mostly those with a
+  `restriction`**. It also no longer adds a `period` column to the table
+  passed as `temp_demo_supp`. Yearly and monthly trends were not
+  affected.
 - [`descriptive()`](https://pvverse.github.io/DiAna/reference/descriptive.md)
   now always shows the number of reports in the row “N”. It was missing
   (`NA`) with 1,000 or more cases and no reference group, and with a
