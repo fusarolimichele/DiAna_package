@@ -212,12 +212,11 @@ descriptive <- function(pids_cases, RG = NULL, drug = NULL,
       gtsummary::modify_table_body(drop_outcome_unknown)
     # format the table
     gt_table <- t %>% tibble::as_tibble()
-    tempN_cases <- as.numeric(gsub("\\*\\*", "", gsub(".*N = ", "", colnames(gt_table)[[2]])))
     suppressWarnings(gt_table <- gt_table %>% tidyr::separate(get(colnames(gt_table)[[2]]),
       sep = ";",
       into = c("N_cases", "%_cases")
     ))
-    gt_table <- rbind(c("N", tempN_cases, ""), gt_table)
+    gt_table <- rbind(c("N", nrow(temp), ""), gt_table)
     # save it to the excel
     if (save_in_excel) {
       writexl::write_xlsx(gt_table, file_name)
@@ -259,8 +258,6 @@ descriptive <- function(pids_cases, RG = NULL, drug = NULL,
       gtsummary::modify_table_body(drop_outcome_unknown))
     # format the table
     gt_table <- t %>% tibble::as_tibble()
-    tempN_cases <- as.numeric(gsub(",", "", gsub(".*N = ", "", colnames(gt_table)[[2]])))
-    tempN_controls <- as.numeric(gsub(",", "", gsub(".*N = ", "", colnames(gt_table)[[3]])))
     suppressWarnings(gt_table <- gt_table %>% tidyr::separate(get(colnames(gt_table)[[2]]),
       sep = ";",
       into = c("N_cases", "%_cases")
@@ -269,7 +266,7 @@ descriptive <- function(pids_cases, RG = NULL, drug = NULL,
       sep = ";",
       into = c("N_controls", "%_controls")
     ))
-    gt_table <- rbind(c("N", tempN_cases, "", tempN_controls, "", "", ""), gt_table)
+    gt_table <- rbind(c("N", sum(temp$Group == "Cases"), "", sum(temp$Group == "Non-Cases"), "", "", ""), gt_table)
     # save it to the excel
     if (save_in_excel) {
       writexl::write_xlsx(gt_table, file_name)

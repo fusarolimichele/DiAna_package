@@ -16,6 +16,7 @@ First release on CRAN.
 * DiAna now requires R 4.1.0 or later (it already used the `\(x)` syntax).
 
 ## Bug fixes
+* `descriptive()` now always shows the number of reports in the row "N". It was missing (`NA`) with 1,000 or more cases and no reference group, and with a reference group round numbers were in scientific notation (e.g. `1e+05` instead of 100000).
 * The ROR and its 95% confidence interval are now computed precisely, so they are the same in every R version. They came from `stats::fisher.test()`, whose limits can be off by about 0.1% and differ between R versions, so after rounding a limit could change in the second decimal (e.g. 41.71 instead of 41.67). Large upper limits change most.
 * `render_forest()` with `point_size` or `xcoord_lims` failed with "could not find function" since ggplot2 is no longer attached by `library(DiAna)`; it now calls these ggplot2 functions explicitly.
 * `render_tto()` with `nested` drew every group in the same gray and failed when `nested_colors` was given; groups now get their colors and a legend.
