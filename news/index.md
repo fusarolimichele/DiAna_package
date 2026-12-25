@@ -71,6 +71,14 @@ First release on CRAN.
 
 ### Bug fixes
 
+- [`time_to_onset_analysis()`](https://pvverse.github.io/DiAna/reference/time_to_onset_analysis.md)
+  with the default Anderson-Darling test (`test = "AD"`) now computes
+  `D_drug` and `p_drug` by comparing the cases with the other reports of
+  the drug. Previously it repeated the comparison with the other reports
+  of the event, already given by `D_event` and `p_event`: **earlier
+  results for `D_drug` and `p_drug`, and the colors of
+  [`render_tto()`](https://pvverse.github.io/DiAna/reference/render_tto.md),
+  may differ**. `test = "KS"` was not affected.
 - [`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md),
   [`disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/disproportionality_trend.md)
   and
