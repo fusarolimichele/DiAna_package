@@ -42,6 +42,15 @@ as_term_groups <- function(x, arg) {
   groups
 }
 
+#' Do the groups need their own labels?
+#'
+#' `selected` is the output of format_input_disproportionality(). `FALSE` if each
+#' group is a single term with the name of the term, so no grouping is needed.
+#' @noRd
+has_custom_names <- function(selected) {
+  !identical(names(selected), as.character(unlist(selected)))
+}
+
 #' Undo the numbering added by c() to the names of a group
 #'
 #' `c("TGA" = list("a", "b"))` has names "TGA1" and "TGA2": both become "TGA".

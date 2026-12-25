@@ -351,6 +351,38 @@ test_that("Groups whose names end in digits are analyzed separately", {
   res <- run(list("group 6" = list("oxycodone", "morphine"), "group 2" = list("paracetamol", "ibuprofen")))
   expect_setequal(as.character(res$substance), c("group 6", "group 2"))
   res <- run(list("drug 6" = "oxycodone", "drug 2" = "paracetamol"))
-  alone <- run(list("oxycodone", "paracetamol"))
-  expect_equal(sort(res$D_E), sort(alone$D_E))
+  expect_setequal(as.character(res$substance), c("drug 6", "drug 2"))
+})
+
+test_that("Names given to single drugs and events are kept", {
+  run <- function(drugs, events) {
+    res <- disproportionality_analysis(drugs, events, temp_drug = sample_Drug, temp_reac = sample_Reac)
+    res[order(as.character(substance), as.character(event))]
+  }
+  named <- run(
+    list("Drug A" = "oxycodone", "Drug B" = "paracetamol"),
+    list("Event A" = "overdose", "Event B" = "pain")
+  )
+  terms <- run(c("oxycodone", "paracetamol"), c("overdose", "pain"))
+  expect_equal(as.character(named$substance), rep(c("Drug A", "Drug B"), each = 2))
+  expect_equal(as.character(named$event), rep(c("Event A", "Event B"), 2))
+  # only the labels change
+  expect_equal(named[, -c("substance", "event")], terms[, -c("substance", "event")])
+  expect_equal(as.character(terms$substance), rep(c("oxycodone", "paracetamol"), each = 2))
+})
+
+test_that("Unnamed terms of a partly named list are not merged", {
+  run <- function(drugs) {
+    res <- disproportionality_analysis(drugs, "overdose", temp_drug = sample_Drug, temp_reac = sample_Reac)
+    stats::setNames(res$D_E, as.character(res$substance))
+  }
+  alone <- run(c("oxycodone", "paracetamol", "morphine"))
+  res <- run(list("oxycodone", "paracetamol", "Opioid" = "morphine"))
+  expect_setequal(names(res), c("oxycodone", "paracetamol", "Opioid"))
+  expect_equal(res[["oxycodone"]], alone[["oxycodone"]])
+  expect_equal(res[["paracetamol"]], alone[["paracetamol"]])
+  expect_equal(res[["Opioid"]], alone[["morphine"]])
+  # with a group of several terms
+  res <- run(list("oxycodone", "Other" = list("morphine", "paracetamol")))
+  expect_setequal(names(res), c("oxycodone", "Other"))
 })

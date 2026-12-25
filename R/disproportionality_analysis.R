@@ -97,7 +97,7 @@ disproportionality_analysis <- function(
   }
 
   # consider reac groupings
-  if (length(reac_selected) != length(purrr::list_flatten(reac_selected))) {
+  if (has_custom_names(reac_selected)) {
     df_custom <- data.table(
       custom = rep(names(reac_selected), lengths(reac_selected)),
       meddra_level = unlist(reac_selected)
@@ -111,7 +111,7 @@ disproportionality_analysis <- function(
 
 
   # consider drug groupings
-  if (length(drug_selected) != length(purrr::list_flatten(drug_selected))) {
+  if (has_custom_names(drug_selected)) {
     df_custom <- data.table(
       custom = rep(names(drug_selected), lengths(drug_selected)),
       substance = unlist(drug_selected)
@@ -679,6 +679,11 @@ format_input_disproportionality <- function(input) {
   }
   if (!is.list(t)) {
     t <- as.list(t)
+  }
+  # in a partly named list, the unnamed terms are named after themselves
+  if (!is.null(names(t))) {
+    unnamed <- which(is.na(names(t)) | names(t) == "")
+    names(t)[unnamed] <- vapply(t[unnamed], \(x) as.character(unlist(x))[1], character(1))
   }
   if (identical(purrr::flatten(t), t) & !is.null(names(t))) {
     t <- split(unname(t), undo_c_numbering(names(t)))
