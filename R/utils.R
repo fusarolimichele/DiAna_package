@@ -221,6 +221,29 @@ ic_bcpnn <- function(D_E, D, E, TOT) {
   list(IC_median = IC_median, IC_lower = IC_lower, IC_upper = IC_upper)
 }
 
+#' Is the analysis restricted to a set of reports?
+#'
+#' `FALSE` for the default, "none" (the entire database); `TRUE` for one or more
+#' report IDs. An empty restriction is an error: it usually comes from a filter
+#' that matched no reports, and must not be taken as the entire database.
+#' @noRd
+is_restricted <- function(restriction) {
+  if (identical(restriction, "none")) {
+    return(FALSE)
+  }
+  if (all(is.na(restriction))) {
+    stop("`restriction` contains no reports. Check the filter used to select them, ",
+      "or use `restriction = \"none\"` to analyze the entire database.",
+      call. = FALSE
+    )
+  }
+  # e.g. "None" or "suspects"
+  if (is.character(restriction) && all(is.na(suppressWarnings(as.numeric(restriction))))) {
+    stop("`restriction` must be \"none\" or a vector of report IDs (primaryid).", call. = FALSE)
+  }
+  TRUE
+}
+
 #' Wrappers around interactive() and askYesNo(), so tests can mock them
 #' @noRd
 is_interactive <- function() interactive()
