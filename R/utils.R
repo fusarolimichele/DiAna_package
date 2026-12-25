@@ -42,6 +42,45 @@ as_term_groups <- function(x, arg) {
   groups
 }
 
+#' Do the groups need their own labels?
+#'
+#' `selected` is the output of format_input_disproportionality(). `FALSE` if each
+#' group is a single term with the name of the term, so no grouping is needed.
+#' @noRd
+has_custom_names <- function(selected) {
+  !identical(names(selected), as.character(unlist(selected)))
+}
+
+#' Undo the numbering added by c() to the names of a group
+#'
+#' `c("TGA" = list("a", "b"))` has names "TGA1" and "TGA2": both become "TGA".
+#' Only consecutive names numbered 1, 2, ... are changed, so names that simply
+#' end in digits (e.g. "interleukin 6", "interleukin 2") are kept.
+#' @noRd
+undo_c_numbering <- function(nms) {
+  original <- nms
+  i <- 1L
+  while (i < length(nms)) {
+    size <- 1L
+    if (grepl(".1$", original[i])) {
+      stem <- sub("1$", "", original[i])
+      while (i + size <= length(nms) && original[i + size] == paste0(stem, size + 1L)) {
+        size <- size + 1L
+      }
+      if (size > 1L) {
+        nms[seq(i, length.out = size)] <- stem
+        message(
+          "Terms named \"", original[i], "\" to \"", original[i + size - 1L],
+          "\" are analyzed together as \"", stem, "\". To keep them separate, see ",
+          "the details in ?format_input_disproportionality."
+        )
+      }
+    }
+    i <- i + size
+  }
+  nms
+}
+
 #' Unique report IDs for each term group
 #' @noRd
 pids_by_group <- function(ids, terms, groups) {

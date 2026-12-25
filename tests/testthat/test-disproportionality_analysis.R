@@ -349,3 +349,72 @@ test_that("render_forest() options build without errors", {
     expect_no_error(ggplot2::ggplot_build(p))
   }
 })
+
+test_that("Groups whose names end in digits are not merged", {
+  format_quietly <- function(x) suppressMessages(format_input_disproportionality(x))
+  expect_silent(res <- format_input_disproportionality(list("interleukin 6" = "a", "interleukin 2" = "b")))
+  expect_setequal(names(res), c("interleukin 6", "interleukin 2"))
+  expect_equal(unlist(res[["interleukin 6"]]), "a")
+  # not numbered from 1, or not consecutive
+  expect_length(format_quietly(c("cohort2" = "a", "cohort3" = "b")), 2)
+  expect_length(format_quietly(c("cohort1" = "a", "cohort3" = "b")), 2)
+  expect_named(format_quietly(c("covid-19" = "a")), "covid-19")
+  # separate groups numbered from 1, given as lists
+  expect_silent(res <- format_input_disproportionality(list("vitamin b1" = list("a"), "vitamin b2" = list("b"))))
+  expect_named(res, c("vitamin b1", "vitamin b2"))
+})
+
+test_that("The names given by c() to the terms of a group are put back together", {
+  expect_message(
+    res <- format_input_disproportionality(c("TGA" = list("a", "b"), "SGA" = "c")),
+    "\"TGA1\" to \"TGA2\" are analyzed together as \"TGA\""
+  )
+  expect_equal(lapply(res, unlist)[c("TGA", "SGA")], list(TGA = c("a", "b"), SGA = "c"))
+  # the group name itself ends in a digit, or the group has 10 terms or more
+  res <- suppressMessages(format_input_disproportionality(c("interleukin 6" = list("a", "b"), "x" = as.list(letters[1:12]))))
+  expect_setequal(names(res), c("interleukin 6", "x"))
+  expect_equal(unlist(res$x), letters[1:12])
+})
+
+test_that("Groups whose names end in digits are analyzed separately", {
+  run <- function(drugs) {
+    disproportionality_analysis(drugs, "overdose", temp_drug = sample_Drug, temp_reac = sample_Reac)
+  }
+  res <- run(list("group 6" = list("oxycodone", "morphine"), "group 2" = list("paracetamol", "ibuprofen")))
+  expect_setequal(as.character(res$substance), c("group 6", "group 2"))
+  res <- run(list("drug 6" = "oxycodone", "drug 2" = "paracetamol"))
+  expect_setequal(as.character(res$substance), c("drug 6", "drug 2"))
+})
+
+test_that("Names given to single drugs and events are kept", {
+  run <- function(drugs, events) {
+    res <- disproportionality_analysis(drugs, events, temp_drug = sample_Drug, temp_reac = sample_Reac)
+    res[order(as.character(substance), as.character(event))]
+  }
+  named <- run(
+    list("Drug A" = "oxycodone", "Drug B" = "paracetamol"),
+    list("Event A" = "overdose", "Event B" = "pain")
+  )
+  terms <- run(c("oxycodone", "paracetamol"), c("overdose", "pain"))
+  expect_equal(as.character(named$substance), rep(c("Drug A", "Drug B"), each = 2))
+  expect_equal(as.character(named$event), rep(c("Event A", "Event B"), 2))
+  # only the labels change
+  expect_equal(named[, -c("substance", "event")], terms[, -c("substance", "event")])
+  expect_equal(as.character(terms$substance), rep(c("oxycodone", "paracetamol"), each = 2))
+})
+
+test_that("Unnamed terms of a partly named list are not merged", {
+  run <- function(drugs) {
+    res <- disproportionality_analysis(drugs, "overdose", temp_drug = sample_Drug, temp_reac = sample_Reac)
+    stats::setNames(res$D_E, as.character(res$substance))
+  }
+  alone <- run(c("oxycodone", "paracetamol", "morphine"))
+  res <- run(list("oxycodone", "paracetamol", "Opioid" = "morphine"))
+  expect_setequal(names(res), c("oxycodone", "paracetamol", "Opioid"))
+  expect_equal(res[["oxycodone"]], alone[["oxycodone"]])
+  expect_equal(res[["paracetamol"]], alone[["paracetamol"]])
+  expect_equal(res[["Opioid"]], alone[["morphine"]])
+  # with a group of several terms
+  res <- run(list("oxycodone", "Other" = list("morphine", "paracetamol")))
+  expect_setequal(names(res), c("oxycodone", "Other"))
+})

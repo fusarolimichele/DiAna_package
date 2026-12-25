@@ -98,7 +98,7 @@ disproportionality_analysis <- function(
   }
 
   # consider reac groupings
-  if (length(reac_selected) != length(purrr::list_flatten(reac_selected))) {
+  if (has_custom_names(reac_selected)) {
     df_custom <- data.table(
       custom = rep(names(reac_selected), lengths(reac_selected)),
       meddra_level = unlist(reac_selected)
@@ -112,7 +112,7 @@ disproportionality_analysis <- function(
 
 
   # consider drug groupings
-  if (length(drug_selected) != length(purrr::list_flatten(drug_selected))) {
+  if (has_custom_names(drug_selected)) {
     df_custom <- data.table(
       custom = rep(names(drug_selected), lengths(drug_selected)),
       substance = unlist(drug_selected)
@@ -661,6 +661,15 @@ plot_disproportionality_trend <- function(disproportionality_trend_results, metr
 #'
 #' @param input A list or an object that can be converted to a list (specifically, drug_selected and reac_selected).
 #'
+#' @details
+#' Terms can be collapsed in named groups with `list("TGA" = list("aripiprazole",
+#' "brexpiprazole"))` or with `c("TGA" = list("aripiprazole", "brexpiprazole"))`.
+#' With `c()`, R itself renames the terms "TGA1", "TGA2", and so on. Names
+#' numbered in this way (from 1, consecutive) are therefore put back in one
+#' group, with a message. If they are instead separate groups, such as
+#' "vitamin b1" and "vitamin b2", give each as a list:
+#' `list("vitamin b1" = list("thiamine"), "vitamin b2" = list("riboflavin"))`.
+#'
 #' @return A formatted list of drugs or events suitable for disproportionality analysis
 #' @export
 #' @examples
@@ -679,8 +688,13 @@ format_input_disproportionality <- function(input) {
   if (!is.list(t)) {
     t <- as.list(t)
   }
+  # in a partly named list, the unnamed terms are named after themselves
+  if (!is.null(names(t))) {
+    unnamed <- which(is.na(names(t)) | names(t) == "")
+    names(t)[unnamed] <- vapply(t[unnamed], \(x) as.character(unlist(x))[1], character(1))
+  }
   if (identical(purrr::flatten(t), t) & !is.null(names(t))) {
-    t <- split(unname(t), gsub("[[:digit:]]+$", "", names(t)))
+    t <- split(unname(t), undo_c_numbering(names(t)))
     t1 <- t
     for (n in 1:length(t)) {
       t1[n] <- t[length(t) - n + 1]
