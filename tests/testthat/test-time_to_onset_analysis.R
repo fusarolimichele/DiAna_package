@@ -10,6 +10,18 @@ test_that("Time to onset analysis works", {
   )$Q1, 8)
 })
 
+test_that("The AD test compares the cases with both reference groups", {
+  res <- time_to_onset_analysis("adalimumab", "drug ineffective",
+    temp_drug = sample_Drug, temp_reac = sample_Reac,
+    temp_ther = sample_Ther, minimum_cases = 1
+  )
+  # only the statistic is compared: the p-value comes from random permutations
+  statistic <- function(x, y) twosamples::ad_test(x, y)[[1]]
+  expect_equal(res$D_event[[1]], statistic(res$D_E[[1]], res$nD_E[[1]]))
+  expect_equal(res$D_drug[[1]], statistic(res$D_E[[1]], res$D_nE[[1]]))
+  expect_false(isTRUE(all.equal(res$D_drug[[1]], res$D_event[[1]])))
+})
+
 test_that("Time to onset analysis accepts complex queries", {
   expect_equal(time_to_onset_analysis(list("potential anti-acneic" = list("skin care", "adapalene")),
     list("skin irritated" = list("erythema", "skin irritation", "dry skin"), "acne" = "acne"),

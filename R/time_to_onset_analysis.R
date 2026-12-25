@@ -137,7 +137,7 @@ time_to_onset_analysis <- function(
     # results <- results[lengths(nD_E) > 0]
     results <- results[, ad_event := map2(D_E, nD_E, \(x, y) twosamples::ad_test(unlist(x), unlist(y)))]
     # results <- results[lengths(D_nE) > 0]
-    results <- results[, ad_drug := map2(D_E, nD_E, \(x, y) twosamples::ad_test(unlist(x), unlist(y)))]
+    results <- results[, ad_drug := map2(D_E, D_nE, \(x, y) twosamples::ad_test(unlist(x), unlist(y)))]
     results <- results[, index := .I]
     results <- results[, D_event := map2(index, D_E, \(x, y) ifelse(length(unlist(y)) >= minimum_cases, ad_event[[x]][[1]], NA))]
     results <- results[, p_event := map2(index, D_E, \(x, y) ifelse(length(unlist(y)) >= minimum_cases, ad_event[[x]][[2]], NA))]
