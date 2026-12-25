@@ -120,6 +120,34 @@ test_that("Disproportionality trend works also in a incidental way", {
   )
 })
 
+test_that("Quarterly, monthly and yearly trends have the same final cumulative counts", {
+  last_counts <- function(granularity, restriction) {
+    res <- disproportionality_trend("oxycodone", "overdose",
+      temp_drug = sample_Drug, temp_reac = sample_Reac,
+      temp_demo = sample_Demo,
+      temp_demo_supp = sample_Demo_Supp[, .(primaryid, quarter)],
+      restriction = restriction, time_granularity = granularity
+    )
+    unlist(res[.N, .(TOT, D_E, D, E, nD_nE)])
+  }
+  males <- sample_Demo[sex == "M"]$primaryid
+  for (restriction in list("none", males)) {
+    by_year <- last_counts("year", restriction)
+    expect_equal(by_year[["TOT"]], if (length(restriction) > 1) length(males) else nrow(sample_Demo))
+    expect_equal(last_counts("quarter", restriction), by_year)
+    expect_equal(last_counts("month", restriction), by_year)
+  }
+})
+
+test_that("Quarterly trends do not modify the table passed as temp_demo_supp", {
+  supp <- data.table::copy(sample_Demo_Supp)
+  disproportionality_trend("oxycodone", "overdose",
+    temp_drug = sample_Drug, temp_reac = sample_Reac,
+    temp_demo = sample_Demo, temp_demo_supp = supp, time_granularity = "quarter"
+  )
+  expect_equal(names(supp), names(sample_Demo_Supp))
+})
+
 test_that("Disproportionality trend works also using quarters and months", {
   expect_equal(
     disproportionality_trend(list("adalimumab", "etanercept", "infliximab"),
@@ -131,29 +159,33 @@ test_that("Disproportionality trend works also using quarters and months", {
     c(
       "0 (0-Inf) [0]", "0 (0-Inf) [0]", "0 (0-Inf) [0]", "0 (0-Inf) [0]",
       "0 (0-Inf) [0]", "0 (0-Inf) [0]", "0 (0-Inf) [0]", "0 (0-Inf) [0]",
-      "0 (0-Inf) [0]", "0 (0-Inf) [0]", "Inf (1.95-Inf) [2]", "Inf (2.16-Inf) [2]",
-      "Inf (2.2-Inf) [2]", "Inf (2.42-Inf) [2]", "Inf (2.03-Inf) [2]",
-      "Inf (2.14-Inf) [2]", "Inf (2.28-Inf) [2]", "Inf (2.04-Inf) [2]",
-      "Inf (2.24-Inf) [2]", "Inf (2.3-Inf) [2]", "Inf (2.54-Inf) [2]",
-      "Inf (2.37-Inf) [2]", "Inf (2.22-Inf) [2]", "Inf (2.08-Inf) [2]",
-      "Inf (2.16-Inf) [2]", "Inf (2.36-Inf) [2]", "Inf (2.5-Inf) [2]",
-      "Inf (2.37-Inf) [2]", "Inf (2.44-Inf) [2]", "Inf (2.59-Inf) [2]",
-      "Inf (4.81-Inf) [3]", "Inf (7.42-Inf) [4]", "Inf (7.77-Inf) [4]",
-      "Inf (7.08-Inf) [4]", "Inf (7.4-Inf) [4]", "Inf (6.48-Inf) [4]",
-      "Inf (6.46-Inf) [4]", "Inf (5.81-Inf) [4]", "Inf (5.51-Inf) [4]",
-      "Inf (6.88-Inf) [5]", "Inf (6.89-Inf) [5]", "Inf (7.16-Inf) [5]",
-      "Inf (9.59-Inf) [6]", "Inf (9.22-Inf) [6]", "Inf (9.35-Inf) [6]",
-      "Inf (10.04-Inf) [6]", "Inf (9.98-Inf) [6]", "Inf (12.07-Inf) [7]",
-      "Inf (12.48-Inf) [7]", "Inf (12.2-Inf) [7]", "Inf (11.82-Inf) [7]",
-      "59.82 (7.44-2748.53) [7]", "59.67 (7.43-2739.72) [7]", "62.1 (7.73-2851.04) [7]",
-      "28.73 (5.3-289.97) [7]", "19.05 (4.21-117.22) [7]", "19.46 (4.3-119.73) [7]",
-      "20.58 (4.55-126.57) [7]", "23.82 (5.53-143.05) [8]", "27.36 (6.6-161.24) [9]",
-      "21.37 (5.76-97.78) [9]", "22.02 (5.94-100.72) [9]", "22.17 (5.98-101.34) [9]",
-      "21.95 (5.93-100.22) [9]", "22.32 (6.03-101.86) [9]", "22.64 (6.12-103.3) [9]",
-      "22.55 (6.11-102.74) [9]", "22.91 (6.21-104.36) [9]", "23.69 (6.42-107.86) [9]",
-      "24.42 (6.62-111.13) [9]", "19.95 (5.83-77.81) [9]", "20.04 (5.86-78.14) [9]",
-      "20.2 (5.91-78.73) [9]", "20.61 (6.03-80.29) [9]", "20.52 (6.01-79.9) [9]",
-      "17.21 (5.32-60.34) [9]"
+      "0 (0-Inf) [0]", "0 (0-Inf) [0]", "Inf (1.35-Inf) [2]",
+      "Inf (1.52-Inf) [2]", "Inf (1.56-Inf) [2]", "Inf (1.77-Inf) [2]",
+      "Inf (1.51-Inf) [2]", "Inf (1.62-Inf) [2]", "Inf (1.76-Inf) [2]",
+      "Inf (1.6-Inf) [2]", "Inf (1.74-Inf) [2]", "Inf (1.8-Inf) [2]",
+      "Inf (1.98-Inf) [2]", "Inf (1.89-Inf) [2]", "Inf (1.8-Inf) [2]",
+      "Inf (1.7-Inf) [2]", "Inf (1.78-Inf) [2]", "Inf (1.98-Inf) [2]",
+      "Inf (2.1-Inf) [2]", "Inf (1.99-Inf) [2]", "Inf (2.04-Inf) [2]",
+      "Inf (2.17-Inf) [2]", "Inf (4.08-Inf) [3]", "Inf (6.35-Inf) [4]",
+      "Inf (6.71-Inf) [4]", "Inf (6.14-Inf) [4]", "Inf (6.46-Inf) [4]",
+      "Inf (5.66-Inf) [4]", "Inf (5.67-Inf) [4]", "Inf (5.12-Inf) [4]",
+      "Inf (4.9-Inf) [4]", "Inf (6.1-Inf) [5]", "Inf (6.11-Inf) [5]",
+      "Inf (6.35-Inf) [5]", "Inf (8.55-Inf) [6]", "Inf (8.21-Inf) [6]",
+      "Inf (8.39-Inf) [6]", "Inf (9.08-Inf) [6]", "Inf (9.07-Inf) [6]",
+      "Inf (11-Inf) [7]", "Inf (11.43-Inf) [7]", "Inf (11.23-Inf) [7]",
+      "Inf (10.9-Inf) [7]", "55.33 (6.88-2542.55) [7]",
+      "55.35 (6.89-2541.81) [7]", "57.78 (7.19-2653.14) [7]",
+      "26.79 (4.94-270.45) [7]", "17.8 (3.93-109.55) [7]",
+      "18.23 (4.03-112.18) [7]", "19.35 (4.28-119.02) [7]",
+      "22.44 (5.21-134.77) [8]", "25.83 (6.23-152.25) [9]",
+      "20.22 (5.45-92.54) [9]", "20.89 (5.63-95.56) [9]",
+      "21.06 (5.68-96.27) [9]", "20.89 (5.64-95.37) [9]",
+      "21.27 (5.75-97.08) [9]", "21.61 (5.84-98.6) [9]",
+      "21.55 (5.84-98.23) [9]", "21.93 (5.94-99.92) [9]",
+      "22.72 (6.16-103.48) [9]", "23.46 (6.36-106.81) [9]",
+      "19.19 (5.6-74.84) [9]", "19.29 (5.64-75.21) [9]",
+      "19.46 (5.69-75.85) [9]", "19.88 (5.81-77.44) [9]",
+      "19.81 (5.8-77.12) [9]", "16.62 (5.13-58.28) [9]"
     )
   )
   expect_equal(
