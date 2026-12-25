@@ -317,3 +317,40 @@ test_that("render_forest() options build without errors", {
     expect_no_error(ggplot2::ggplot_build(p))
   }
 })
+
+test_that("Groups whose names end in digits are not merged", {
+  format_quietly <- function(x) suppressMessages(format_input_disproportionality(x))
+  expect_silent(res <- format_input_disproportionality(list("interleukin 6" = "a", "interleukin 2" = "b")))
+  expect_setequal(names(res), c("interleukin 6", "interleukin 2"))
+  expect_equal(unlist(res[["interleukin 6"]]), "a")
+  # not numbered from 1, or not consecutive
+  expect_length(format_quietly(c("cohort2" = "a", "cohort3" = "b")), 2)
+  expect_length(format_quietly(c("cohort1" = "a", "cohort3" = "b")), 2)
+  expect_named(format_quietly(c("covid-19" = "a")), "covid-19")
+  # separate groups numbered from 1, given as lists
+  expect_silent(res <- format_input_disproportionality(list("vitamin b1" = list("a"), "vitamin b2" = list("b"))))
+  expect_named(res, c("vitamin b1", "vitamin b2"))
+})
+
+test_that("The names given by c() to the terms of a group are put back together", {
+  expect_message(
+    res <- format_input_disproportionality(c("TGA" = list("a", "b"), "SGA" = "c")),
+    "\"TGA1\" to \"TGA2\" are analyzed together as \"TGA\""
+  )
+  expect_equal(lapply(res, unlist)[c("TGA", "SGA")], list(TGA = c("a", "b"), SGA = "c"))
+  # the group name itself ends in a digit, or the group has 10 terms or more
+  res <- suppressMessages(format_input_disproportionality(c("interleukin 6" = list("a", "b"), "x" = as.list(letters[1:12]))))
+  expect_setequal(names(res), c("interleukin 6", "x"))
+  expect_equal(unlist(res$x), letters[1:12])
+})
+
+test_that("Groups whose names end in digits are analyzed separately", {
+  run <- function(drugs) {
+    disproportionality_analysis(drugs, "overdose", temp_drug = sample_Drug, temp_reac = sample_Reac)
+  }
+  res <- run(list("group 6" = list("oxycodone", "morphine"), "group 2" = list("paracetamol", "ibuprofen")))
+  expect_setequal(as.character(res$substance), c("group 6", "group 2"))
+  res <- run(list("drug 6" = "oxycodone", "drug 2" = "paracetamol"))
+  alone <- run(list("oxycodone", "paracetamol"))
+  expect_equal(sort(res$D_E), sort(alone$D_E))
+})

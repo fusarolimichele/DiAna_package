@@ -17,6 +17,14 @@ This function formats the input of drug and reac selected for disproportionality
 It ensures the input is in the correct list format and processes it
 to meet specific structural requirements, allowing the researcher for a greater freedom in calling the function.
 }
+\details{
+Terms can be collapsed in named groups with \code{list("TGA" = list("aripiprazole", "brexpiprazole"))} or with \code{c("TGA" = list("aripiprazole", "brexpiprazole"))}.
+With \code{c()}, R itself renames the terms "TGA1", "TGA2", and so on. Names
+numbered in this way (from 1, consecutive) are therefore put back in one
+group, with a message. If they are instead separate groups, such as
+"vitamin b1" and "vitamin b2", give each as a list:
+\code{list("vitamin b1" = list("thiamine"), "vitamin b2" = list("riboflavin"))}.
+}
 \examples{
 input <- format_input_disproportionality(c("TGA" = list(
   "aripiprazole",

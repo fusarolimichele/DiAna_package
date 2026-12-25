@@ -653,6 +653,15 @@ plot_disproportionality_trend <- function(disproportionality_trend_results, metr
 #'
 #' @param input A list or an object that can be converted to a list (specifically, drug_selected and reac_selected).
 #'
+#' @details
+#' Terms can be collapsed in named groups with `list("TGA" = list("aripiprazole",
+#' "brexpiprazole"))` or with `c("TGA" = list("aripiprazole", "brexpiprazole"))`.
+#' With `c()`, R itself renames the terms "TGA1", "TGA2", and so on. Names
+#' numbered in this way (from 1, consecutive) are therefore put back in one
+#' group, with a message. If they are instead separate groups, such as
+#' "vitamin b1" and "vitamin b2", give each as a list:
+#' `list("vitamin b1" = list("thiamine"), "vitamin b2" = list("riboflavin"))`.
+#'
 #' @return A formatted list of drugs or events suitable for disproportionality analysis
 #' @export
 #' @examples
@@ -672,7 +681,7 @@ format_input_disproportionality <- function(input) {
     t <- as.list(t)
   }
   if (identical(purrr::flatten(t), t) & !is.null(names(t))) {
-    t <- split(unname(t), gsub("[[:digit:]]+$", "", names(t)))
+    t <- split(unname(t), undo_c_numbering(names(t)))
     t1 <- t
     for (n in 1:length(t)) {
       t1[n] <- t[length(t) - n + 1]

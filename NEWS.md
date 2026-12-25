@@ -16,6 +16,7 @@ First release on CRAN.
 * DiAna now requires R 4.1.0 or later (it already used the `\(x)` syntax).
 
 ## Bug fixes
+* Groups of drugs or events whose names end in digits are no longer merged: `list("interleukin 6" = "a", "interleukin 2" = "b")` was analyzed as a single group, "interleukin ". This affected `disproportionality_analysis()` and `time_to_onset_analysis()`. Names numbered 1, 2, ... in a row are still put in one group, because this is how R names the terms of `c("TGA" = list("a", "b"))`, but a message now says so. See `?format_input_disproportionality` to keep them separate.
 * The ROR and its 95% confidence interval are now computed precisely, so they are the same in every R version. They came from `stats::fisher.test()`, whose limits can be off by about 0.1% and differ between R versions, so after rounding a limit could change in the second decimal (e.g. 41.71 instead of 41.67). Large upper limits change most.
 * `render_forest()` with `point_size` or `xcoord_lims` failed with "could not find function" since ggplot2 is no longer attached by `library(DiAna)`; it now calls these ggplot2 functions explicitly.
 * `render_tto()` with `nested` drew every group in the same gray and failed when `nested_colors` was given; groups now get their colors and a legend.
