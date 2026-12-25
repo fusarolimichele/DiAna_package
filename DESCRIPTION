@@ -46,7 +46,7 @@ Imports:
     IsingFit,
     jsonlite,
     magrittr,
-    purrr,
+    purrr (>= 1.0.0),
     readr,
     readxl,
     stats,

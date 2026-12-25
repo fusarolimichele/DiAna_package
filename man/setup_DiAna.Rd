@@ -4,11 +4,11 @@
 \alias{setup_DiAna}
 \title{Set Up DiAna Environment}
 \usage{
-setup_DiAna(quarter = "23Q1", timeout = 1e+05)
+setup_DiAna(quarter = "25Q4", timeout = 1e+05)
 }
 \arguments{
 \item{quarter}{The quarter for which to set up the DiAna environment
-(default is "23Q1"). The ones available:
+(default is "25Q4"). The ones available:
 23Q1, 23Q3, 23Q4, 24Q1, 24Q2, 24Q3, 24Q4, 25Q1, 25Q2, 25Q3, 25Q4.}
 
 \item{timeout}{The amount of time, in seconds, after which R stops a download if it is still unfinished.

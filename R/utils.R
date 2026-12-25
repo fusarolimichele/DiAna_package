@@ -258,6 +258,18 @@ ic_bcpnn <- function(D_E, D, E, TOT) {
   list(IC_median = IC_median, IC_lower = IC_lower, IC_upper = IC_upper)
 }
 
+#' Anderson-Darling test, or missing if there is nothing to compare
+#'
+#' `ad_test()` gives a p-value of 1 if one of the samples is empty.
+#' @return The test statistic and the p-value.
+#' @noRd
+ad_test_or_na <- function(x, y) {
+  if (length(x) == 0L || length(y) == 0L) {
+    return(c(NA_real_, NA_real_))
+  }
+  twosamples::ad_test(x, y)
+}
+
 #' Text of an estimate with its interval, rounded to two decimals
 #' @noRd
 format_estimate <- function(median, lower, upper) {

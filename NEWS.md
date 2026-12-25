@@ -16,6 +16,9 @@ First release on CRAN.
 * DiAna now requires R 4.1.0 or later (it already used the `\(x)` syntax).
 
 ## Bug fixes
+* `disproportionality_trend()` works with the other MedDRA levels (e.g. `meddra_level = "soc"`), using the `MedDRA` in your workspace. Previously it failed with "column not found".
+* `disproportionality_analysis()` with `save_in_excel = TRUE` adds the extension `.xlsx` to the file name, and no longer fails with `store_pids = TRUE`: the lists of primaryids are left out of the file.
+* `time_to_onset_analysis()` with `test = "AD"` gives `NA`, instead of a p-value of 1, when there are no other reports of the event or of the drug to compare the cases with.
 * The ROR and IC are no longer rounded down to two decimals before looking for signals.
 * Groups of drugs or events whose names end in digits are no longer merged: `list("interleukin 6" = "a", "interleukin 2" = "b")` was analyzed as a single group, "interleukin ". This affected `disproportionality_analysis()` and `time_to_onset_analysis()`. Names numbered 1, 2, ... in a row are still put in one group, because this is how R names the terms of `c("TGA" = list("a", "b"))`, but a message now says so. See `?format_input_disproportionality` to keep them separate.
 * `time_to_onset_analysis()` with the default Anderson-Darling test (`test = "AD"`) now computes `D_drug` and `p_drug` by comparing the cases with the other reports of the drug. Previously it repeated the comparison with the other reports of the event, already given by `D_event` and `p_event`: **earlier results for `D_drug` and `p_drug`, and the colors of `render_tto()`, may differ**. `test = "KS"` was not affected.

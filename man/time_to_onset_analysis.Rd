@@ -42,7 +42,9 @@ time_to_onset_analysis(
 \item{test}{The two-sample goodness of fit test to apply for TTO analysis. Choices are AD (Anderson-Darling test - default) and KS (Kolmogorov-Smirnov test).}
 }
 \value{
-A data.table containing results of the time-to-onset analysis, including drug-event associations, KS test statistics, and p-values.
+A data.table containing results of the time-to-onset analysis, including drug-event associations, test statistics, and p-values.
+\code{D_event} and \code{p_event} compare the cases with the other reports of the event, \code{D_drug} and \code{p_drug} with the other reports of the drug.
+With the AD test they are \code{NA} if there are no other reports to compare with, or fewer cases than \code{minimum_cases}.
 }
 \description{
 This function conducts a time-to-onset analysis for associations between drugs and events based on user-specified parameters.

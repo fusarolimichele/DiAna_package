@@ -441,3 +441,42 @@ test_that("Signals use the limits in full precision, and only the labels are rou
   expect_equal(as.character(res$ROR_signal), "SDR")
   expect_equal(res$label_ROR, "3.9 (1-10.98) [4]")
 })
+
+test_that("Trends work with the other MedDRA levels", {
+  had_meddra <- exists("MedDRA", envir = globalenv(), inherits = FALSE)
+  skip_if(had_meddra)
+  events <- c("overdose", "pain")
+  meddra <- unique(sample_Reac[, .(pt = as.character(pt))])[, soc := ifelse(pt %in% events, "soc a", "soc b")]
+  assign("MedDRA", meddra, envir = globalenv())
+  on.exit(rm("MedDRA", envir = globalenv()), add = TRUE)
+  run <- function(...) {
+    disproportionality_trend("oxycodone", ...,
+      temp_drug = sample_Drug, temp_reac = sample_Reac, temp_demo = sample_Demo
+    )
+  }
+  # the SOC is the same as its events taken together
+  expect_equal(run("soc a", meddra_level = "soc"), run(events))
+  rm("MedDRA", envir = globalenv())
+  on.exit()
+  expect_error(run("soc a", meddra_level = "soc"), "`MedDRA` was not found")
+})
+
+test_that("Results are saved in an Excel file with extension .xlsx", {
+  folder <- tempfile()
+  dir.create(folder)
+  on.exit(unlink(folder, recursive = TRUE), add = TRUE)
+  run <- function(name, ...) {
+    disproportionality_analysis("oxycodone", "overdose",
+      temp_drug = sample_Drug, temp_reac = sample_Reac,
+      save_in_excel = TRUE, file_name = file.path(folder, name), ...
+    )
+  }
+  run("a")
+  run("b.xlsx")
+  res <- run("c", store_pids = TRUE)
+  expect_setequal(list.files(folder), c("a.xlsx", "b.xlsx", "c.xlsx"))
+  expect_length(res$primaryid_event[[1]], res$E)
+  saved <- readxl::read_xlsx(file.path(folder, "c.xlsx"))
+  expect_equal(saved$D_E, res$D_E)
+  expect_false("primaryid_event" %in% names(saved))
+})

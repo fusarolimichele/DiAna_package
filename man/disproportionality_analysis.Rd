@@ -48,7 +48,7 @@ disproportionality_analysis(
 
 \item{save_in_excel}{Whether to also save the results in an Excel file, \code{file_name}. Default \code{FALSE}.}
 
-\item{file_name}{Name of the Excel file, used if \code{save_in_excel = TRUE}.}
+\item{file_name}{Name of the Excel file, used if \code{save_in_excel = TRUE}. The extension \code{.xlsx} is added if missing. The lists of primaryids (\code{store_pids = TRUE}) are not saved.}
 }
 \value{
 A data.table containing disproportionality analysis results.

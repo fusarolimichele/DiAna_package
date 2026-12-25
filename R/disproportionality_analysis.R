@@ -20,7 +20,7 @@
 #' @param frequentist_threshold Threshold for defining the significance of the lower limit of the Reporting Odds Ratio (default is 1).
 #' @param store_pids Logical specifying whether to store primaryids recording the drug and primaryids recording the event as lists. Default to FALSE.
 #' @param save_in_excel Whether to also save the results in an Excel file, `file_name`. Default `FALSE`.
-#' @param file_name Name of the Excel file, used if `save_in_excel = TRUE`.
+#' @param file_name Name of the Excel file, used if `save_in_excel = TRUE`. The extension `.xlsx` is added if missing. The lists of primaryids (`store_pids = TRUE`) are not saved.
 #' @return A data.table containing disproportionality analysis results.
 #'
 #' @section Reporting odds ratio (ROR):
@@ -159,7 +159,9 @@ disproportionality_analysis <- function(
   }
   # save it to the excel
   if (save_in_excel) {
-    writexl::write_xlsx(results, file_name)
+    # lists of primaryids (store_pids = TRUE) cannot be written to Excel
+    to_write <- results[, !vapply(results, is.list, logical(1)), with = FALSE]
+    writexl::write_xlsx(to_write, paste0(sub("\\.xlsx$", "", file_name), ".xlsx"))
   }
   return(results)
 }
@@ -550,6 +552,11 @@ disproportionality_trend <- function(
     }
   }
   temp_demo <- temp_demo[, .(primaryid, period)][, .(pids = list(primaryid)), by = "period"]
+  # change MedDRA level if requested and possible
+  if (meddra_level != "pt") {
+    check_workspace_object("MedDRA")
+    temp_reac <- MedDRA[, c(meddra_level, "pt"), with = FALSE][temp_reac, on = "pt"]
+  }
   temp_reac <- temp_reac[, c(meddra_level, "primaryid"), with = FALSE] %>% dplyr::distinct()
   temp_drug <- temp_drug[, c(drug_level, "primaryid"), with = FALSE] %>% dplyr::distinct()
   temp_demo <- temp_demo[, TOT := unlist(purrr::map(pids, \(x) length(x)))]

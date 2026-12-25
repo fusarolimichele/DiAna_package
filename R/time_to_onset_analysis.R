@@ -13,7 +13,9 @@
 #' @param max_TTO The maximum time to onset considered in the analysis, in days (default is 365).
 #' @param test The two-sample goodness of fit test to apply for TTO analysis. Choices are AD (Anderson-Darling test - default) and KS (Kolmogorov-Smirnov test).
 #'
-#' @return A data.table containing results of the time-to-onset analysis, including drug-event associations, KS test statistics, and p-values.
+#' @return A data.table containing results of the time-to-onset analysis, including drug-event associations, test statistics, and p-values.
+#'   `D_event` and `p_event` compare the cases with the other reports of the event, `D_drug` and `p_drug` with the other reports of the drug.
+#'   With the AD test they are `NA` if there are no other reports to compare with, or fewer cases than `minimum_cases`.
 #' @importFrom dplyr distinct
 #' @importFrom stats ks.test
 #' @importFrom twosamples ad_test
@@ -135,10 +137,8 @@ time_to_onset_analysis <- function(
   #### Perform test
   if (test == "AD") {
     results <- results[lengths(D_E) > 0]
-    # results <- results[lengths(nD_E) > 0]
-    results <- results[, ad_event := map2(D_E, nD_E, \(x, y) twosamples::ad_test(unlist(x), unlist(y)))]
-    # results <- results[lengths(D_nE) > 0]
-    results <- results[, ad_drug := map2(D_E, D_nE, \(x, y) twosamples::ad_test(unlist(x), unlist(y)))]
+    results <- results[, ad_event := map2(D_E, nD_E, ad_test_or_na)]
+    results <- results[, ad_drug := map2(D_E, D_nE, ad_test_or_na)]
     results <- results[, index := .I]
     results <- results[, D_event := map2(index, D_E, \(x, y) ifelse(length(unlist(y)) >= minimum_cases, ad_event[[x]][[1]], NA))]
     results <- results[, p_event := map2(index, D_E, \(x, y) ifelse(length(unlist(y)) >= minimum_cases, ad_event[[x]][[2]], NA))]
@@ -309,7 +309,9 @@ render_tto <- function(df,
   df$median <- as.numeric(df$Q2)
   df$lower <- as.numeric(df$min)
   df$upper <- as.numeric(df$max)
-  df$color <- ifelse(df$p_event <= 0.05 & df$p_drug <= 0.05, "red", ifelse(df$p_event <= 0.05 | df$p_drug <= 0.05, "orange", "gray"))
+  # a missing p-value (nothing to compare with, or too few cases) is not significant
+  n_significant <- (as.numeric(df$p_event) <= 0.05) %in% TRUE + (as.numeric(df$p_drug) <= 0.05) %in% TRUE
+  df$color <- c("gray", "orange", "red")[n_significant + 1]
 
   if (nested != FALSE) {
     df$nested <- df[[nested]]
