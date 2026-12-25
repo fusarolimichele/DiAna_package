@@ -71,6 +71,17 @@ First release on CRAN.
 
 ### Bug fixes
 
+- Groups of drugs or events whose names end in digits are no longer
+  merged: `list("interleukin 6" = "a", "interleukin 2" = "b")` was
+  analyzed as a single group, “interleukin”. This affected
+  [`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md)
+  and
+  [`time_to_onset_analysis()`](https://pvverse.github.io/DiAna/reference/time_to_onset_analysis.md).
+  Names numbered 1, 2, … in a row are still put in one group, because
+  this is how R names the terms of `c("TGA" = list("a", "b"))`, but a
+  message now says so. See
+  [`?format_input_disproportionality`](https://pvverse.github.io/DiAna/reference/format_input_disproportionality.md)
+  to keep them separate.
 - [`time_to_onset_analysis()`](https://pvverse.github.io/DiAna/reference/time_to_onset_analysis.md)
   with the default Anderson-Darling test (`test = "AD"`) now computes
   `D_drug` and `p_drug` by comparing the cases with the other reports of

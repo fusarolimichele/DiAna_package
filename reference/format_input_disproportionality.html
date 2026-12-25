@@ -74,6 +74,15 @@ to meet specific structural requirements, allowing the researcher for a greater 
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A formatted list of drugs or events suitable for disproportionality analysis</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Terms can be collapsed in named groups with <code>list("TGA" = list("aripiprazole", "brexpiprazole"))</code> or with <code>c("TGA" = list("aripiprazole", "brexpiprazole"))</code>.
+With <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code>, R itself renames the terms "TGA1", "TGA2", and so on. Names
+numbered in this way (from 1, consecutive) are therefore put back in one
+group, with a message. If they are instead separate groups, such as
+"vitamin b1" and "vitamin b2", give each as a list:
+<code>list("vitamin b1" = list("thiamine"), "vitamin b2" = list("riboflavin"))</code>.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -82,6 +91,7 @@ to meet specific structural requirements, allowing the researcher for a greater 
 <span class="r-in"><span>  <span class="st">"brexpiprazole"</span>,</span></span>
 <span class="r-in"><span>  <span class="st">"cariprazine"</span></span></span>
 <span class="r-in"><span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Terms named "TGA1" to "TGA3" are analyzed together as "TGA". To keep them separate, see the details in ?format_input_disproportionality.</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
