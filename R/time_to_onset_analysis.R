@@ -8,7 +8,7 @@
 #' @param temp_ther Data table containing therapy and temporal data (default is Ther).
 #' @param meddra_level The desired MedDRA level for analysis (default is "pt"). If set to "custom" allows a list of lists for reac_selected (collapsing multiple terms).
 #' @param drug_level The desired drug level for analysis (default is "substance"). If set to "custom" allows a list of lists for reac_selected (collapsing multiple terms).
-#' @param restriction Primary IDs to consider for analysis (default is "none", which includes the entire population). If set to Demo\[!RB_duplicates_only_susp\]$primaryid, for example, allows to exclude duplicates according to one of the deduplication algorithms.
+#' @param restriction Primary IDs to consider for analysis (default is "none", which includes the entire population). If set to Demo\[!RB_duplicates_only_susp\]$primaryid, for example, allows to exclude duplicates according to one of the deduplication algorithms. An empty vector (e.g. from a filter that matched no reports) gives an error.
 #' @param minimum_cases The minimum number of cases required for the analysis (default is 3).
 #' @param max_TTO The maximum time to onset considered in the analysis, in days (default is 365).
 #' @param test The two-sample goodness of fit test to apply for TTO analysis. Choices are AD (Anderson-Darling test - default) and KS (Kolmogorov-Smirnov test).
@@ -56,6 +56,7 @@ time_to_onset_analysis <- function(
   test = "AD"
 ) {
   check_workspace_defaults(c("temp_drug", "temp_reac", "temp_ther"))
+  restricted <- is_restricted(restriction)
 
   # reformat drug and reac input
   drug_selected <- format_input_disproportionality(drug_selected)
@@ -64,7 +65,7 @@ time_to_onset_analysis <- function(
   # print warning if any drug or reaction selected was not found
   check_terms_found(drug_selected, unique(temp_drug[[drug_level]]), "drugs")
   check_terms_found(reac_selected, unique(temp_reac[[meddra_level]]), "events")
-  if (length(restriction) > 1) {
+  if (restricted) {
     temp_drug <- temp_drug[primaryid %in% restriction] %>% droplevels()
     temp_reac <- temp_reac[primaryid %in% restriction] %>% droplevels()
   }
