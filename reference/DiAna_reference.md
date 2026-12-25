@@ -25,7 +25,7 @@ DiAna reference
 ``` r
 DiAna_reference()
 #> To cite this package in your work and publications use:
-#> Fusaroli M., Giunchi V. - DiAna version 2.2.0 (2026-12-24). An open-source toolkit for DIsproportionality ANAlysis and other pharmacovigilance investigations in the FAERS. https://github.com/PVverse/DiAna; https://osf.io/zqu89/.
+#> Fusaroli M., Giunchi V. - DiAna version 2.2.0 (2026-12-25). An open-source toolkit for DIsproportionality ANAlysis and other pharmacovigilance investigations in the FAERS. https://github.com/PVverse/DiAna; https://osf.io/zqu89/.
 #> 
 #> DiAna contributors for specific functions were: Zoffoli V. for helping developing the cleaning procedure for the FAERS, Van Holle L. for time to onset analysis (cfr. https://doi.org/10.1002/pds.3226), Sakai T. and Trinh N. for pregnancy algorithm (cfr. 10.3389/fphar.2022.1063625)
 #> 

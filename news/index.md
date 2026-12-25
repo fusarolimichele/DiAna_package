@@ -71,6 +71,11 @@ First release on CRAN.
 
 ### Bug fixes
 
+- [`descriptive()`](https://pvverse.github.io/DiAna/reference/descriptive.md)
+  now always shows the number of reports in the row “N”. It was missing
+  (`NA`) with 1,000 or more cases and no reference group, and with a
+  reference group round numbers were in scientific notation
+  (e.g. `1e+05` instead of 100000).
 - The ROR and its 95% confidence interval are now computed precisely, so
   they are the same in every R version. They came from
   [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html),
