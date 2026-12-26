@@ -13,7 +13,10 @@ DiAna_quarter_urls <- c(
   "25Q1" = "https://osf.io/download/we635/",
   "25Q2" = "https://osf.io/download/f9cra/",
   "25Q3" = "https://osf.io/download/g5fkv/",
-  "25Q4" = "https://osf.io/download/tkgxd/"
+  "25Q4" = "https://osf.io/download/tkgxd/",
+  "26Q1" = "https://osf.io/download/3d72n/",
+  "26Q2" = "https://osf.io/download/fubyz/",
+  "26Q3" = "https://osf.io/download/8hg5e/"
 )
 
 #' Set Up DiAna Environment
@@ -24,7 +27,7 @@ DiAna_quarter_urls <- c(
 #'
 #' @param quarter The quarter for which to set up the DiAna environment
 #'                (default is "23Q1"). The ones available:
-#'                23Q1, 23Q3, 23Q4, 24Q1, 24Q2, 24Q3, 24Q4, 25Q1, 25Q2, 25Q3, 25Q4.
+#'                23Q1, 23Q3, 23Q4, 24Q1, 24Q2, 24Q3, 24Q4, 25Q1, 25Q2, 25Q3, 25Q4, 26Q1, 26Q2, 26Q3.
 #'
 #' @param timeout The amount of time, in seconds, after which R stops a download if it is still unfinished.
 #'                Default 100000. It may be necessary to increase it in the case of a slow connection.
@@ -99,7 +102,7 @@ setup_DiAna <- function(quarter = "23Q1", timeout = 100000) {
 
   external_files <- c(
     "ATC_DiAna.csv" = "https://osf.io/download/b2p7k/",
-    "DiAna_dictionary.csv" = "https://osf.io/download/svmdn/",
+    "DiAna_dictionary.csv" = "https://osf.io/download/nz7c2/",
     "Countries.csv" = "https://osf.io/download/2tkf3/"
   )
   for (file_name in names(external_files)) {
