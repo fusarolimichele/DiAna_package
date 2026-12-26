@@ -36,7 +36,7 @@ source(file.path(HELPERS_DIR, "utils.R"))
 source(file.path(HELPERS_DIR, "02_ingest_faers_helpers.R"))
 
 INVENTORY_CSV <- file.path(STAGE_ROOT, "faers_file_inventory.csv")
-MANIFEST_CSV  <- file.path(STAGE_ROOT, "faers_ingest_manifest.csv")
+MANIFEST_CSV <- file.path(STAGE_ROOT, "faers_ingest_manifest.csv")
 SCHEMA_WARNINGS_CSV <- file.path(STAGE_ROOT, "faers_schema_warnings.csv")
 COLUMN_PROFILES_CSV <- file.path(STAGE_ROOT, "faers_unexpected_column_profiles.csv")
 max_profile_examples <- 5L
@@ -47,7 +47,6 @@ fail_on_discarded_columns <- TRUE
 # ------------------------------- schema specs -------------------------------- #
 
 TABLE_SPECS <- list(
-  
   DEMO = list(
     rename = c(
       isr              = "primaryid",
@@ -79,14 +78,13 @@ TABLE_SPECS <- list(
       lit_ref          = "lit_ref"
     ),
     keep = c(
-      "primaryid","caseid","caseversion","i_f_cod","sex","age","age_cod","age_grp",
-      "wt","wt_cod","reporter_country","occr_country","event_dt","rept_dt",
-      "mfr_dt","init_fda_dt","fda_dt","rept_cod","occp_cod","mfr_num",
-      "mfr_sndr","to_mfr","e_sub","auth_num","lit_ref"
+      "primaryid", "caseid", "caseversion", "i_f_cod", "sex", "age", "age_cod", "age_grp",
+      "wt", "wt_cod", "reporter_country", "occr_country", "event_dt", "rept_dt",
+      "mfr_dt", "init_fda_dt", "fda_dt", "rept_cod", "occp_cod", "mfr_num",
+      "mfr_sndr", "to_mfr", "e_sub", "auth_num", "lit_ref"
     ),
-    exclude = c("image","death_dt","confid")
+    exclude = c("image", "death_dt", "confid")
   ),
-  
   DRUG = list(
     rename = c(
       isr            = "primaryid",
@@ -111,13 +109,12 @@ TABLE_SPECS <- list(
       dose_unit      = "dose_unit"
     ),
     keep = c(
-      "primaryid","drug_seq","role_cod","drugname","prod_ai","val_vbm","route",
-      "dose_vbm","dechal","rechal","lot_num","nda_num","exp_dt","dose_form",
-      "dose_freq","cum_dose_unit","cum_dose_chr","dose_amt","dose_unit"
+      "primaryid", "drug_seq", "role_cod", "drugname", "prod_ai", "val_vbm", "route",
+      "dose_vbm", "dechal", "rechal", "lot_num", "nda_num", "exp_dt", "dose_form",
+      "dose_freq", "cum_dose_unit", "cum_dose_chr", "dose_amt", "dose_unit"
     ),
     exclude = c("caseid")
   ),
-  
   INDI = list(
     rename = c(
       isr           = "primaryid",
@@ -125,39 +122,35 @@ TABLE_SPECS <- list(
       indi_drug_seq = "drug_seq",
       indi_pt       = "indi_pt"
     ),
-    keep = c("primaryid","drug_seq","indi_pt"),
+    keep = c("primaryid", "drug_seq", "indi_pt"),
     exclude = c("caseid")
   ),
-  
   OUTC = list(
     rename = c(
       isr       = "primaryid",
       outc_cod  = "outc_cod",
       outc_code = "outc_cod"
     ),
-    keep = c("primaryid","outc_cod"),
+    keep = c("primaryid", "outc_cod"),
     exclude = c("caseid")
   ),
-  
   REAC = list(
     rename = c(
       isr          = "primaryid",
       pt           = "pt",
       drug_rec_act = "drug_rec_act"
     ),
-    keep = c("primaryid","pt","drug_rec_act"),
+    keep = c("primaryid", "pt", "drug_rec_act"),
     exclude = c("caseid")
   ),
-  
   RPSR = list(
     rename = c(
       isr      = "primaryid",
       rpsr_cod = "rpsr_cod"
     ),
-    keep = c("primaryid","rpsr_cod"),
+    keep = c("primaryid", "rpsr_cod"),
     exclude = c("caseid")
   ),
-  
   THER = list(
     rename = c(
       isr          = "primaryid",
@@ -168,10 +161,9 @@ TABLE_SPECS <- list(
       dur          = "dur",
       dur_cod      = "dur_cod"
     ),
-    keep = c("primaryid","drug_seq","start_dt","end_dt","dur","dur_cod"),
+    keep = c("primaryid", "drug_seq", "start_dt", "end_dt", "dur", "dur_cod"),
     exclude = c("caseid")
   ),
-  
   DELETED = list(
     rename = c(
       caseid = "caseid"
@@ -188,8 +180,10 @@ dir_create_safe(STAGE_ROOT)
 schema_warnings <- load_manifest(SCHEMA_WARNINGS_CSV, SCHEMA_WARNINGS_SPEC)
 column_profiles <- load_manifest(COLUMN_PROFILES_CSV, COLUMN_PROFILES_SPEC)
 if (!dir.exists(ASCII_ROOT)) {
-  stop("ASCII_ROOT does not exist: ", ASCII_ROOT,
-       "\nRun download/extract first.")
+  stop(
+    "ASCII_ROOT does not exist: ", ASCII_ROOT,
+    "\nRun download/extract first."
+  )
 }
 
 txt_files <- list.files(
@@ -235,9 +229,13 @@ if (nrow(bad_quarters) > 0L) {
 staged <- list_quarter_files(STAGE_ROOT, allow_empty = TRUE)
 no_raw <- staged[!recognized, on = c("table_name", "quarter")]
 if (nrow(no_raw)) {
-  fail(paste("data_stage has quarter(s) without raw files in %s: %s. Put the raw files",
-             "back, delete these staged files, or skip 02 with --from 03."),
-       ASCII_ROOT, paste(sort(unique(no_raw$quarter)), collapse = ", "))
+  fail(
+    paste(
+      "data_stage has quarter(s) without raw files in %s: %s. Put the raw files",
+      "back, delete these staged files, or skip 02 with --from 03."
+    ),
+    ASCII_ROOT, paste(sort(unique(no_raw$quarter)), collapse = ", ")
+  )
 }
 
 manifest <- load_manifest(MANIFEST_CSV, INGEST_MANIFEST_SPEC)
@@ -245,14 +243,16 @@ manifest <- load_manifest(MANIFEST_CSV, INGEST_MANIFEST_SPEC)
 # Forget quarters that were removed on purpose, both raw and staged
 removed <- manifest[!recognized, on = c("table_name", "quarter")]
 if (nrow(removed)) {
-  message("No longer in the data folder, removed from the manifest: ",
-          paste(sort(unique(removed$quarter)), collapse = ", "))
+  message(
+    "No longer in the data folder, removed from the manifest: ",
+    paste(sort(unique(removed$quarter)), collapse = ", ")
+  )
   manifest <- manifest[!removed, on = c("table_name", "quarter")]
 }
 
 tables_to_build <- intersect(names(TABLE_SPECS), unique(recognized$table_name))
 tables_to_build <- sort(tables_to_build)
-written_files <- character()  # staged files written in this run (for check_scope)
+written_files <- character() # staged files written in this run (for check_scope)
 
 if (!length(tables_to_build)) {
   stop("No recognized FAERS tables matched TABLE_SPECS.")
@@ -263,81 +263,83 @@ for (tbl in tables_to_build) {
   inv_t <- recognized[table_name == tbl]
   if (nrow(inv_t) == 0L) next
   quarters <- sort(unique(inv_t$quarter))
-  
-  message("")
-  message("================================================================")
-  message(sprintf("TABLE: %s | %d source file(s) | %d quarter(s)",
-                  tbl, nrow(inv_t), length(quarters)))
-  message("================================================================")
-for (qtr in quarters) {
-  inv_q <- inv_t[quarter == qtr]
-  if (nrow(inv_q) == 0L) next
-  
-  message("")
-  message(sprintf("Processing %s %s from %d file(s)", tbl, qtr, nrow(inv_q)))
-  
-  res <- tryCatch(
-    {
-      write_stage_table(
-        table_name = tbl,
-        quarter = qtr,
-        files = inv_q$path,
-        spec = spec,
-        schema_warnings_dt = schema_warnings,
-        column_profiles_dt = column_profiles
-      )
-    },
-    error = function(e) {
-      list(
-        out_file = file.path(STAGE_ROOT, tbl, sprintf("%s_%s.parquet", tbl, qtr)),
-        n_rows = NA_integer_,
-        status = "error",
-        notes = conditionMessage(e),
-        schema_warnings_dt = schema_warnings,
-        column_profiles_dt = column_profiles
-      )
-    }
-  )
-  
-  if (identical(res$status, "written")) written_files <- c(written_files, res$out_file)
 
-  # pull updated schema warning log out of the result
-  schema_warnings <- res$schema_warnings_dt
-  column_profiles <- res$column_profiles_dt
-  manifest_row <- data.table(
-    table_name = tbl,
-    quarter = qtr,
-    out_file = res$out_file,
-    n_source = nrow(inv_q),
-    n_rows = res$n_rows,
-    status = res$status,
-    timestamp = format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
-    notes = res$notes
-  )
-  
-  manifest <- upsert_manifest(manifest, manifest_row, INGEST_MANIFEST_SPEC)
-  
-  # persist after every table-quarter so the run is restartable
-  save_manifest(manifest, MANIFEST_CSV)
-  if (is.null(schema_warnings)) {
-    schema_warnings <- load_manifest(SCHEMA_WARNINGS_CSV, SCHEMA_WARNINGS_SPEC)
-  }
-  
-  if (is.null(column_profiles)) {
-    column_profiles <- load_manifest(COLUMN_PROFILES_CSV, COLUMN_PROFILES_SPEC)
-  }
-  save_manifest(schema_warnings, SCHEMA_WARNINGS_CSV)
-  save_manifest(column_profiles, COLUMN_PROFILES_CSV)
+  message("")
+  message("================================================================")
   message(sprintf(
-    "Completed %s %s | status=%s | rows=%s",
-    tbl, qtr, res$status,
-    ifelse(is.na(res$n_rows), "NA", format(res$n_rows, big.mark = ","))
+    "TABLE: %s | %d source file(s) | %d quarter(s)",
+    tbl, nrow(inv_t), length(quarters)
   ))
-  
-  if (!is.na(res$notes) && nzchar(res$notes)) {
-    message("  notes: ", res$notes)
+  message("================================================================")
+  for (qtr in quarters) {
+    inv_q <- inv_t[quarter == qtr]
+    if (nrow(inv_q) == 0L) next
+
+    message("")
+    message(sprintf("Processing %s %s from %d file(s)", tbl, qtr, nrow(inv_q)))
+
+    res <- tryCatch(
+      {
+        write_stage_table(
+          table_name = tbl,
+          quarter = qtr,
+          files = inv_q$path,
+          spec = spec,
+          schema_warnings_dt = schema_warnings,
+          column_profiles_dt = column_profiles
+        )
+      },
+      error = function(e) {
+        list(
+          out_file = file.path(STAGE_ROOT, tbl, sprintf("%s_%s.parquet", tbl, qtr)),
+          n_rows = NA_integer_,
+          status = "error",
+          notes = conditionMessage(e),
+          schema_warnings_dt = schema_warnings,
+          column_profiles_dt = column_profiles
+        )
+      }
+    )
+
+    if (identical(res$status, "written")) written_files <- c(written_files, res$out_file)
+
+    # pull updated schema warning log out of the result
+    schema_warnings <- res$schema_warnings_dt
+    column_profiles <- res$column_profiles_dt
+    manifest_row <- data.table(
+      table_name = tbl,
+      quarter = qtr,
+      out_file = res$out_file,
+      n_source = nrow(inv_q),
+      n_rows = res$n_rows,
+      status = res$status,
+      timestamp = format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
+      notes = res$notes
+    )
+
+    manifest <- upsert_manifest(manifest, manifest_row, INGEST_MANIFEST_SPEC)
+
+    # persist after every table-quarter so the run is restartable
+    save_manifest(manifest, MANIFEST_CSV)
+    if (is.null(schema_warnings)) {
+      schema_warnings <- load_manifest(SCHEMA_WARNINGS_CSV, SCHEMA_WARNINGS_SPEC)
+    }
+
+    if (is.null(column_profiles)) {
+      column_profiles <- load_manifest(COLUMN_PROFILES_CSV, COLUMN_PROFILES_SPEC)
+    }
+    save_manifest(schema_warnings, SCHEMA_WARNINGS_CSV)
+    save_manifest(column_profiles, COLUMN_PROFILES_CSV)
+    message(sprintf(
+      "Completed %s %s | status=%s | rows=%s",
+      tbl, qtr, res$status,
+      ifelse(is.na(res$n_rows), "NA", format(res$n_rows, big.mark = ","))
+    ))
+
+    if (!is.na(res$notes) && nzchar(res$notes)) {
+      message("  notes: ", res$notes)
+    }
   }
-}
 }
 
 message("")
@@ -348,7 +350,7 @@ message("Stage dir: ", STAGE_ROOT)
 if (file.exists(SCHEMA_WARNINGS_CSV)) {
   sw <- fread(SCHEMA_WARNINGS_CSV, na.strings = c("", "NA"))
   setDT(sw)
-  
+
   if (nrow(sw) > 0L) {
     warning(
       sprintf(
@@ -376,7 +378,6 @@ allowed_manifest_status <- c("written", "skipped_existing", "error")
 # ------------------------------- schema specs -------------------------------- #
 
 TABLE_SPECS <- list(
-  
   DEMO = list(
     rename = c(
       isr              = "primaryid",
@@ -408,13 +409,12 @@ TABLE_SPECS <- list(
       lit_ref          = "lit_ref"
     ),
     keep = c(
-      "primaryid","caseid","caseversion","i_f_cod","sex","age","age_cod","age_grp",
-      "wt","wt_cod","reporter_country","occr_country","event_dt","rept_dt",
-      "mfr_dt","init_fda_dt","fda_dt","rept_cod","occp_cod","mfr_num",
-      "mfr_sndr","to_mfr","e_sub","auth_num","lit_ref"
+      "primaryid", "caseid", "caseversion", "i_f_cod", "sex", "age", "age_cod", "age_grp",
+      "wt", "wt_cod", "reporter_country", "occr_country", "event_dt", "rept_dt",
+      "mfr_dt", "init_fda_dt", "fda_dt", "rept_cod", "occp_cod", "mfr_num",
+      "mfr_sndr", "to_mfr", "e_sub", "auth_num", "lit_ref"
     )
   ),
-  
   DRUG = list(
     rename = c(
       isr            = "primaryid",
@@ -439,12 +439,11 @@ TABLE_SPECS <- list(
       dose_unit      = "dose_unit"
     ),
     keep = c(
-      "primaryid","drug_seq","role_cod","drugname","prod_ai","val_vbm","route",
-      "dose_vbm","dechal","rechal","lot_num","nda_num","exp_dt","dose_form",
-      "dose_freq","cum_dose_unit","cum_dose_chr","dose_amt","dose_unit"
+      "primaryid", "drug_seq", "role_cod", "drugname", "prod_ai", "val_vbm", "route",
+      "dose_vbm", "dechal", "rechal", "lot_num", "nda_num", "exp_dt", "dose_form",
+      "dose_freq", "cum_dose_unit", "cum_dose_chr", "dose_amt", "dose_unit"
     )
   ),
-  
   INDI = list(
     rename = c(
       isr           = "primaryid",
@@ -452,35 +451,31 @@ TABLE_SPECS <- list(
       indi_drug_seq = "drug_seq",
       indi_pt       = "indi_pt"
     ),
-    keep = c("primaryid","drug_seq","indi_pt")
+    keep = c("primaryid", "drug_seq", "indi_pt")
   ),
-  
   OUTC = list(
     rename = c(
       isr       = "primaryid",
       outc_cod  = "outc_cod",
       outc_code = "outc_cod"
     ),
-    keep = c("primaryid","outc_cod")
+    keep = c("primaryid", "outc_cod")
   ),
-  
   REAC = list(
     rename = c(
       isr          = "primaryid",
       pt           = "pt",
       drug_rec_act = "drug_rec_act"
     ),
-    keep = c("primaryid","pt","drug_rec_act")
+    keep = c("primaryid", "pt", "drug_rec_act")
   ),
-  
   RPSR = list(
     rename = c(
       isr      = "primaryid",
       rpsr_cod = "rpsr_cod"
     ),
-    keep = c("primaryid","rpsr_cod")
+    keep = c("primaryid", "rpsr_cod")
   ),
-  
   THER = list(
     rename = c(
       isr          = "primaryid",
@@ -491,9 +486,8 @@ TABLE_SPECS <- list(
       dur          = "dur",
       dur_cod      = "dur_cod"
     ),
-    keep = c("primaryid","drug_seq","start_dt","end_dt","dur","dur_cod")
+    keep = c("primaryid", "drug_seq", "start_dt", "end_dt", "dur", "dur_cod")
   ),
-  
   DELETED = list(
     rename = c(
       caseid = "caseid"
@@ -619,8 +613,10 @@ check_groups <- if (identical(check_scope, "all")) {
   }
   expected_groups[quarter %in% check_scope]
 }
-pass("Slow checks (check_scope = %s): %d of %d table-quarter(s).",
-     paste(check_scope, collapse = ", "), nrow(check_groups), nrow(expected_groups))
+pass(
+  "Slow checks (check_scope = %s): %d of %d table-quarter(s).",
+  paste(check_scope, collapse = ", "), nrow(check_groups), nrow(expected_groups)
+)
 
 # Per staged parquet checks
 for (i in seq_len(nrow(check_groups))) {
@@ -628,40 +624,42 @@ for (i in seq_len(nrow(check_groups))) {
   qtr <- check_groups$quarter[i]
   out_file_i <- check_groups$out_file[i]
   spec <- TABLE_SPECS[[tbl]]
-  
+
   row_man <- manifest[
     table_name == tbl &
       quarter == qtr &
       out_file == out_file_i
   ]
-  
+
   if (nrow(row_man) != 1L) {
     fail("Expected exactly one manifest row for %s %s", tbl, qtr)
   }
   row_man <- row_man[1]
-  
+
   if (!file.exists(out_file_i)) {
     fail("Missing staged parquet file for %s %s: %s", tbl, qtr, out_file_i)
   }
-  
+
   dt_stage <- read_parquet_dt(out_file_i)
-  
+
   # expected standardized columns from source-file headers
   source_files <- recognized[table_name == tbl & quarter == qtr, path]
   expected_cols_list <- lapply(
     source_files,
-    function(p) read_header_only_expected_cols(
-      path = p,
-      table_name = tbl,
-      spec = spec
-    )
+    function(p) {
+      read_header_only_expected_cols(
+        path = p,
+        table_name = tbl,
+        spec = spec
+      )
+    }
   )
   expected_cols <- unique(unlist(expected_cols_list, use.names = FALSE))
-  
+
   if (!("quarter" %in% expected_cols)) {
     expected_cols <- c(expected_cols, "quarter")
   }
-  
+
   if (!setequal(names(dt_stage), expected_cols)) {
     fail(
       "Column set mismatch for %s %s.\nExpected: %s\nActual:   %s",
@@ -670,15 +668,15 @@ for (i in seq_len(nrow(check_groups))) {
       paste(sort(names(dt_stage)), collapse = ", ")
     )
   }
-  
+
   if (nrow(dt_stage) != nrow(unique(dt_stage))) {
     fail("Exact duplicate rows found in staged parquet for %s %s.", tbl, qtr)
   }
-  
+
   if (!("quarter" %in% names(dt_stage))) {
     fail("quarter column missing in staged parquet for %s %s.", tbl, qtr)
   }
-  
+
   bad_qvals <- unique(dt_stage$quarter)
   bad_qvals <- bad_qvals[!is.na(bad_qvals)]
   if (!all(bad_qvals == qtr)) {
@@ -687,7 +685,7 @@ for (i in seq_len(nrow(check_groups))) {
       tbl, qtr, paste(bad_qvals, collapse = ", ")
     )
   }
-  
+
   if (identical(row_man$status, "written")) {
     if (is.na(row_man$n_rows)) {
       fail("Manifest n_rows is NA for written output %s %s.", tbl, qtr)
@@ -699,7 +697,7 @@ for (i in seq_len(nrow(check_groups))) {
       )
     }
   }
-  
+
   n_source_expected <- length(source_files)
   if (!identical(as.integer(row_man$n_source), as.integer(n_source_expected))) {
     fail(
@@ -728,10 +726,10 @@ pass("Running raw-reader spot checks on %d representative TXT file(s).", length(
 for (p in sample_files) {
   tbl <- table_from_path(p)
   spec <- TABLE_SPECS[[tbl]]
-  
+
   # check raw line count vs fread row count
   raw_line_count <- count_file_lines(p)
-  
+
   dt_fread <- tryCatch(
     {
       strict_fread(
@@ -750,7 +748,7 @@ for (p in sample_files) {
       try(closeAllConnections(), silent = TRUE)
     }
   )
-  
+
   expected_data_rows <- raw_line_count - 1L
   if (nrow(dt_fread) != expected_data_rows) {
     fail(
@@ -758,20 +756,20 @@ for (p in sample_files) {
       p, nrow(dt_fread), expected_data_rows
     )
   }
-  
+
   # check normalized/renamed/kept header
   expected_cols <- read_header_only_expected_cols(
     path = p,
     table_name = tbl,
     spec = spec
   )
-  
+
   dt_check <- read_faers_ascii_check(
     path = p,
     table_name = tbl,
     spec = spec
   )
-  
+
   if (!identical(names(dt_check), expected_cols)) {
     fail(
       "Normalized header mismatch for %s.\nExpected: %s\nActual:   %s",
@@ -780,7 +778,7 @@ for (p in sample_files) {
       paste(names(dt_check), collapse = ", ")
     )
   }
-  
+
   # check quarter value
   uq <- unique(dt_check$quarter)
   uq <- uq[!is.na(uq)]
@@ -802,29 +800,29 @@ for (i in seq_len(nrow(check_groups))) {
   qtr <- check_groups$quarter[i]
   out_file <- check_groups$out_file[i]
   spec <- TABLE_SPECS[[tbl]]
-  print(paste0(tbl,qtr))
-  
+  print(paste0(tbl, qtr))
+
   source_files <- recognized[table_name == tbl & quarter == qtr, path]
-  
-  rebuilt_parts <- lapply(source_files, function(p) read_faers_ascii_check(p,tbl, spec=spec))
+
+  rebuilt_parts <- lapply(source_files, function(p) read_faers_ascii_check(p, tbl, spec = spec))
   rebuilt <- rbindlist(rebuilt_parts, use.names = TRUE, fill = TRUE)
   rebuilt <- unique(rebuilt)
-  
+
   staged <- read_parquet_dt(out_file)
-  
+
   # harmonize column order before comparing
   common_order <- names(rebuilt)
   if (!setequal(names(rebuilt), names(staged))) {
     fail("Full rebuild column-set mismatch for %s %s.", tbl, qtr)
   }
-  
+
   setcolorder(staged, common_order)
   setcolorder(rebuilt, common_order)
-  
+
   # compare sorted content
   setkeyv(rebuilt, common_order)
   setkeyv(staged, common_order)
-  
+
   if (!identical(rebuilt, staged)) {
     fail("Full rebuild content mismatch for %s %s.", tbl, qtr)
   }
@@ -837,34 +835,34 @@ message("All requested ingestion/staging checks passed.")
 # inspecting bad lines ---------------------------------------------------------
 # bad_file <- "./data_raw/faers_ascii/2012Q1/ascii/DEMO12Q1.TXT"
 # lines <- readLines(bad_file, warn = FALSE, encoding = "UTF-8")
-# 
+#
 # cat(lines[1], "\n\n")                # header
 # cat(lines[105917], "\n\n")           # offending line
 # cat(lines[105916], "\n\n")           # previous line
 # cat(lines[105918], "\n\n")           # next line
-# 
+#
 # count_fields <- function(x) lengths(strsplit(x, "\\$", perl = TRUE))
-# 
+#
 # header_n <- count_fields(lines[1])
 # bad_n    <- count_fields(lines[105917])
-# 
+#
 # header_n
 # bad_n
-# 
-# 
+#
+#
 # endsWith(lines[105917], "$")
 # endsWith(lines[1], "$")
-# 
+#
 # nearby_counts <- data.table(
 #   line_no = 105910:105925,
 #   n_fields = vapply(lines[105910:105925], count_fields, integer(1))
 # )
-# 
+#
 # nearby_counts
-# 
+#
 # r1 <- purrr::flatten(strsplit(as.character(lines[1], "\n\n"),split="\\$"))
 # r_bad <- purrr::flatten(strsplit(as.character(lines[105917], "\n\n"),split="\\$"))             # header
 # r_good <- purrr::flatten(strsplit(as.character(lines[105916], "\n\n"),split="\\$"))             # header
-# 
+#
 # View(rbindlist(list(r1,r_bad,r_good),fill = TRUE,use.names=FALSE))
-# 
+#

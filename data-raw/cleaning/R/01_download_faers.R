@@ -58,24 +58,24 @@ manifest <- load_manifest(MANIFEST_PATH, DOWNLOAD_MANIFEST_SPEC)
 
 for (i in seq_len(nrow(links_dt))) {
   row <- links_dt[i]
-  
+
   url <- row$url
   zip_name <- row$zip_name
   quarter_id <- row$quarter_id
-  
+
   zip_path <- file.path(ZIP_DIR, zip_name)
   extract_dir <- file.path(
     ASCII_ROOT,
     ifelse(is.na(quarter_id), zip_stem(zip_name), quarter_id)
   )
-  
+
   prev <- find_download_manifest_row(manifest, quarter_id, zip_name, url)
   now_chr <- format(Sys.time(), "%Y-%m-%d %H:%M:%S")
-  
+
   message("")
   message(sprintf("[%d/%d] %s", i, nrow(links_dt), zip_name))
   message(sprintf(" quarter: %s", ifelse(is.na(quarter_id), "NA", quarter_id)))
-  
+
   redo <- sub("^20", "", quarter_id) %in% redo_quarters
   dl <- if (!redo && !file.exists(zip_path) && is_complete_quarter(extract_dir)) {
     # The zip is only needed to extract the files
@@ -83,18 +83,18 @@ for (i in seq_len(nrow(links_dt))) {
   } else {
     download_zip(url, zip_path, overwrite = redo)
   }
-  
+
   zip_bytes <- if (file.exists(zip_path)) file.info(zip_path)$size else NA_real_
-  
+
   ex <- if (isTRUE(dl$ok)) {
     extract_zip(zip_path, extract_dir, overwrite = redo)
   } else {
     list(ok = FALSE, extracted = FALSE, notes = "download failed; extraction skipped")
   }
-  
+
   notes <- paste(na.omit(c(dl$notes, ex$notes)), collapse = " | ")
   if (!nzchar(notes)) notes <- NA_character_
-  
+
   download_time <- if (isTRUE(dl$downloaded)) {
     now_chr
   } else if (!is.null(prev)) {
@@ -102,7 +102,7 @@ for (i in seq_len(nrow(links_dt))) {
   } else {
     NA_character_
   }
-  
+
   extract_time <- if (isTRUE(ex$extracted)) {
     now_chr
   } else if (!is.null(prev)) {
@@ -110,29 +110,25 @@ for (i in seq_len(nrow(links_dt))) {
   } else {
     NA_character_
   }
-  
+
   manifest_row <- data.table(
     quarter_id = quarter_id,
     zip_name = zip_name,
     url = url,
     zip_path = zip_path,
     extract_dir = extract_dir,
-    
     downloaded = isTRUE(dl$downloaded),
     extracted = isTRUE(ex$extracted),
-    
     download_ok = isTRUE(dl$ok),
     extract_ok = isTRUE(ex$ok),
-    
     download_time = download_time,
     extract_time = extract_time,
     last_checked_time = now_chr,
-    
     zip_bytes = zip_bytes,
-    unzip_ok = isTRUE(ex$ok),  # backward-compatible alias
+    unzip_ok = isTRUE(ex$ok), # backward-compatible alias
     notes = notes
   )
-  
+
   manifest <- upsert_manifest(manifest, manifest_row, DOWNLOAD_MANIFEST_SPEC)
   save_manifest(manifest, MANIFEST_PATH)
 }
@@ -146,26 +142,34 @@ message(sprintf("Extracted files stored in: %s", ASCII_ROOT))
 # patch files ------------------------------------------------------------------
 
 # Known broken lines in the FDA files (left alone once repaired)
-if (up_to_last_quarter("2011Q2")) correct_problematic_file(
-  file.path(ASCII_ROOT, "2011Q2", "ascii", "DRUG11Q2.txt"),
-  "$$$$$$7475791"
-)
+if (up_to_last_quarter("2011Q2")) {
+  correct_problematic_file(
+    file.path(ASCII_ROOT, "2011Q2", "ascii", "DRUG11Q2.txt"),
+    "$$$$$$7475791"
+  )
+}
 
-if (up_to_last_quarter("2011Q3")) correct_problematic_file(
-  file.path(ASCII_ROOT, "2011Q3", "ascii", "DRUG11Q3.txt"),
-  "$$$$$$7652730"
-)
+if (up_to_last_quarter("2011Q3")) {
+  correct_problematic_file(
+    file.path(ASCII_ROOT, "2011Q3", "ascii", "DRUG11Q3.txt"),
+    "$$$$$$7652730"
+  )
+}
 
-if (up_to_last_quarter("2011Q4")) correct_problematic_file(
-  file.path(ASCII_ROOT, "2011Q4", "ascii", "DRUG11Q4.txt"),
-  "021487$7941354"
-)
+if (up_to_last_quarter("2011Q4")) {
+  correct_problematic_file(
+    file.path(ASCII_ROOT, "2011Q4", "ascii", "DRUG11Q4.txt"),
+    "021487$7941354"
+  )
+}
 
-if (up_to_last_quarter("2012Q1")) replace_literal_delimiter(
-  file.path(ASCII_ROOT, "2012Q1", "ascii", "DEMO12Q1.TXT"),
-  "JP-CUBIST-$E2B0000000182",
-  "JP-CUBIST-__LITERAL_DOLLAR__E2B0000000182"
-)
+if (up_to_last_quarter("2012Q1")) {
+  replace_literal_delimiter(
+    file.path(ASCII_ROOT, "2012Q1", "ascii", "DEMO12Q1.TXT"),
+    "JP-CUBIST-$E2B0000000182",
+    "JP-CUBIST-__LITERAL_DOLLAR__E2B0000000182"
+  )
+}
 
 # Check S1----------------------------------------------------------------------
 if (!file.exists(MANIFEST_PATH)) {
@@ -294,8 +298,10 @@ required_tables <- c("DEMO", "INDI", "DRUG", "REAC", "THER", "OUTC", "RPSR")
 
 # only check quarters that the manifest says extracted successfully
 quarter_dirs <- unique(
-  manifest[extract_ok == TRUE & !is.na(quarter_id),
-           .(quarter_id, extract_dir)]
+  manifest[
+    extract_ok == TRUE & !is.na(quarter_id),
+    .(quarter_id, extract_dir)
+  ]
 )
 
 if (nrow(quarter_dirs) == 0L) {
@@ -306,12 +312,12 @@ quarter_table_summary <- rbindlist(
   lapply(seq_len(nrow(quarter_dirs)), function(i) {
     qid <- quarter_dirs$quarter_id[i]
     qdir <- quarter_dirs$extract_dir[i]
-    
+
     # default empty result
     present_required <- setNames(rep(FALSE, length(required_tables)), required_tables)
     delete_present <- FALSE
     txt_n_ascii <- NA_integer_
-    
+
     if (dir.exists(qdir)) {
       # 1) core files: search all TXT files under the quarter, but ignore DELETED subtree
       all_txt <- list.files(
@@ -321,25 +327,25 @@ quarter_table_summary <- rbindlist(
         ignore.case = TRUE
       )
       all_txt <- all_txt[grepl("\\.txt$", all_txt, ignore.case = TRUE)]
-      
+
       # exclude files located under a DELETED directory for the core-table scan
       core_txt <- all_txt[!grepl("(^|[/\\\\])DELETED([/\\\\]|$)", all_txt, ignore.case = TRUE)]
       core_txt_base <- basename(core_txt)
       txt_n_ascii <- length(core_txt_base)
-      
+
       present_required <- vapply(
         required_tables,
         function(tb) any(grepl(paste0("^", tb), core_txt_base, ignore.case = TRUE)),
         logical(1)
       )
-      
+
       # 2) optional DELETE files: specifically search inside DELETED subtree
       deleted_txt <- all_txt[grepl("(^|[/\\\\])DELETED([/\\\\]|$)", all_txt, ignore.case = TRUE)]
       deleted_txt_base <- basename(deleted_txt)
-      
+
       delete_present <- any(grepl("^DELETE", deleted_txt_base, ignore.case = TRUE))
     }
-    
+
     data.table(
       quarter_id = qid,
       extract_dir = qdir,

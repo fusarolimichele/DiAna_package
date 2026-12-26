@@ -44,7 +44,7 @@ DRUG_DIR <- file.path(MASTER_ROOT, "DRUG")
 REAC_DIR <- file.path(MASTER_ROOT, "REAC")
 
 MANIFEST_CSV <- file.path(MASTER_ROOT, "rb_dedup_manifest.csv")
-COUNTS_CSV   <- file.path(MASTER_ROOT, "rb_dedup_counts.csv")
+COUNTS_CSV <- file.path(MASTER_ROOT, "rb_dedup_counts.csv")
 
 # If REAC$pt is not already an ordered factor from parquet, restore the old
 # ordering before `order(pt)` using the MedDRA primary PT list.
@@ -76,7 +76,7 @@ Reac <- load_master_table("REAC", cols = c("primaryid", "pt"))
 assert_has_cols(Reac, c("primaryid", "pt"), "master REAC")
 Reac[, primaryid := normalize_text(primaryid)]
 Reac <- Reac[!is.na(primaryid)]
-Reac <- restore_pt_order(Reac)  # pt as ordered factor in MedDRA order (PTs are sorted in this order when building duplicate keys)
+Reac <- restore_pt_order(Reac) # pt as ordered factor in MedDRA order (PTs are sorted in this order when building duplicate keys)
 
 message("Loading master DRUG...")
 Drug <- load_master_table("DRUG", cols = c("primaryid", "role_cod", "substance"))
@@ -186,7 +186,8 @@ counts_list[[length(counts_list) + 1L]] <- data.table(
 # Write updated DEMO parquet files back by quarter
 message("Writing updated DEMO parquet partitions...")
 demo_manifest <- write_quarter_partitions(
-  Demo, DEMO_DIR, "DEMO", overwrite = overwrite_results, compression = parquet_compression
+  Demo, DEMO_DIR, "DEMO",
+  overwrite = overwrite_results, compression = parquet_compression
 )
 manifest <- upsert_manifest(manifest, demo_manifest, MASTER_MANIFEST_SPEC)
 save_manifest(manifest, MANIFEST_CSV)

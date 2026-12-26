@@ -225,7 +225,7 @@ fisher_or <- function(tab, conf.level = 0.95) {
 #' Reporting odds ratio for many drug-event combinations
 #'
 #' Fisher's exact test on the 2x2 table of each combination. The estimates are
-#' rounded down to two decimals, as reported by DiAna.
+#' not rounded.
 #' @param D_E,D_nE,nD_E,nD_nE Vectors of counts: reports with drug and event,
 #'   drug without event, event without drug, neither.
 #' @return A list of four vectors: ROR_median, ROR_lower, ROR_upper, p_value_fisher.
@@ -236,9 +236,9 @@ ror_fisher <- function(D_E, D_nE, nD_E, nD_nE) {
     c(or$OR, or$lower, or$upper, or$p)
   }, numeric(4))
   list(
-    ROR_median = floor(res[1, ] * 100) / 100,
-    ROR_lower = floor(res[2, ] * 100) / 100,
-    ROR_upper = floor(res[3, ] * 100) / 100,
+    ROR_median = res[1, ],
+    ROR_lower = res[2, ],
+    ROR_upper = res[3, ],
     p_value_fisher = res[4, ]
   )
 }
@@ -246,18 +246,34 @@ ror_fisher <- function(D_E, D_nE, nD_E, nD_nE) {
 #' Information component (BCPNN) for many drug-event combinations
 #'
 #' The IC with its approximate 95% credibility interval (Noren et al.), with
-#' the shrinkage of 0.5, rounded down to two decimals. Vectorised over the
-#' combinations.
+#' the shrinkage of 0.5, not rounded. Vectorised over the combinations.
 #' @param D_E Reports with drug and event; D reports with drug; E reports
 #'   with event; TOT all reports.
 #' @return A list of three vectors: IC_median, IC_lower, IC_upper.
 #' @noRd
 ic_bcpnn <- function(D_E, D, E, TOT) {
   IC_median <- log2((D_E + .5) / (((D * E) / TOT) + .5))
-  IC_lower <- floor((IC_median - 3.3 * (D_E + .5)^(-1 / 2) - 2 * (D_E + .5)^(-3 / 2)) * 100) / 100
-  IC_upper <- floor((IC_median + 2.4 * (D_E + .5)^(-1 / 2) - 0.5 * (D_E + .5)^(-3 / 2)) * 100) / 100
-  IC_median <- floor(IC_median * 100) / 100
+  IC_lower <- IC_median - 3.3 * (D_E + .5)^(-1 / 2) - 2 * (D_E + .5)^(-3 / 2)
+  IC_upper <- IC_median + 2.4 * (D_E + .5)^(-1 / 2) - 0.5 * (D_E + .5)^(-3 / 2)
   list(IC_median = IC_median, IC_lower = IC_lower, IC_upper = IC_upper)
+}
+
+#' Anderson-Darling test, or missing if there is nothing to compare
+#'
+#' `ad_test()` gives a p-value of 1 if one of the samples is empty.
+#' @return The test statistic and the p-value.
+#' @noRd
+ad_test_or_na <- function(x, y) {
+  if (length(x) == 0L || length(y) == 0L) {
+    return(c(NA_real_, NA_real_))
+  }
+  twosamples::ad_test(x, y)
+}
+
+#' Text of an estimate with its interval, rounded to two decimals
+#' @noRd
+format_estimate <- function(median, lower, upper) {
+  paste0(round(median, 2), " (", round(lower, 2), "-", round(upper, 2), ")")
 }
 
 #' Is the analysis restricted to a set of reports?

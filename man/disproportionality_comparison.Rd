@@ -58,7 +58,9 @@ The function constructs a contingency table for the drug-event combination and c
 DiAna's ROR is the conditional maximum-likelihood estimate of the odds
 ratio from Fisher's exact test (\code{\link[stats:fisher.test]{stats::fisher.test()}}), with its exact 95\%
 confidence interval; the p-value used for the Bonferroni correction comes
-from the same test. Estimates and limits are rounded down to two decimals.
+from the same test. Estimates and limits are returned, and
+compared with the thresholds, in full precision; only the labels are rounded,
+to two decimals.
 
 This is not the classic ROR, \code{(a * d) / (b * c)}, with Woolf's
 log-normal confidence interval, used by many studies and tools. The point
