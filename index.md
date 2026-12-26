@@ -96,10 +96,10 @@ setup_DiAna(quarter = "24Q1")
 
 With library DiAna we have imported the DiAna package (i.e., the toolbox
 with all the functions that we will use in our analyses). With
-setup_DiAna(quarter=“24Q1”) we are automatically setting up the project:
+setup_DiAna(quarter=“26Q3”) we are automatically setting up the project:
 it will create a folder to store cleaned FAERS data, that will be
 downloaded from an OSF repository (in particular we are downloading the
-entire FAERS database, including all the quarters up to the 24Q1). The
+entire FAERS database, including all the quarters up to the 26Q3). The
 entire cleaning process is made transparent on the github
 (<https://github.com/PVverse/DiAna/tree/main/data-raw/cleaning>). It
 will also create a folder for external sources and a folder to store
