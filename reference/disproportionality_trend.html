@@ -196,7 +196,9 @@ Its results can be visualized using <code><a href="plot_disproportionality_trend
 <p>DiAna's ROR is the conditional maximum-likelihood estimate of the odds
 ratio from Fisher's exact test (<code><a href="https://rdrr.io/r/stats/fisher.test.html" class="external-link">stats::fisher.test()</a></code>), with its exact 95%
 confidence interval; the p-value used for the Bonferroni correction comes
-from the same test. Estimates and limits are rounded down to two decimals.</p>
+from the same test. Estimates and limits are returned, and
+compared with the thresholds, in full precision; only the labels are rounded,
+to two decimals.</p>
 <p>This is not the classic ROR, <code>(a * d) / (b * c)</code>, with Woolf's
 log-normal confidence interval, used by many studies and tools. The point
 estimates are nearly identical, but with few cases the exact interval is

@@ -178,7 +178,8 @@ ratio from Fisher's exact test
 ([`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html)),
 with its exact 95% confidence interval; the p-value used for the
 Bonferroni correction comes from the same test. Estimates and limits are
-rounded down to two decimals.
+returned, and compared with the thresholds, in full precision; only the
+labels are rounded, to two decimals.
 
 This is not the classic ROR, `(a * d) / (b * c)`, with Woolf's
 log-normal confidence interval, used by many studies and tools. The

@@ -141,7 +141,9 @@ of the pvda R package.</p>
 <p>DiAna's ROR is the conditional maximum-likelihood estimate of the odds
 ratio from Fisher's exact test (<code><a href="https://rdrr.io/r/stats/fisher.test.html" class="external-link">stats::fisher.test()</a></code>), with its exact 95%
 confidence interval; the p-value used for the Bonferroni correction comes
-from the same test. Estimates and limits are rounded down to two decimals.</p>
+from the same test. Estimates and limits are returned, and
+compared with the thresholds, in full precision; only the labels are rounded,
+to two decimals.</p>
 <p>This is not the classic ROR, <code>(a * d) / (b * c)</code>, with Woolf's
 log-normal confidence interval, used by many studies and tools. The point
 estimates are nearly identical, but with few cases the exact interval is
@@ -171,10 +173,10 @@ already excludes the sparsest combinations from signal detection.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> nD 40 9860</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ROR = 27.33 (11.81-57.81)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ROR = 27.34 (11.82-57.81)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> PRR = 24.75 (12.74-48.1)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> RRR = 20 (10.44-38.3)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> IC = 3.39 (2.31-4.11)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> IC = 3.39 (2.32-4.12)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> IC_gamma = 3.35 (2.36-4.15)</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

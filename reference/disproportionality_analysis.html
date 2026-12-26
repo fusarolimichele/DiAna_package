@@ -143,7 +143,7 @@ See <code><a href="disproportionality_trend.html">disproportionality_trend()</a>
 
 
 <dt id="arg-file-name">file_name<a class="anchor" aria-label="anchor" href="#arg-file-name"></a></dt>
-<dd><p>Name of the Excel file, used if <code>save_in_excel = TRUE</code>.</p></dd>
+<dd><p>Name of the Excel file, used if <code>save_in_excel = TRUE</code>. The extension <code>.xlsx</code> is added if missing. The lists of primaryids (<code>store_pids = TRUE</code>) are not saved.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -157,7 +157,9 @@ See <code><a href="disproportionality_trend.html">disproportionality_trend()</a>
 <p>DiAna's ROR is the conditional maximum-likelihood estimate of the odds
 ratio from Fisher's exact test (<code><a href="https://rdrr.io/r/stats/fisher.test.html" class="external-link">stats::fisher.test()</a></code>), with its exact 95%
 confidence interval; the p-value used for the Bonferroni correction comes
-from the same test. Estimates and limits are rounded down to two decimals.</p>
+from the same test. Estimates and limits are returned, and
+compared with the thresholds, in full precision; only the labels are rounded,
+to two decimals.</p>
 <p>This is not the classic ROR, <code>(a * d) / (b * c)</code>, with Woolf's
 log-normal confidence interval, used by many studies and tools. The point
 estimates are nearly identical, but with few cases the exact interval is
@@ -185,13 +187,13 @@ already excludes the sparsest combinations from signal detection.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      substance    event   D_E  D_nE     D  nD_E     E nD_nE ROR_median</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;fctr&gt;    &lt;ord&gt; &lt;num&gt; &lt;num&gt; &lt;num&gt; &lt;num&gt; &lt;num&gt; &lt;num&gt;      &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: paracetamol overdose     5    46    51    10    15   939      10.14</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    ROR_lower ROR_upper IC_median IC_lower IC_upper              label_ROR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;num&gt;     &lt;num&gt;     &lt;num&gt;    &lt;num&gt;    &lt;num&gt;                 &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      2.61     34.22      2.12     0.55      3.1 10.14 (2.61-34.22) [5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: paracetamol overdose     5    46    51    10    15   939   10.14465</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    ROR_lower ROR_upper IC_median  IC_lower IC_upper              label_ROR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;    &lt;num&gt;                 &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:  2.611834  34.22017  2.120294 0.5581144 3.104894 10.14 (2.61-34.22) [5]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               label_IC Bonferroni ROR_signal IC_signal</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                 &lt;char&gt;     &lt;lgcl&gt;      &lt;ord&gt;     &lt;ord&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 2.12 (0.55-3.1) [5]       TRUE        SDR       SDR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 2.12 (0.56-3.1) [5]       TRUE        SDR       SDR</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -118,7 +118,9 @@
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data.table containing results of the time-to-onset analysis, including drug-event associations, KS test statistics, and p-values.</p>
+    <p>A data.table containing results of the time-to-onset analysis, including drug-event associations, test statistics, and p-values.
+<code>D_event</code> and <code>p_event</code> compare the cases with the other reports of the event, <code>D_drug</code> and <code>p_drug</code> with the other reports of the drug.
+With the AD test they are <code>NA</code> if there are no other reports to compare with, or fewer cases than <code>minimum_cases</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

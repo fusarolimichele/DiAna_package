@@ -106,7 +106,8 @@ ratio from Fisher's exact test
 ([`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html)),
 with its exact 95% confidence interval; the p-value used for the
 Bonferroni correction comes from the same test. Estimates and limits are
-rounded down to two decimals.
+returned, and compared with the thresholds, in full precision; only the
+labels are rounded, to two decimals.
 
 This is not the classic ROR, `(a * d) / (b * c)`, with Woolf's
 log-normal confidence interval, used by many studies and tools. The
@@ -138,9 +139,9 @@ disproportionality_comparison(
 #> nD 40 9860
 #> 
 #> 
-#> ROR = 27.33 (11.81-57.81)
+#> ROR = 27.34 (11.82-57.81)
 #> PRR = 24.75 (12.74-48.1)
 #> RRR = 20 (10.44-38.3)
-#> IC = 3.39 (2.31-4.11)
+#> IC = 3.39 (2.32-4.12)
 #> IC_gamma = 3.35 (2.36-4.15)
 ```

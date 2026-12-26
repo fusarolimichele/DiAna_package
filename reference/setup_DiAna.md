@@ -7,7 +7,7 @@ DiAna dictionary together with the csv to link drugs with the ATC.
 ## Usage
 
 ``` r
-setup_DiAna(quarter = "23Q1", timeout = 1e+05)
+setup_DiAna(quarter = "25Q4", timeout = 1e+05)
 ```
 
 ## Arguments
@@ -15,7 +15,7 @@ setup_DiAna(quarter = "23Q1", timeout = 1e+05)
 - quarter:
 
   The quarter for which to set up the DiAna environment (default is
-  "23Q1"). The ones available: 23Q1, 23Q3, 23Q4, 24Q1, 24Q2, 24Q3, 24Q4,
+  "25Q4"). The ones available: 23Q1, 23Q3, 23Q4, 24Q1, 24Q2, 24Q3, 24Q4,
   25Q1, 25Q2, 25Q3, 25Q4.
 
 - timeout:

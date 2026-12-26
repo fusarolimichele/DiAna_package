@@ -106,7 +106,9 @@ disproportionality_analysis(
 
 - file_name:
 
-  Name of the Excel file, used if `save_in_excel = TRUE`.
+  Name of the Excel file, used if `save_in_excel = TRUE`. The extension
+  `.xlsx` is added if missing. The lists of primaryids
+  (`store_pids = TRUE`) are not saved.
 
 ## Value
 
@@ -119,7 +121,8 @@ ratio from Fisher's exact test
 ([`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html)),
 with its exact 95% confidence interval; the p-value used for the
 Bonferroni correction comes from the same test. Estimates and limits are
-rounded down to two decimals.
+returned, and compared with the thresholds, in full precision; only the
+labels are rounded, to two decimals.
 
 This is not the classic ROR, `(a * d) / (b * c)`, with Woolf's
 log-normal confidence interval, used by many studies and tools. The
@@ -149,11 +152,11 @@ disproportionality_analysis(
 )
 #>      substance    event   D_E  D_nE     D  nD_E     E nD_nE ROR_median
 #>         <fctr>    <ord> <num> <num> <num> <num> <num> <num>      <num>
-#> 1: paracetamol overdose     5    46    51    10    15   939      10.14
-#>    ROR_lower ROR_upper IC_median IC_lower IC_upper              label_ROR
-#>        <num>     <num>     <num>    <num>    <num>                 <char>
-#> 1:      2.61     34.22      2.12     0.55      3.1 10.14 (2.61-34.22) [5]
+#> 1: paracetamol overdose     5    46    51    10    15   939   10.14465
+#>    ROR_lower ROR_upper IC_median  IC_lower IC_upper              label_ROR
+#>        <num>     <num>     <num>     <num>    <num>                 <char>
+#> 1:  2.611834  34.22017  2.120294 0.5581144 3.104894 10.14 (2.61-34.22) [5]
 #>               label_IC Bonferroni ROR_signal IC_signal
 #>                 <char>     <lgcl>      <ord>     <ord>
-#> 1: 2.12 (0.55-3.1) [5]       TRUE        SDR       SDR
+#> 1: 2.12 (0.56-3.1) [5]       TRUE        SDR       SDR
 ```

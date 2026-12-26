@@ -71,6 +71,20 @@ First release on CRAN.
 
 ### Bug fixes
 
+- [`disproportionality_trend()`](https://pvverse.github.io/DiAna/reference/disproportionality_trend.md)
+  works with the other MedDRA levels (e.g. `meddra_level = "soc"`),
+  using the `MedDRA` in your workspace. Previously it failed with
+  “column not found”.
+- [`disproportionality_analysis()`](https://pvverse.github.io/DiAna/reference/disproportionality_analysis.md)
+  with `save_in_excel = TRUE` adds the extension `.xlsx` to the file
+  name, and no longer fails with `store_pids = TRUE`: the lists of
+  primaryids are left out of the file.
+- [`time_to_onset_analysis()`](https://pvverse.github.io/DiAna/reference/time_to_onset_analysis.md)
+  with `test = "AD"` gives `NA`, instead of a p-value of 1, when there
+  are no other reports of the event or of the drug to compare the cases
+  with.
+- The ROR and IC are no longer rounded down to two decimals before
+  looking for signals.
 - Groups of drugs or events whose names end in digits are no longer
   merged: `list("interleukin 6" = "a", "interleukin 2" = "b")` was
   analyzed as a single group, “interleukin”. This affected
@@ -117,7 +131,7 @@ First release on CRAN.
   [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html),
   whose limits can be off by about 0.1% and differ between R versions,
   so after rounding a limit could change in the second decimal
-  (e.g. 41.71 instead of 41.67). Large upper limits change most.
+  (e.g. 41.71 instead of 41.68). Large upper limits change most.
 - [`render_forest()`](https://pvverse.github.io/DiAna/reference/render_forest.md)
   with `point_size` or `xcoord_lims` failed with “could not find
   function” since ggplot2 is no longer attached by
