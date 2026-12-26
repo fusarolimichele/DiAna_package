@@ -55,12 +55,12 @@ source(file.path(HELPERS_DIR, "utils.R"))
 source(file.path(HELPERS_DIR, "04_finalize_faers_helpers.R"))
 
 MANIFEST_CSV <- file.path(MASTER_ROOT, "finalize_manifest.csv")
-COUNTS_CSV   <- file.path(MASTER_ROOT, "finalize_counts.csv")
+COUNTS_CSV <- file.path(MASTER_ROOT, "finalize_counts.csv")
 
 apply_mfr_dedup <- TRUE
 
 # canonical filters carried over from earlier logic
-INVALID_DRUGS     <- c("no medication")
+INVALID_DRUGS <- c("no medication")
 INVALID_REACTIONS <- c("no adverse event")
 
 PRIMARYID_TABLES <- c("DRUG", "DRUG_INFO", "REAC", "INDI", "OUTC", "THER", "RPSR")
@@ -113,7 +113,7 @@ rm(demo_all, demo_final_obj)
 gc()
 
 # 2) Determine valid report membership from DRUG and REAC using canonical keys
-demo_keys <- key_unique(demo_final[, .(primaryid, quarter)])  # unique (primaryid, quarter) report keys
+demo_keys <- key_unique(demo_final[, .(primaryid, quarter)]) # unique (primaryid, quarter) report keys
 
 message("Collecting valid DRUG membership...")
 drug_membership <- collect_valid_drug_membership(clean_index, keep_keys = demo_keys)

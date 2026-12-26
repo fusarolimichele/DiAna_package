@@ -56,19 +56,23 @@ read_parquet_dt <- function(path, cols = NULL) {
 # only the columns in col_select. format: "auto" (parquet if it exists, else
 # RDS), "parquet" or "rds". NULL if the file does not exist.
 load_table_file <- function(dir_path, tbl_name, format = "auto", col_select = NULL) {
-  tbl_upper    <- toupper(tbl_name)
+  tbl_upper <- toupper(tbl_name)
   parquet_path <- file.path(dir_path, sprintf("%s.parquet", tbl_upper))
-  rds_path     <- file.path(dir_path, sprintf("%s.rds",     tbl_upper))
+  rds_path <- file.path(dir_path, sprintf("%s.rds", tbl_upper))
 
   if (format == "parquet" || (format == "auto" && file.exists(parquet_path))) {
-    if (!file.exists(parquet_path)) return(NULL)
+    if (!file.exists(parquet_path)) {
+      return(NULL)
+    }
     if (is.null(col_select)) {
       return(as.data.table(arrow::read_parquet(parquet_path)))
     }
     return(as.data.table(arrow::read_parquet(parquet_path, col_select = arrow::all_of(col_select))))
   }
 
-  if (!file.exists(rds_path)) return(NULL)
+  if (!file.exists(rds_path)) {
+    return(NULL)
+  }
   x <- readRDS(rds_path)
   if (!is.data.table(x)) setDT(x)
   if (!is.null(col_select)) {
@@ -264,14 +268,16 @@ convert_col_to_factor <- function(dt, col) {
 
 # Convert a column to integer; unparseable values become NA.
 convert_col_to_int <- function(dt, col) {
-  if (col %in% names(dt))
+  if (col %in% names(dt)) {
     dt[, (col) := suppressWarnings(as.integer(as.character(dt[[col]])))]
+  }
 }
 
 # Convert a column to numeric; unparseable values become NA.
 convert_col_to_num <- function(dt, col) {
-  if (col %in% names(dt))
+  if (col %in% names(dt)) {
     dt[, (col) := suppressWarnings(as.numeric(as.character(dt[[col]])))]
+  }
 }
 
 # ------------------------------- dictionaries -------------------------------- #
@@ -279,11 +285,15 @@ convert_col_to_num <- function(dt, col) {
 # MedDRA PTs in dictionary order (used as ordered-factor levels for pt/indi_pt).
 # Returns NULL if the file does not exist; stops if it has no 'pt' column.
 load_meddra_pt_levels <- function(path) {
-  if (!file.exists(path)) return(NULL)
+  if (!file.exists(path)) {
+    return(NULL)
+  }
   assert_dictionary_as_recorded(path)
   # sep auto-detected: older exports used ";", the Athena export uses ",".
-  meddra <- fread(path, sep = "auto", na.strings = c("", "NA"), header = TRUE,
-                  encoding = "UTF-8")
+  meddra <- fread(path,
+    sep = "auto", na.strings = c("", "NA"), header = TRUE,
+    encoding = "UTF-8"
+  )
   setnames(meddra, tolower(trimws(names(meddra))))
   assert_has_cols(meddra, "pt", "MedDRA dictionary")
   # Normalize exactly like 03 (build_pt_dictionary), so that the levels match
@@ -331,10 +341,12 @@ file_sha256 <- function(paths) {
 # Current git commit of the package and whether tracked files of the pipeline
 # (CODE_DIR) have uncommitted changes (NA when git is unavailable).
 pipeline_git_state <- function() {
-  git <- function(...) tryCatch(
-    suppressWarnings(system2("git", c("-C", CODE_DIR, ...), stdout = TRUE, stderr = FALSE)),
-    error = function(e) character()
-  )
+  git <- function(...) {
+    tryCatch(
+      suppressWarnings(system2("git", c("-C", CODE_DIR, ...), stdout = TRUE, stderr = FALSE)),
+      error = function(e) character()
+    )
+  }
   commit <- git("rev-parse", "HEAD")
   commit <- if (length(commit) == 1L && nzchar(commit)) commit else NA_character_
   dirty <- if (is.na(commit)) NA else length(git("status", "--porcelain", "--untracked-files=no", "--", ".")) > 0L
@@ -352,18 +364,24 @@ record_dictionary_versions <- function(paths, versions_csv = DICT_VERSIONS_CSV,
   missing_files <- c(versions_csv, paths)[!file.exists(c(versions_csv, paths))]
   if (length(missing_files)) fail("File(s) not found: %s", paste(missing_files, collapse = ", "))
 
-  versions <- fread(versions_csv, sep = ";", colClasses = "character",
-                    na.strings = "", header = TRUE)
+  versions <- fread(versions_csv,
+    sep = ";", colClasses = "character",
+    na.strings = "", header = TRUE
+  )
   setnames(versions, normalize_names(names(versions)))
-  assert_has_cols(versions, c("dictionary", "file", "version", "release_date", "source", "notes"),
-                  versions_csv)
+  assert_has_cols(
+    versions, c("dictionary", "file", "version", "release_date", "source", "notes"),
+    versions_csv
+  )
   versions[, file := dict_rel_path(file)]
 
   rel <- dict_rel_path(paths)
   unlisted <- setdiff(rel, versions$file)
   if (length(unlisted)) {
-    fail("Dictionary file(s) used but not listed in %s: %s",
-         versions_csv, paste(unlisted, collapse = ", "))
+    fail(
+      "Dictionary file(s) used but not listed in %s: %s",
+      versions_csv, paste(unlisted, collapse = ", ")
+    )
   }
 
   rec <- versions[match(rel, file)]
@@ -380,16 +398,19 @@ record_dictionary_versions <- function(paths, versions_csv = DICT_VERSIONS_CSV,
 
   blank <- rec[is.na(version) | !nzchar(trimws(version)), file]
   if (length(blank)) {
-    warning(sprintf("No version filled in %s for: %s", versions_csv,
-                    paste(blank, collapse = ", ")), call. = FALSE)
+    warning(sprintf(
+      "No version filled in %s for: %s", versions_csv,
+      paste(blank, collapse = ", ")
+    ), call. = FALSE)
   }
 
   if (file.exists(out_csv)) {
     prev <- fread(out_csv, colClasses = "character", na.strings = "")
     cmp <- merge(rec[, .(file, version, sha256)], prev[, .(file, version, sha256)],
-                 by = "file", suffixes = c("", "_prev"))
+      by = "file", suffixes = c("", "_prev")
+    )
     changed <- cmp[sha256 != sha256_prev & version %chin% version_prev &
-                     !version %chin% "git", file]
+      !version %chin% "git", file]
     if (length(changed)) {
       warning(sprintf(
         "Dictionary file(s) changed since the last run but kept the same version in %s: %s",
@@ -408,16 +429,22 @@ record_dictionary_versions <- function(paths, versions_csv = DICT_VERSIONS_CSV,
 # a later step would use a different dictionary than 03 standardized with.
 assert_dictionary_as_recorded <- function(path, record_csv = DICT_USED_CSV) {
   if (!file.exists(record_csv)) {
-    warning(sprintf("No dictionary record at %s (run 03 to create it); cannot verify %s.",
-                    record_csv, path), call. = FALSE)
+    warning(sprintf(
+      "No dictionary record at %s (run 03 to create it); cannot verify %s.",
+      record_csv, path
+    ), call. = FALSE)
     return(invisible(FALSE))
   }
   rec <- fread(record_csv, colClasses = "character", na.strings = "")
   row <- rec[file == dict_rel_path(path)]
-  if (!nrow(row)) return(invisible(FALSE))
+  if (!nrow(row)) {
+    return(invisible(FALSE))
+  }
   if (!identical(row$sha256[1], file_sha256(path))) {
-    fail("%s differs from the file 03 standardized with (see %s). Rerun 03 or restore the file.",
-         path, record_csv)
+    fail(
+      "%s differs from the file 03 standardized with (see %s). Rerun 03 or restore the file.",
+      path, record_csv
+    )
   }
   invisible(TRUE)
 }
@@ -425,8 +452,10 @@ assert_dictionary_as_recorded <- function(path, record_csv = DICT_USED_CSV) {
 # Copy the dictionary record next to a release's outputs.
 copy_dictionary_record <- function(out_dir, record_csv = DICT_USED_CSV) {
   if (!file.exists(record_csv)) {
-    warning(sprintf("No dictionary record at %s; release will lack dictionary versions.",
-                    record_csv), call. = FALSE)
+    warning(sprintf(
+      "No dictionary record at %s; release will lack dictionary versions.",
+      record_csv
+    ), call. = FALSE)
     return(invisible(NULL))
   }
   dest <- file.path(out_dir, "dictionary_versions.csv")
@@ -448,68 +477,82 @@ csv_spec <- function(types, key = character()) {
 
 # 01 download: one row per FDA zip file.
 DOWNLOAD_MANIFEST_SPEC <- csv_spec(
-  c(quarter_id = "character", zip_name = "character", url = "character",
+  c(
+    quarter_id = "character", zip_name = "character", url = "character",
     zip_path = "character", extract_dir = "character",
-    downloaded = "logical", extracted = "logical",        # action happened this run
-    download_ok = "logical", extract_ok = "logical",      # end state is OK
+    downloaded = "logical", extracted = "logical", # action happened this run
+    download_ok = "logical", extract_ok = "logical", # end state is OK
     download_time = "character", extract_time = "character",
     last_checked_time = "character", zip_bytes = "numeric",
-    unzip_ok = "logical",                                 # alias of extract_ok
-    notes = "character"),
+    unzip_ok = "logical", # alias of extract_ok
+    notes = "character"
+  ),
   key = c("quarter_id", "zip_name", "url")
 )
 
 # 02 ingest: one row per staged table-quarter.
 INGEST_MANIFEST_SPEC <- csv_spec(
-  c(table_name = "character", quarter = "character", out_file = "character",
+  c(
+    table_name = "character", quarter = "character", out_file = "character",
     n_source = "integer", n_rows = "integer", status = "character",
-    timestamp = "character", notes = "character"),
+    timestamp = "character", notes = "character"
+  ),
   key = c("table_name", "quarter", "out_file")
 )
 
 # 02 ingest log: unexpected/unauthorized columns found in source files.
 SCHEMA_WARNINGS_SPEC <- csv_spec(
-  c(timestamp = "character", file_path = "character", table_name = "character",
+  c(
+    timestamp = "character", file_path = "character", table_name = "character",
     quarter = "character", warning_type = "character", column_name = "character",
-    notes = "character")
+    notes = "character"
+  )
 )
 
 # 02 ingest log: profiles (counts, example values) of those columns.
 COLUMN_PROFILES_SPEC <- csv_spec(
-  c(timestamp = "character", file_path = "character", table_name = "character",
+  c(
+    timestamp = "character", file_path = "character", table_name = "character",
     quarter = "character", stage = "character", column_name = "character",
     n_non_missing = "integer", n_unique_non_missing = "integer",
-    example_values = "character")
+    example_values = "character"
+  )
 )
 
 # 03 standardize: one row per cleaned table-quarter.
 STANDARDIZE_MANIFEST_SPEC <- csv_spec(
-  c(output_table = "character", quarter = "character", out_file = "character",
+  c(
+    output_table = "character", quarter = "character", out_file = "character",
     n_rows = "integer", status = "character", timestamp = "character",
-    notes = "character"),
+    notes = "character"
+  ),
   key = c("output_table", "quarter", "out_file")
 )
 
 # 04 finalize and 05 dedup: one row per data_master table-quarter.
 MASTER_MANIFEST_SPEC <- csv_spec(
-  c(output_table = "character", quarter = "character", out_file = "character",
+  c(
+    output_table = "character", quarter = "character", out_file = "character",
     source_rows = "integer", written_rows = "integer", status = "character",
-    timestamp = "character", notes = "character"),
+    timestamp = "character", notes = "character"
+  ),
   key = c("output_table", "quarter")
 )
 
 # 06 merge quarters: one row per consolidated output file.
 CONSOLIDATE_MANIFEST_SPEC <- csv_spec(
-  c(output_table = "character", format = "character", out_file = "character",
+  c(
+    output_table = "character", format = "character", out_file = "character",
     source_files = "integer", source_rows = "integer", written_rows = "integer",
-    status = "character", timestamp = "character", notes = "character"),
+    status = "character", timestamp = "character", notes = "character"
+  ),
   key = "out_file"
 )
 
 # Give a table exactly the columns (order and types) of `spec`.
 coerce_manifest_types <- function(dt, spec) {
   dt <- as.data.table(copy(dt))
-  
+
   # add missing columns (set() keeps an empty table at 0 rows; `:= NA` would
   # add a blank row to a table without columns)
   for (nm in spec$cols) {
@@ -517,15 +560,15 @@ coerce_manifest_types <- function(dt, spec) {
       set(dt, j = nm, value = rep(NA, nrow(dt)))
     }
   }
-  
+
   # keep only expected columns, in expected order
   dt <- dt[, spec$cols, with = FALSE]
-  
+
   # force stable types with set()
   for (nm in names(spec$types)) {
     target_type <- spec$types[[nm]]
     val <- dt[[nm]]
-    
+
     if (target_type == "character") {
       val <- as.character(val)
     } else if (target_type == "integer") {
@@ -537,10 +580,10 @@ coerce_manifest_types <- function(dt, spec) {
     } else {
       stop("Unsupported target type: ", target_type, call. = FALSE)
     }
-    
+
     set(dt, j = nm, value = val)
   }
-  
+
   dt[]
 }
 
@@ -574,7 +617,7 @@ load_manifest <- function(path, spec) {
   if (!file.exists(path)) {
     return(coerce_manifest_types(data.table(), spec))
   }
-  
+
   dt <- fread(path, na.strings = c("", "NA"))
   expand_data_paths(coerce_manifest_types(dt, spec))
 }
@@ -583,10 +626,14 @@ load_manifest <- function(path, spec) {
 # and append the others.
 upsert_manifest <- function(manifest, rows, spec) {
   manifest <- coerce_manifest_types(manifest, spec)
-  rows     <- coerce_manifest_types(rows, spec)
+  rows <- coerce_manifest_types(rows, spec)
 
-  if (nrow(rows) == 0L) return(manifest)
-  if (nrow(manifest) == 0L) return(rows)
+  if (nrow(rows) == 0L) {
+    return(manifest)
+  }
+  if (nrow(manifest) == 0L) {
+    return(rows)
+  }
 
   row_key <- function(dt) do.call(paste, c(dt[, spec$key, with = FALSE], sep = "\r"))
   idx <- match(row_key(rows), row_key(manifest))

@@ -14,7 +14,8 @@ read_dict_text <- function(path) {
   # Base read.table, not fread: names can hold a literal '"' (written doubled
   # inside quotes) and trailing spaces, which fread can misread or trim.
   dt <- utils::read.table(
-    path, sep = ";", quote = "\"", header = TRUE, colClasses = "character",
+    path,
+    sep = ";", quote = "\"", header = TRUE, colClasses = "character",
     na.strings = character(), strip.white = FALSE, comment.char = "",
     check.names = FALSE, fileEncoding = "UTF-8-BOM", encoding = "UTF-8",
     blank.lines.skip = FALSE

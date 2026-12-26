@@ -8,7 +8,9 @@
 
 # Resolve a (possibly relative) href against the page URL; NA for empty links.
 normalize_url <- function(href, base_url) {
-  if (is.na(href) || !nzchar(href)) return(NA_character_)
+  if (is.na(href) || !nzchar(href)) {
+    return(NA_character_)
+  }
   xml2::url_absolute(href, base_url)
 }
 
@@ -17,14 +19,18 @@ normalize_url <- function(href, base_url) {
 extract_quarter_id <- function(x) {
   x <- basename(tolower(x))
   m <- regexpr("(19|20)[0-9]{2}q[1-4]", x, perl = TRUE)
-  if (m[1] == -1L) return(NA_character_)
+  if (m[1] == -1L) {
+    return(NA_character_)
+  }
   toupper(regmatches(x, m))
 }
 
 # Whether each quarter ("2025Q4") is within last_quarter; unrecognized ones are.
 # Uses script settings: last_quarter.
 up_to_last_quarter <- function(quarter_id) {
-  if (is.null(last_quarter)) return(rep(TRUE, length(quarter_id)))
+  if (is.null(last_quarter)) {
+    return(rep(TRUE, length(quarter_id)))
+  }
   quarter_rank(sub("^20", "", quarter_id)) <= quarter_rank(last_quarter)
 }
 
@@ -42,15 +48,19 @@ zip_stem <- function(zip_filename) {
 # Previous download-manifest row for this zip (same quarter_id, zip_name, url),
 # or NULL.
 find_download_manifest_row <- function(manifest, quarter_id_value, zip_name_value, url_value) {
-  if (nrow(manifest) == 0L) return(NULL)
-  
+  if (nrow(manifest) == 0L) {
+    return(NULL)
+  }
+
   out <- manifest[
     quarter_id == quarter_id_value &
       zip_name == zip_name_value &
       url == url_value
   ]
-  
-  if (nrow(out) == 0L) return(NULL)
+
+  if (nrow(out) == 0L) {
+    return(NULL)
+  }
   out[1]
 }
 
@@ -61,14 +71,14 @@ list_ascii_zip_links <- function(page_url) {
   hrefs <- html_attr(html_elements(pg, "a"), "href")
   hrefs <- unique(stats::na.omit(hrefs))
   hrefs <- vapply(hrefs, normalize_url, character(1), base_url = page_url)
-  
+
   hrefs <- hrefs[
     grepl("\\.zip($|\\?)", hrefs, ignore.case = TRUE) &
       grepl("ascii", hrefs, ignore.case = TRUE)
   ]
-  
+
   hrefs <- unique(hrefs)
-  
+
   data.table(
     url = hrefs,
     zip_name = vapply(hrefs, extract_archive_name, character(1)),
@@ -89,16 +99,22 @@ is_complete_zip <- function(path) {
 # TRUE if an extracted quarter has every table and no file is cut off (FDA files
 # end with a line break).
 is_complete_quarter <- function(extract_dir) {
-  files <- list.files(extract_dir, pattern = "\\.txt$", recursive = TRUE,
-                      full.names = TRUE, ignore.case = TRUE)
+  files <- list.files(extract_dir,
+    pattern = "\\.txt$", recursive = TRUE,
+    full.names = TRUE, ignore.case = TRUE
+  )
   tables <- c("DEMO", "DRUG", "REAC", "INDI", "OUTC", "THER", "RPSR")
   table_of <- toupper(substr(basename(files), 1, 4))
   files <- files[table_of %in% tables]
-  if (!all(tables %in% table_of)) return(FALSE)
+  if (!all(tables %in% table_of)) {
+    return(FALSE)
+  }
 
   ends_with_break <- function(path) {
     size <- file.size(path)
-    if (is.na(size) || size == 0) return(FALSE)
+    if (is.na(size) || size == 0) {
+      return(FALSE)
+    }
     con <- file(path, open = "rb")
     on.exit(close(con))
     seek(con, size - 1)
@@ -121,10 +137,10 @@ download_zip <- function(url, destfile, overwrite = FALSE) {
     }
     message("  incomplete zip found, downloading it again: ", basename(destfile))
   }
-  
+
   part_file <- paste0(destfile, ".part")
   on.exit(unlink(part_file), add = TRUE)
-  
+
   tryCatch(
     {
       download.file(url, part_file, mode = "wb", quiet = FALSE)
@@ -150,16 +166,18 @@ normalize_extracted_filenames <- function(extract_dir) {
     recursive = TRUE,
     ignore.case = TRUE
   )
-  
-  if (!length(old_path)) return(invisible(NULL))
-  
+
+  if (!length(old_path)) {
+    return(invisible(NULL))
+  }
+
   for (src in old_path) {
     dst <- sub("_new(\\.txt)$", "\\1", src, ignore.case = TRUE)
     if (!file.exists(dst)) {
       file.rename(src, dst)
     }
   }
-  
+
   invisible(NULL)
 }
 
@@ -174,11 +192,11 @@ extract_zip <- function(zip_path, extract_dir, overwrite = FALSE) {
       notes = "already extracted"
     ))
   }
-  
+
   part_dir <- paste0(zip_path, "_extracting")
   unlink(part_dir, recursive = TRUE)
   on.exit(unlink(part_dir, recursive = TRUE), add = TRUE)
-  
+
   tryCatch(
     {
       dir_create_safe(part_dir)
@@ -207,14 +225,14 @@ correct_problematic_file <- function(file_path, old_line) {
   if (!file.exists(file_path)) {
     stop(sprintf("File not found: %s", file_path), call. = FALSE)
   }
-  
+
   pre_lines <- readLines(file_path, warn = FALSE)
-  
+
   if (!any(grepl(old_line, pre_lines, fixed = TRUE))) {
     message(sprintf("Pattern not found, leaving file unchanged: %s | %s", file_path, old_line))
     return(invisible(FALSE))
   }
-  
+
   post_lines <- unlist(strsplit(
     gsub(
       old_line,
@@ -224,28 +242,28 @@ correct_problematic_file <- function(file_path, old_line) {
     ),
     "SePaRaToR"
   ))
-  
+
   writeLines(post_lines, con = file_path)
-  
+
   # validation
   final_lines <- readLines(file_path, warn = FALSE)
-  
+
   if (any(grepl(old_line, final_lines, fixed = TRUE))) {
     stop(sprintf("Patch failed; corrupt pattern still present: %s", file_path), call. = FALSE)
   }
-  
+
   if (length(final_lines) != length(pre_lines) + 1L) {
     warning(sprintf(
       "Unexpected line-count change in %s: before=%d after=%d (expected +1)",
       file_path, length(pre_lines), length(final_lines)
     ), call. = FALSE)
   }
-  
+
   message(sprintf(
     "Patched: %s | lines before=%d after=%d",
     file_path, length(pre_lines), length(final_lines)
   ))
-  
+
   invisible(TRUE)
 }
 
@@ -255,29 +273,29 @@ replace_literal_delimiter <- function(file_path, bad_text, safe_text) {
   if (!file.exists(file_path)) {
     stop(sprintf("File not found: %s", file_path), call. = FALSE)
   }
-  
+
   lines <- readLines(file_path, warn = FALSE, encoding = "UTF-8")
   n_before <- sum(grepl(bad_text, lines, fixed = TRUE))
-  
+
   if (n_before == 0L) {
     message(sprintf("Pattern not found, leaving file unchanged: %s | %s", file_path, bad_text))
     return(invisible(FALSE))
   }
-  
+
   lines2 <- gsub(bad_text, safe_text, lines, fixed = TRUE)
   n_after_bad <- sum(grepl(bad_text, lines2, fixed = TRUE))
   n_after_safe <- sum(grepl(safe_text, lines2, fixed = TRUE))
-  
+
   if (n_after_bad != 0L) {
     stop(sprintf("Replacement failed for file: %s", file_path), call. = FALSE)
   }
-  
+
   writeLines(lines2, con = file_path, useBytes = TRUE)
-  
+
   message(sprintf(
     "Patched literal delimiter in %s | occurrences replaced: %d",
     file_path, n_after_safe
   ))
-  
+
   invisible(TRUE)
 }

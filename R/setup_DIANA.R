@@ -26,7 +26,7 @@ DiAna_quarter_urls <- c(
 #' and DiAna dictionary together with the csv to link drugs with the ATC.
 #'
 #' @param quarter The quarter for which to set up the DiAna environment
-#'                (default is "23Q1"). The ones available:
+#'                (default is "26Q3"). The ones available:
 #'                23Q1, 23Q3, 23Q4, 24Q1, 24Q2, 24Q3, 24Q4, 25Q1, 25Q2, 25Q3, 25Q4, 26Q1, 26Q2, 26Q3.
 #'
 #' @param timeout The amount of time, in seconds, after which R stops a download if it is still unfinished.
@@ -70,7 +70,7 @@ DiAna_quarter_urls <- c(
 #' # and at new quarter updates.
 #' setup_DiAna()
 #' }
-setup_DiAna <- function(quarter = "23Q1", timeout = 100000) {
+setup_DiAna <- function(quarter = "25Q4", timeout = 100000) {
   if (!is.character(quarter) || length(quarter) != 1L || !quarter %in% names(DiAna_quarter_urls)) {
     stop("The quarter required is not available on the DiAna OSF. Available quarters: ",
       paste(names(DiAna_quarter_urls), collapse = ", "), ".",

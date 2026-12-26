@@ -48,7 +48,7 @@ disproportionality_analysis(
 
 \item{save_in_excel}{Whether to also save the results in an Excel file, \code{file_name}. Default \code{FALSE}.}
 
-\item{file_name}{Name of the Excel file, used if \code{save_in_excel = TRUE}.}
+\item{file_name}{Name of the Excel file, used if \code{save_in_excel = TRUE}. The extension \code{.xlsx} is added if missing. The lists of primaryids (\code{store_pids = TRUE}) are not saved.}
 }
 \value{
 A data.table containing disproportionality analysis results.
@@ -66,7 +66,9 @@ See \code{disproportionality_trend()} for investigating how disproportionality c
 DiAna's ROR is the conditional maximum-likelihood estimate of the odds
 ratio from Fisher's exact test (\code{\link[stats:fisher.test]{stats::fisher.test()}}), with its exact 95\%
 confidence interval; the p-value used for the Bonferroni correction comes
-from the same test. Estimates and limits are rounded down to two decimals.
+from the same test. Estimates and limits are returned, and
+compared with the thresholds, in full precision; only the labels are rounded,
+to two decimals.
 
 This is not the classic ROR, \code{(a * d) / (b * c)}, with Woolf's
 log-normal confidence interval, used by many studies and tools. The point

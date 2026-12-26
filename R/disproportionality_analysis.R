@@ -20,14 +20,16 @@
 #' @param frequentist_threshold Threshold for defining the significance of the lower limit of the Reporting Odds Ratio (default is 1).
 #' @param store_pids Logical specifying whether to store primaryids recording the drug and primaryids recording the event as lists. Default to FALSE.
 #' @param save_in_excel Whether to also save the results in an Excel file, `file_name`. Default `FALSE`.
-#' @param file_name Name of the Excel file, used if `save_in_excel = TRUE`.
+#' @param file_name Name of the Excel file, used if `save_in_excel = TRUE`. The extension `.xlsx` is added if missing. The lists of primaryids (`store_pids = TRUE`) are not saved.
 #' @return A data.table containing disproportionality analysis results.
 #'
 #' @section Reporting odds ratio (ROR):
 #' DiAna's ROR is the conditional maximum-likelihood estimate of the odds
 #' ratio from Fisher's exact test ([stats::fisher.test()]), with its exact 95%
 #' confidence interval; the p-value used for the Bonferroni correction comes
-#' from the same test. Estimates and limits are rounded down to two decimals.
+#' from the same test. Estimates and limits are returned, and
+#' compared with the thresholds, in full precision; only the labels are rounded,
+#' to two decimals.
 #'
 #' This is not the classic ROR, `(a * d) / (b * c)`, with Woolf's
 #' log-normal confidence interval, used by many studies and tools. The point
@@ -145,8 +147,8 @@ disproportionality_analysis <- function(
   results <- results[, nD_nE := TOT - (D_E + D_nE + nD_E)]
   results <- results[, c("ROR_median", "ROR_lower", "ROR_upper", "p_value_fisher") := ror_fisher(D_E, D_nE, nD_E, nD_nE)]
   results <- results[, c("IC_median", "IC_lower", "IC_upper") := ic_bcpnn(D_E, D, E, TOT)]
-  results <- results[, label_ROR := paste0(ROR_median, " (", ROR_lower, "-", ROR_upper, ") [", D_E, "]")]
-  results <- results[, label_IC := paste0(IC_median, " (", IC_lower, "-", IC_upper, ") [", D_E, "]")]
+  results <- results[, label_ROR := paste0(format_estimate(ROR_median, ROR_lower, ROR_upper), " [", D_E, "]")]
+  results <- results[, label_IC := paste0(format_estimate(IC_median, IC_lower, IC_upper), " [", D_E, "]")]
   # correct for multiple comparisons
   results <- results[, Bonferroni := ROR_lower > 1 & (p_value_fisher < (0.05 / nrow(results[D_E >= minimum_cases])))]
   results <- results %>% select(-p_value_fisher)
@@ -157,7 +159,9 @@ disproportionality_analysis <- function(
   }
   # save it to the excel
   if (save_in_excel) {
-    writexl::write_xlsx(results, file_name)
+    # lists of primaryids (store_pids = TRUE) cannot be written to Excel
+    to_write <- results[, !vapply(results, is.list, logical(1)), with = FALSE]
+    writexl::write_xlsx(to_write, paste0(sub("\\.xlsx$", "", file_name), ".xlsx"))
   }
   return(results)
 }
@@ -404,12 +408,12 @@ disproportionality_comparison <- function(drug_count = length(pids_drug), event_
   drug_count <- as.numeric(drug_count)
   event_count <- as.numeric(event_count)
   or <- fisher_or(tab)
-  ROR_median <- floor(or$OR * 100) / 100
-  ROR_lower <- floor(or$lower * 100) / 100
-  ROR_upper <- floor(or$upper * 100) / 100
+  ROR_median <- or$OR
+  ROR_lower <- or$lower
+  ROR_upper <- or$upper
   IC_median <- log2((drug_event_count + .5) / (((drug_count * event_count) / tot) + .5))
-  IC_lower <- floor((IC_median - 3.3 * (drug_event_count + .5)^(-1 / 2) - 2 * (drug_event_count + .5)^(-3 / 2)) * 100) / 100
-  IC_upper <- floor((IC_median + 2.4 * (drug_event_count + .5)^(-1 / 2) - 0.5 * (drug_event_count + .5)^(-3 / 2)) * 100) / 100
+  IC_lower <- IC_median - 3.3 * (drug_event_count + .5)^(-1 / 2) - 2 * (drug_event_count + .5)^(-3 / 2)
+  IC_upper <- IC_median + 2.4 * (drug_event_count + .5)^(-1 / 2) - 0.5 * (drug_event_count + .5)^(-3 / 2)
   gamma_lower <- log2(stats::qgamma(
     p = .025,
     shape = drug_event_count + 0.5,
@@ -425,17 +429,16 @@ disproportionality_comparison <- function(drug_count = length(pids_drug), event_
     shape = drug_event_count + 0.5,
     rate = ((drug_count * event_count) / tot) + 0.5
   ))
-  IC_median <- floor(IC_median * 100) / 100
   RRR_median <- drug_event_count / ((drug_count * event_count) / tot)
   RRR_lower <- (drug_event_count) / (drug_count * event_count / tot) * exp(stats::qnorm(.025) * sqrt(1 / drug_event_count - 1 / drug_count + 1 / event_count - 1 / tot))
   RRR_upper <- (drug_event_count) / (drug_count * event_count / tot) * exp(stats::qnorm(.975) * sqrt(1 / drug_event_count - 1 / drug_count + 1 / event_count - 1 / tot))
   PRR_median <- (drug_event_count) / (tot * (drug_count / tot) * ((event_count - drug_event_count) / (tot - drug_count)))
   PRR_lower <- (drug_event_count) / (drug_count * (event_count - drug_event_count) / (tot - drug_count)) * exp(stats::qnorm(.025) * sqrt(1 / drug_event_count - 1 / drug_count + 1 / (event_count - drug_event_count) - 1 / (tot - drug_count)))
   PRR_upper <- (drug_event_count) / (drug_count * (event_count - drug_event_count) / (tot - drug_count)) * exp(stats::qnorm(.975) * sqrt(1 / drug_event_count - 1 / drug_count + 1 / (event_count - drug_event_count) - 1 / (tot - drug_count)))
-  ROR <- paste0(ROR_median, " (", ROR_lower, "-", ROR_upper, ")")
+  ROR <- format_estimate(ROR_median, ROR_lower, ROR_upper)
   PRR <- paste0(round(PRR_median, 2), " (", round(PRR_lower, 2), "-", round(PRR_upper, 2), ")")
   RRR <- paste0(round(RRR_median, 2), " (", round(RRR_lower, 2), "-", round(RRR_upper, 2), ")")
-  IC <- paste0(IC_median, " (", IC_lower, "-", IC_upper, ")")
+  IC <- format_estimate(IC_median, IC_lower, IC_upper)
   IC_gamma <- paste0(round(gamma_median, 2), " (", round(gamma_lower, 2), "-", round(gamma_upper, 2), ")")
   if (print_results) {
     print(tab)
@@ -549,6 +552,11 @@ disproportionality_trend <- function(
     }
   }
   temp_demo <- temp_demo[, .(primaryid, period)][, .(pids = list(primaryid)), by = "period"]
+  # change MedDRA level if requested and possible
+  if (meddra_level != "pt") {
+    check_workspace_object("MedDRA")
+    temp_reac <- MedDRA[, c(meddra_level, "pt"), with = FALSE][temp_reac, on = "pt"]
+  }
   temp_reac <- temp_reac[, c(meddra_level, "primaryid"), with = FALSE] %>% dplyr::distinct()
   temp_drug <- temp_drug[, c(drug_level, "primaryid"), with = FALSE] %>% dplyr::distinct()
   temp_demo <- temp_demo[, TOT := unlist(purrr::map(pids, \(x) length(x)))]
@@ -577,8 +585,8 @@ disproportionality_trend <- function(
   results <- results[, c("ROR_median", "ROR_lower", "ROR_upper", "p_value_fisher") := ror_fisher(D_E, D_nE, nD_E, nD_nE)]
   results <- results[, Bonferroni := results$p_value_fisher * sum(results$D_E >= 3)]
   results <- results[, c("IC_median", "IC_lower", "IC_upper") := ic_bcpnn(D_E, D, E, TOT)]
-  results <- results[, label_ROR := paste0(ROR_median, " (", ROR_lower, "-", ROR_upper, ") [", D_E, "]")]
-  results <- results[, label_IC := paste0(IC_median, " (", IC_lower, "-", IC_upper, ") [", D_E, "]")]
+  results <- results[, label_ROR := paste0(format_estimate(ROR_median, ROR_lower, ROR_upper), " [", D_E, "]")]
+  results <- results[, label_IC := paste0(format_estimate(IC_median, IC_lower, IC_upper), " [", D_E, "]")]
   return(results)
 }
 
@@ -693,7 +701,8 @@ format_input_disproportionality <- function(input) {
     unnamed <- which(is.na(names(t)) | names(t) == "")
     names(t)[unnamed] <- vapply(t[unnamed], \(x) as.character(unlist(x))[1], character(1))
   }
-  if (identical(purrr::flatten(t), t) & !is.null(names(t))) {
+  # a flat list with names, e.g. from c("TGA" = list("a", "b"))
+  if (!is.null(names(t)) && all(vapply(t, \(x) is.atomic(x) && length(x) == 1L, logical(1)))) {
     t <- split(unname(t), undo_c_numbering(names(t)))
     t1 <- t
     for (n in 1:length(t)) {
@@ -710,8 +719,8 @@ format_input_disproportionality <- function(input) {
   }
   t <- t1
   if (is.null(names(t))) {
-    t <- purrr::flatten(t1)
-    names(t) <- unlist(purrr::flatten(t1))
+    t <- purrr::list_flatten(t1)
+    names(t) <- unlist(t)
   }
   return(t)
 }

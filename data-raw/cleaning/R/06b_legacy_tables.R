@@ -133,7 +133,8 @@ drug_name <- unique(keep_cols(drug, c("primaryid", "drug_seq", "drugname", "prod
 drug_out <- unique(keep_cols(drug, c("primaryid", "drug_seq", "substance", "role_cod")))
 if ("role_cod" %in% names(drug_out)) {
   drug_out[, role_cod := factor(as.character(role_cod),
-                                levels = ROLE_COD_LEVELS, ordered = TRUE)]
+    levels = ROLE_COD_LEVELS, ordered = TRUE
+  )]
 }
 save_legacy(drug_out, "DRUG")
 rm(drug, drug_out)
@@ -147,7 +148,7 @@ message("Processing DRUG_INFO → DRUG_NAME...")
 drug_info_p1 <- load_table_file(RDS_ROOT, "DRUG_INFO", input_format, col_select = c("primaryid", "drug_seq", "val_vbm", "nda_num"))
 if (is.null(drug_info_p1)) stop("DRUG_INFO not found in ", RDS_ROOT, call. = FALSE)
 drug_info_p1 <- drug_info_p1[as.character(primaryid) %chin% demo_pids]
-convert_col_to_int(drug_info_p1, "drug_seq")   # align type with drug_name before join
+convert_col_to_int(drug_info_p1, "drug_seq") # align type with drug_name before join
 drug_name_full <- drug_info_p1[drug_name, on = c("primaryid", "drug_seq")]
 convert_col_to_int(drug_name_full, "val_vbm")
 save_legacy(unique(drug_name_full), "DRUG_NAME")

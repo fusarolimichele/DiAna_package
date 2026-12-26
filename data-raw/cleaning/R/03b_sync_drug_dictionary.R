@@ -53,18 +53,20 @@ source(file.path(HELPERS_DIR, "utils.R"))
 source(file.path(HELPERS_DIR, "03_standardize_faers_helpers.R"))
 source(file.path(HELPERS_DIR, "03b_sync_drug_dictionary_helpers.R"))
 
-DRY_RUN        <- FALSE
+DRY_RUN <- FALSE
 REFRESH_COUNTS <- TRUE
 
-COUNTS_CSV    <- DRUG_COUNTS_CSV
-MANIFEST_CSV  <- STANDARDIZE_MANIFEST_CSV
+COUNTS_CSV <- DRUG_COUNTS_CSV
+MANIFEST_CSV <- STANDARDIZE_MANIFEST_CSV
 CONFLICTS_CSV <- file.path(REPORT_ROOT, "drug_fixed_conflicts.csv")
 
 # ------------------------------- load ---------------------------------------- #
 
 dict <- read_dict_text(DIANA_PATH)
-assert_has_cols(dict, c("V1", "drugname", "Substance", "Checked", "OpenRefine", "N", "freq"),
-                "drugnames_standardized.csv")
+assert_has_cols(
+  dict, c("V1", "drugname", "Substance", "Checked", "OpenRefine", "N", "freq"),
+  "drugnames_standardized.csv"
+)
 n_dict_start <- nrow(dict)
 key_norm <- normalize_drugname(dict$drugname)
 
@@ -74,8 +76,10 @@ has_fix <- file.exists(DRUG_FIX_PATH)
 fix <- if (has_fix) {
   read_dict_text(DRUG_FIX_PATH)
 } else {
-  data.table(drugname = character(), substance = character(),
-             override = character(), checked = character())
+  data.table(
+    drugname = character(), substance = character(),
+    override = character(), checked = character()
+  )
 }
 assert_has_cols(fix, c("drugname", "substance", "override", "checked"), "drug_fixed.csv")
 
@@ -90,7 +94,9 @@ todo[, `:=`(
 dup <- todo[, .(n_sub = uniqueN(sub_new)), by = key][n_sub > 1L]
 if (nrow(dup)) {
   stop("drug_fixed.csv: these names are reviewed twice with different substances: ",
-       paste(head(dup$key, 10), collapse = " | "), call. = FALSE)
+    paste(head(dup$key, 10), collapse = " | "),
+    call. = FALSE
+  )
 }
 
 todo[, idx := match(drugname, dict$drugname)]
@@ -106,8 +112,10 @@ todo[, action := fcase(
 
 apply_rows <- todo[action %chin% c("fill", "confirm", "override")]
 if (nrow(apply_rows)) {
-  set(dict, i = apply_rows$idx, j = "Substance",
-      value = fifelse(is.na(apply_rows$sub_new), "NA", apply_rows$sub_new))
+  set(dict,
+    i = apply_rows$idx, j = "Substance",
+    value = fifelse(is.na(apply_rows$sub_new), "NA", apply_rows$sub_new)
+  )
   set(dict, i = apply_rows$idx, j = "Checked", value = "TRUE")
 }
 
@@ -127,16 +135,22 @@ if (nrow(new_rows)) {
   key_norm <- c(key_norm, new_rows$key)
 }
 
-conflicts <- todo[action == "conflict",
-                  .(drugname, dictionary_substance = sub_cur, proposed_substance = sub_new)]
+conflicts <- todo[
+  action == "conflict",
+  .(drugname, dictionary_substance = sub_cur, proposed_substance = sub_new)
+]
 done_names <- todo[action != "conflict", drugname]
 fix_left <- fix[!(drugname %chin% done_names)]
 
 if (!has_fix) {
   message("No drug_fixed.csv at ", DRUG_FIX_PATH, ": no reviewed rows to apply.")
-} else message(sprintf("drug_fixed.csv: %d reviewed rows -> %d filled, %d already equal, %d overridden, %d new rows, %d conflicts (kept).",
-                nrow(todo), sum(todo$action == "fill"), sum(todo$action == "confirm"),
-                sum(todo$action == "override"), nrow(new_rows), nrow(conflicts)))
+} else {
+  message(sprintf(
+    "drug_fixed.csv: %d reviewed rows -> %d filled, %d already equal, %d overridden, %d new rows, %d conflicts (kept).",
+    nrow(todo), sum(todo$action == "fill"), sum(todo$action == "confirm"),
+    sum(todo$action == "override"), nrow(new_rows), nrow(conflicts)
+  ))
+}
 
 # ------------------------------- 2. counts ----------------------------------- #
 
@@ -148,8 +162,10 @@ if (REFRESH_COUNTS && file.exists(COUNTS_CSV) && file.size(COUNTS_CSV) > 0) {
     bad <- mf[output_table == "DRUG" & !(status %chin% c("written", "skipped_existing"))]
     if (nrow(bad)) {
       counts_ok <- FALSE
-      warning(sprintf("N/freq not refreshed: %d DRUG quarters failed in the last 03 run (%s).",
-                      nrow(bad), paste(head(bad$quarter, 5), collapse = ", ")), call. = FALSE)
+      warning(sprintf(
+        "N/freq not refreshed: %d DRUG quarters failed in the last 03 run (%s).",
+        nrow(bad), paste(head(bad$quarter, 5), collapse = ", ")
+      ), call. = FALSE)
     }
   }
 
@@ -181,8 +197,10 @@ if (REFRESH_COUNTS && file.exists(COUNTS_CSV) && file.size(COUNTS_CSV) > 0) {
     dict <- dict[order(-n_new)]
     dict[, V1 := as.character(seq_len(.N))]
     counts_refreshed <- TRUE
-    message(sprintf("N/freq refreshed from %s: %d names added from FAERS, %d dictionary names not seen (N = 0).",
-                    basename(COUNTS_CSV), nrow(unseen), sum(n_new == 0L)))
+    message(sprintf(
+      "N/freq refreshed from %s: %d names added from FAERS, %d dictionary names not seen (N = 0).",
+      basename(COUNTS_CSV), nrow(unseen), sum(n_new == 0L)
+    ))
   }
 } else {
   message("N/freq not refreshed: run 03 first to write ", COUNTS_CSV, ".")
@@ -190,8 +208,10 @@ if (REFRESH_COUNTS && file.exists(COUNTS_CSV) && file.size(COUNTS_CSV) > 0) {
 
 # ------------------------------- 3. write ------------------------------------ #
 
-message(sprintf("drugnames_standardized.csv: %d -> %d rows; %d with a substance.",
-                n_dict_start, nrow(dict), sum(!(normalize_dict_term(dict$Substance) %in% NA_character_))))
+message(sprintf(
+  "drugnames_standardized.csv: %d -> %d rows; %d with a substance.",
+  n_dict_start, nrow(dict), sum(!(normalize_dict_term(dict$Substance) %in% NA_character_))
+))
 
 if (DRY_RUN) {
   message("DRY_RUN: nothing written.")

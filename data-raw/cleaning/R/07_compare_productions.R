@@ -51,30 +51,30 @@ source(file.path(HELPERS_DIR, "utils.R"))
 source(file.path(HELPERS_DIR, "07_compare_productions_helpers.R"))
 
 # When a difference becomes a CHECK (all in %)
-max_quarter_loss     <- 10    # reports an older quarter loses to newer versions
-max_quarter_gain     <- 0.1   # reports an older quarter gains
-max_new_quarter_diff <- 50    # size of a new quarter vs the median of the last 4
-max_unexplained      <- 0.1   # reports gone without a known reason
-max_value_change     <- 1     # rows whose value changed, on common reports
-max_missing_change   <- 10    # change in % missing (points), latest quarters
+max_quarter_loss <- 10 # reports an older quarter loses to newer versions
+max_quarter_gain <- 0.1 # reports an older quarter gains
+max_new_quarter_diff <- 50 # size of a new quarter vs the median of the last 4
+max_unexplained <- 0.1 # reports gone without a known reason
+max_value_change <- 1 # rows whose value changed, on common reports
+max_missing_change <- 10 # change in % missing (points), latest quarters
 
 # Report numbers and free text, not standardized by the pipeline: only their
 # completeness is compared, because comparing millions of texts is slow.
 free_text_columns <- c("auth_num", "dose_vbm", "lit_ref", "lot_num", "mfr_num")
 
-n_top_values <- 50L           # values listed per column in value_changes.csv
+n_top_values <- 50L # values listed per column in value_changes.csv
 
 # ------------------------------- main ---------------------------------------- #
 
 # Named on the command line, or else in config.yaml
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) == 2L) compare_productions <- args
-chosen   <- choose_productions(compare_productions[1], compare_productions[2])
+chosen <- choose_productions(compare_productions[1], compare_productions[2])
 previous <- chosen[1]
-current  <- chosen[2]
+current <- chosen[2]
 PREV_DIR <- file.path(LEGACY_ROOT, previous)
 CURR_DIR <- file.path(LEGACY_ROOT, current)
-OUT_DIR  <- file.path(COMPARE_DIR, sprintf("%s_vs_%s", previous, current))
+OUT_DIR <- file.path(COMPARE_DIR, sprintf("%s_vs_%s", previous, current))
 dir_create_safe(OUT_DIR)
 
 checks <- new_checks()
@@ -86,11 +86,13 @@ compare_dictionaries(PREV_DIR, CURR_DIR)
 # 2. Quarters and reports
 reports <- load_report_keys(PREV_DIR, CURR_DIR)
 for (side in c("prev", "curr")) {
-  label  <- if (side == "prev") previous else current
+  label <- if (side == "prev") previous else current
   latest <- max(reports[[side]]$quarter)
   if (latest != production_quarter(label)) {
-    fail("The latest quarter in %s is %s: the folder has the wrong name or the wrong files.",
-         file.path(LEGACY_ROOT, label), latest)
+    fail(
+      "The latest quarter in %s is %s: the folder has the wrong name or the wrong files.",
+      file.path(LEGACY_ROOT, label), latest
+    )
   }
 }
 quarters <- compare_quarters(reports$prev, reports$curr, previous, current)

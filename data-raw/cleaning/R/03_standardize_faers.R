@@ -63,7 +63,7 @@ dir_create_safe(REPORT_ROOT)
 stage_index <- list_quarter_files(STAGE_ROOT)
 
 max_faers_date <- infer_global_max_date(stage_index)
-max_exp_date   <- 20500101L
+max_exp_date <- 20500101L
 
 # Record versions and checksums of every dictionary this run uses.
 dict_record <- record_dictionary_versions(c(
@@ -74,11 +74,11 @@ dict_record <- record_dictionary_versions(c(
 pt_obj <- build_pt_dictionary(MEDDRA_CSV, PT_FIX_PATH)
 pt_dict <- pt_obj$dict
 
-drug_dict      <- build_drug_dictionary(DIANA_PATH)
-country_map    <- load_country_map(COUNTRIES_PATH)
-route_map      <- load_simple_map(ROUTE_ST_PATH, "route", "route_st")
-dose_form_map  <- load_simple_map(DOSE_FORM_ST_PATH, "dose_form", "dose_form_st")
-dose_freq_map  <- load_simple_map(DOSE_FREQ_ST_PATH, "dose_freq", "dose_freq_st")
+drug_dict <- build_drug_dictionary(DIANA_PATH)
+country_map <- load_country_map(COUNTRIES_PATH)
+route_map <- load_simple_map(ROUTE_ST_PATH, "route", "route_st")
+dose_form_map <- load_simple_map(DOSE_FORM_ST_PATH, "dose_form", "dose_form_st")
+dose_freq_map <- load_simple_map(DOSE_FREQ_ST_PATH, "dose_freq", "dose_freq_st")
 route_form_map <- load_route_form_map(ROUTE_FORM_PATH)
 
 # ------------------------------- standardize --------------------------------- #
@@ -142,15 +142,19 @@ reports$DRUG <- standardize_table(
     )
     list(
       tables = list(DRUG = res$drug, DRUG_INFO = res$drug_info),
-      reports = list(drug = res$drug_unresolved, drug_counts = res$drugname_counts,
-                     route = res$route_unresolved, dose_form = res$dose_form_unresolved,
-                     dose_freq = res$dose_freq_unresolved)
+      reports = list(
+        drug = res$drug_unresolved, drug_counts = res$drugname_counts,
+        route = res$route_unresolved, dose_form = res$dose_form_unresolved,
+        dose_freq = res$dose_freq_unresolved
+      )
     )
   },
   # Names without a substance do not change the result: 03b adds the new ones of
   # every quarter, which must not redo all the others
-  depends_on = list(drug_dict[!is.na(substance)], route_map, dose_form_map, dose_freq_map,
-                    route_form_map, max_exp_date),
+  depends_on = list(
+    drug_dict[!is.na(substance)], route_map, dose_form_map, dose_freq_map,
+    route_form_map, max_exp_date
+  ),
   outputs = c("DRUG", "DRUG_INFO")
 )
 
@@ -169,37 +173,37 @@ reports$THER <- standardize_table(
 collect_reports <- function(kind) {
   safe_rbind_reports(lapply(unlist(unname(reports), recursive = FALSE), `[[`, kind))
 }
-reports_pt        <- collect_reports("pt")
-reports_drug      <- collect_reports("drug")
-reports_route     <- collect_reports("route")
+reports_pt <- collect_reports("pt")
+reports_drug <- collect_reports("drug")
+reports_route <- collect_reports("route")
 reports_dose_form <- collect_reports("dose_form")
 reports_dose_freq <- collect_reports("dose_freq")
-reports_country   <- collect_reports("country")
-drug_counts       <- collect_reports("drug_counts")
+reports_country <- collect_reports("country")
+drug_counts <- collect_reports("drug_counts")
 rm(reports)
 invisible(gc())
 
 # ------------------------------- reports ------------------------------------- #
 
-write_report(reports_pt,         file.path(REPORT_ROOT, "pt_unresolved.csv"))
-write_report(reports_drug,       file.path(REPORT_ROOT, "drug_unresolved.csv"))
-write_report(reports_route,      file.path(REPORT_ROOT, "route_unresolved.csv"))
-write_report(reports_dose_form,  file.path(REPORT_ROOT, "dose_form_unresolved.csv"))
-write_report(reports_dose_freq,  file.path(REPORT_ROOT, "dose_freq_unresolved.csv"))
-write_report(reports_country,    file.path(REPORT_ROOT, "country_unresolved.csv"))
+write_report(reports_pt, file.path(REPORT_ROOT, "pt_unresolved.csv"))
+write_report(reports_drug, file.path(REPORT_ROOT, "drug_unresolved.csv"))
+write_report(reports_route, file.path(REPORT_ROOT, "route_unresolved.csv"))
+write_report(reports_dose_form, file.path(REPORT_ROOT, "dose_form_unresolved.csv"))
+write_report(reports_dose_freq, file.path(REPORT_ROOT, "dose_freq_unresolved.csv"))
+write_report(reports_country, file.path(REPORT_ROOT, "country_unresolved.csv"))
 
 # Cumulative versions (all quarters pooled).
-write_report(cumulate_report(reports_pt),        file.path(REPORT_ROOT, "pt_unresolved_cumulative.csv"))
-write_report(cumulate_report(reports_drug),      file.path(REPORT_ROOT, "drug_unresolved_cumulative.csv"))
-write_report(cumulate_report(reports_route),     file.path(REPORT_ROOT, "route_unresolved_cumulative.csv"))
+write_report(cumulate_report(reports_pt), file.path(REPORT_ROOT, "pt_unresolved_cumulative.csv"))
+write_report(cumulate_report(reports_drug), file.path(REPORT_ROOT, "drug_unresolved_cumulative.csv"))
+write_report(cumulate_report(reports_route), file.path(REPORT_ROOT, "route_unresolved_cumulative.csv"))
 write_report(cumulate_report(reports_dose_form), file.path(REPORT_ROOT, "dose_form_unresolved_cumulative.csv"))
 write_report(cumulate_report(reports_dose_freq), file.path(REPORT_ROOT, "dose_freq_unresolved_cumulative.csv"))
-write_report(cumulate_report(reports_country),   file.path(REPORT_ROOT, "country_unresolved_cumulative.csv"))
+write_report(cumulate_report(reports_country), file.path(REPORT_ROOT, "country_unresolved_cumulative.csv"))
 
 # Every drugname with its count over all quarters, for
 # 03b_sync_drug_dictionary.R. Written only when every DRUG quarter was
 # standardized, so the dictionary's N is never refreshed from a partial run.
-drug_quarters   <- get_quarters(stage_index, "DRUG")
+drug_quarters <- get_quarters(stage_index, "DRUG")
 drug_counts_qtr <- unique(drug_counts$quarter)
 if (length(drug_quarters) > 0L && setequal(drug_counts_qtr, drug_quarters)) {
   write_report(cumulate_report(drug_counts), DRUG_COUNTS_CSV)
@@ -220,12 +224,12 @@ message("Manifest:     ", MANIFEST_CSV)
 # ------------------------------- unresolved summary -------------------------- #
 
 unresolved_summary <- rbindlist(list(
-  summarize_unresolved_report(reports_pt,        "pt_unresolved",        "raw_term"),
-  summarize_unresolved_report(reports_drug,      "drug_unresolved",      "raw_drugname"),
-  summarize_unresolved_report(reports_route,     "route_unresolved",     "raw_value"),
+  summarize_unresolved_report(reports_pt, "pt_unresolved", "raw_term"),
+  summarize_unresolved_report(reports_drug, "drug_unresolved", "raw_drugname"),
+  summarize_unresolved_report(reports_route, "route_unresolved", "raw_value"),
   summarize_unresolved_report(reports_dose_form, "dose_form_unresolved", "raw_value"),
   summarize_unresolved_report(reports_dose_freq, "dose_freq_unresolved", "raw_value"),
-  summarize_unresolved_report(reports_country,   "country_unresolved",   "raw_value")
+  summarize_unresolved_report(reports_country, "country_unresolved", "raw_value")
 ), fill = TRUE, use.names = TRUE)
 
 fwrite(unresolved_summary, UNRESOLVED_SUMMARY_CSV)
